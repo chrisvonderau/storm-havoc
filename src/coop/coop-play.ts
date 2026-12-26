@@ -7,7 +7,7 @@ import type { Vec2 } from '../../sim/math.ts';
 import { t } from '../../sim/text/translate.ts';
 import { choicesOpen } from '../../sim/world/death.ts';
 import type { Command, PlayerState, World, WorldEvent } from '../../sim/world/types.ts';
-import { createPadCursor, pressEscape } from '../gamepad/pad-cursor.ts';
+import { createPadCursor, pressEnter, pressEscape } from '../gamepad/pad-cursor.ts';
 import type { PadCursor } from '../gamepad/pad-cursor.ts';
 import { createPadHero, nearestUse } from '../gamepad/pad-hero.ts';
 import type { PadHero, PadUse } from '../gamepad/pad-hero.ts';
@@ -163,6 +163,10 @@ export function createCoopPlay(deps: CoopDeps): CoopPlay {
       const inMenu: boolean = !deps.blocking() && (!deps.playing() || deps.menuOpen() || choicesOpen(world));
       if (steering === null || !inMenu) {
         cursor.hide();
+        return;
+      }
+      if (steering.fresh('menu') && !deps.playing()) {
+        pressEnter();
         return;
       }
       if (steering.fresh('b') || (steering.fresh('menu') && deps.playing())) {

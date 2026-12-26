@@ -1,3 +1,4 @@
+import { padMode } from '../gamepad/pad-mode.ts';
 import type { BookDef, PageDef } from '../../sim/content/story-types.ts';
 import { promptText, use } from '../hud/prompts.ts';
 import { whenDropped } from '../hud/overlays.ts';
@@ -78,7 +79,7 @@ export function createReader(root: HTMLElement, touch: boolean, overlays: Overla
       for (const text of entry.page.lines) line(sheet, 'reader-line', text);
       addresses.push(line(sheet, 'reader-address', addressLine(entry.page, entry.name)));
     }
-    const hint: HTMLParagraphElement = line(sheet, 'reader-hint', promptText(touch, use(t(READER.hint), READER.hintKey)));
+    const hint: HTMLParagraphElement = line(sheet, 'reader-hint', promptText(touch, use(t(READER.hint), padMode() ? 'A' : READER.hintKey)));
     veil.style.zIndex = surface.style.zIndex;
     root.append(veil);
     current = veil;

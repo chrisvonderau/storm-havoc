@@ -108,7 +108,9 @@ export function createPadCursor(root: HTMLElement): PadCursor {
       if (!shown) {
         shown = true;
         mark.classList.add('shown');
-        const first: Spot | undefined = spots().toSorted((a: Spot, b: Spot): number => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+        const start: DOMRect | undefined = document.querySelector('#title:not(.gone) #title-enter:not([disabled])')?.getBoundingClientRect();
+        const begin: Spot = start !== undefined && start.width > 0 ? { x: start.left + start.width / 2, y: start.top + start.height / 2 } : { x, y };
+        const first: Spot | undefined = spots().toSorted((a: Spot, b: Spot): number => Math.hypot(a.x - begin.x, a.y - begin.y) - Math.hypot(b.x - begin.x, b.y - begin.y))[0];
         if (first !== undefined) ({ x, y } = first);
         place();
         hover();
@@ -153,6 +155,11 @@ export function createPadCursor(root: HTMLElement): PadCursor {
       }
     },
   };
+}
+
+export function pressEnter(): void {
+  const target: Element = document.body;
+  for (const type of ['keydown', 'keyup']) target.dispatchEvent(new KeyboardEvent(type, { key: 'Enter', code: 'Enter', bubbles: true, cancelable: true }));
 }
 
 export function pressEscape(): void {

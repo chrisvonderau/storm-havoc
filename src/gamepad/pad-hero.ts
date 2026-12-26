@@ -11,7 +11,7 @@ import { playerMayStrike } from '../../sim/world/factions.ts';
 import { readyToRepeat } from '../../sim/world/skills.ts';
 import type { Station } from '../../sim/world/trade.ts';
 import { stationNear } from '../../sim/world/trade.ts';
-import type { Command, GroundItem, MomentState, MonsterState, NpcState, PlayerState, World } from '../../sim/world/types.ts';
+import type { Command, MomentState, MonsterState, NpcState, PlayerState, World } from '../../sim/world/types.ts';
 import { waypointAt } from '../../sim/world/waypoints.ts';
 import { aimedSkill, autoAimTarget, facingVector, stickDirection, stickMove } from '../mobile/touch-map.ts';
 import type { PadButton, PadTurn } from './pads.ts';
@@ -48,7 +48,7 @@ export function threatened(world: World, at: Vec2): boolean {
 export function nearestUse(world: World, hero: PlayerState): PadUse | null {
   if (world.dialogue !== null || threatened(world, hero.pos)) return null;
   const options: PadUse[] = [];
-  for (const item of world.ground) if (item.content.kind === 'item' && distance(item.pos, hero.pos) < PAD_HERO.item) options.push({ kind: 'command', command: { type: 'pickup', groundId: item.id }, label: 'Pick up', at: item.pos });
+  for (const item of world.ground) if (item.content.kind !== 'gold' && distance(item.pos, hero.pos) < PAD_HERO.item) options.push({ kind: 'command', command: { type: 'pickup', groundId: item.id }, label: 'Pick up', at: item.pos });
   for (const npc of world.npcs) if (distance(npc.pos, hero.pos) < PAD_HERO.use && talkable(world, npc.id) !== null) options.push(talkTo(npc));
   const chest: MomentState | null = chestNear(world, hero.pos);
   const spot: Vec2 | null = chest === null ? null : chestSpot(chest);
@@ -69,10 +69,6 @@ function talkTo(npc: NpcState): PadUse {
 
 function leaveBy(exit: ZoneExit): PadUse {
   return { kind: 'command', command: { type: 'travel', exit: exit.id }, label: 'Go through', at: { x: exit.x, z: exit.z } };
-}
-
-export function lootNear(world: World, hero: PlayerState): GroundItem | null {
-  return world.ground.find((item: GroundItem): boolean => item.content.kind === 'item' && distance(item.pos, hero.pos) < PAD_HERO.item) ?? null;
 }
 
 export function createPadHero(world: World, yaw: number): PadHero {

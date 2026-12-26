@@ -1,4 +1,4 @@
-.coop-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 6px; width: min(760px, 92vw); margin: 10px auto 0; pointer-events: auto; }
+.coop-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 6px; width: min(800px, 92vw); margin: 10px auto 0; }
 .coop-row { display: flex; flex-direction: column; gap: 2px; align-items: center; min-height: 48px; padding: 7px 10px; border: 1px solid rgb(216 180 106 / 0.35); border-radius: 6px; background: rgb(10 14 22 / 0.72); color: #e9e3d2; font: 500 13px 'Alegreya Sans', sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
 .coop-row:hover, .coop-row:focus-visible { border-color: #ffd98a; background: rgb(28 36 52 / 0.86); outline: none; }
 #title .coop-row, #title .coop-name, #title .coop-value { font-family: 'Alegreya Sans', sans-serif; letter-spacing: 0; text-transform: none; font-variant: normal; white-space: nowrap; }
@@ -38,3 +38,6 @@
 @keyframes coop-strike { 0% { opacity: 0; transform: translateX(-50%) scale(1.5); } 14% { opacity: 1; transform: translateX(-50%) scale(1); } 65% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-16px); } }
 #title .title-makers { position: absolute; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 5px; margin: 0; transform: translateX(-50%); white-space: nowrap; color: #b9c2cf; font: 400 12px 'Alegreya Sans', sans-serif; }
 #title .title-makers .title-maker { position: static; margin: 0; padding: 0; transform: none; font: inherit; color: inherit; }
+#title.gone .coop-options, #title.gone .title-makers { visibility: hidden; pointer-events: none; }
+#title:not(.gone) .coop-options, .pause.open .coop-options { pointer-events: auto; }
+.pause:not(.open) .coop-options { visibility: hidden; pointer-events: none; }

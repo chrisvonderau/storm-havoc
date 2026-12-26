@@ -38,11 +38,11 @@ export const PARTNER = {
 
 const KIT: Readonly<Partial<Record<ItemSlot, readonly KitStep[]>>> = {
   weapon: [{ level: 1, base: 'warden_shortsword' }, { level: 8, base: 'warden_broadsword' }, { level: 17, base: 'windcutter' }, { level: 31, base: 'deepcut_sabre' }],
-  chest: [{ level: 1, base: 'traveller_coat' }, { level: 6, base: 'warden_jerkin' }, { level: 11, base: 'stormwarden_plate' }, { level: 36, base: 'citadel_plate' }],
-  legs: [{ level: 1, base: 'traveller_trousers' }, { level: 7, base: 'warden_breeches' }],
-  feet: [{ level: 1, base: 'traveller_boots' }, { level: 6, base: 'warden_boots' }],
-  hands: [{ level: 6, base: 'warden_gloves' }],
-  head: [{ level: 2, base: 'wayfarer_hood' }],
+  chest: [{ level: 1, base: 'warden_jerkin' }, { level: 11, base: 'stormwarden_plate' }, { level: 36, base: 'citadel_plate' }],
+  legs: [{ level: 1, base: 'warden_breeches' }],
+  feet: [{ level: 1, base: 'warden_boots' }],
+  hands: [{ level: 1, base: 'warden_gloves' }],
+  head: [{ level: 1, base: 'wayfarer_hood' }],
 };
 
 const KIT_SLOTS: readonly ItemSlot[] = ['weapon', 'head', 'chest', 'hands', 'legs', 'feet'];

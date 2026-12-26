@@ -44,6 +44,11 @@ test('the Warden joins armed, dressed and at the hero level', (): void => {
   assert.equal(world.heroes.length, 2);
 });
 
+test('the Warden wears his own clothes from the first level', (): void => {
+  const partner: PlayerState = joinPartner(campaign(1));
+  assert.deepEqual([partner.equipped.chest?.base, partner.equipped.legs?.base, partner.equipped.feet?.base, partner.equipped.head?.base], ['warden_jerkin', 'warden_breeches', 'warden_boots', 'wayfarer_hood']);
+});
+
 test('the Warden kills what attacks the hero and leaves the loot to the hero', (): void => {
   const world: World = campaign(6);
   world.player.invulnerable = 999;
