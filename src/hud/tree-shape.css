@@ -1,0 +1,67 @@
+.tree-socket.shaped {
+  --shape-rim: 1.5px;
+}
+
+.tree-socket.shaped .tree-socket-rim,
+.tree-socket.shaped .tree-socket-well,
+.tree-socket.shaped .tree-socket-fill,
+.tree-socket.shaped .tree-socket-grey,
+.tree-socket.shaped .tree-socket-glyph {
+  border-radius: 0;
+  -webkit-mask: var(--place-shape) center / 100% 100% no-repeat;
+  mask: var(--place-shape) center / 100% 100% no-repeat;
+}
+
+.tree-socket.shaped .tree-socket-rim {
+  display: block;
+  inset: 0;
+  transform: none;
+  box-shadow: none;
+  background: var(--tree-rim);
+  transition: background-color var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.tree-socket.shaped .tree-socket-well {
+  inset: var(--shape-rim);
+  box-shadow: none;
+  background: radial-gradient(circle at 50% 36%, #1a202b, var(--tree-well) 72%);
+}
+
+.tree-socket.shaped .tree-socket-fill {
+  inset: calc(var(--shape-rim) + 1px);
+}
+
+.tree-socket.shaped .tree-socket-grey,
+.tree-socket.shaped .tree-socket-glyph {
+  inset: calc(var(--shape-rim) + 1px);
+}
+
+.tree-socket.shaped.available .tree-socket-rim,
+.tree-socket.shaped.route .tree-socket-rim {
+  background: var(--tree-open);
+}
+
+.tree-socket.shaped.allocated .tree-socket-rim {
+  background: color-mix(in srgb, var(--tint) 80%, #ffffff);
+}
+
+.tree-socket.shaped::before,
+.tree-socket.shaped.available::after {
+  inset: -28%;
+  border-radius: 0;
+  -webkit-mask: var(--place-glow) center / 100% 100% no-repeat;
+  mask: var(--place-glow) center / 100% 100% no-repeat;
+}
+
+.tree-socket.shaped::before {
+  background: rgba(4, 6, 10, 0.88);
+  transition: background-color var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.tree-socket.shaped.allocated::before {
+  background: color-mix(in srgb, var(--tint) 24%, rgba(4, 6, 10, 0.9));
+}
+
+.tree-socket.shaped.available::after {
+  background: rgba(220, 230, 245, 0.16);
+}

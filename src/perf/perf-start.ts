@@ -1,0 +1,139 @@
+import type { WebGLInfo, WebGLRenderer } from 'three';
+import type { PerfEnd, PerfFactsBody, PerfWindowBody, PlayerEventBody } from '../backend/api.ts';
+import { createBrowserPerfClient, pagePlay } from '../backend/browser.ts';
+import type { PerfClient, PerfOutcome } from '../backend/perf-api.ts';
+import type { GraphicsSettings } from '../settings/settings.ts';
+import type { QualityName } from '../mobile/quality.ts';
+import type { World } from '../../sim/world/types.ts';
+import { startCrashWatch } from './crash-start.ts';
+import type { CrashWatch } from './crash-start.ts';
+import { buildId, readDeviceFacts } from './device-facts.ts';
+import { createFrameSampler } from './frame-sampler.ts';
+import type { FrameSampler, PerfEvent } from './frame-sampler.ts';
+import { createFreezeWatch } from './freeze-watch.ts';
+import type { FreezeWatch, LongFrame } from './freeze-watch.ts';
+import { watchLongFrames } from './long-frames.ts';
+import { answered, due, emptyOutbox, queued, takeBatch } from './perf-outbox.ts';
+import type { PerfHeader, PerfOutbox, Taken } from './perf-outbox.ts';
+
+export interface DrawnScene {
+  readonly width: number;
+  readonly height: number;
+  readonly pixelRatio: number;
+}
+
+export interface PerfDeps {
+  readonly serverUrl: string | undefined;
+  readonly build: string | undefined;
+  readonly renderer: WebGLRenderer;
+  readonly world: World;
+  readonly touch: boolean;
+  tier(): QualityName;
+  drawn(): DrawnScene;
+  graphics(): GraphicsSettings;
+  inPlay(): boolean;
+  during(since: number): string;
+  report(events: readonly PlayerEventBody[]): void;
+}
+
+export interface PerfReports {
+  frame(now: number): void;
+  beforeRender(now: number): void;
+  afterRender(): void;
+  note(event: PerfEvent): void;
+  left(): void;
+}
+
+function nothing(): void {}
+
+const SILENT: PerfReports = { frame: nothing, beforeRender: nothing, afterRender: nothing, note: nothing, left: nothing };
+
+function liveMonsters(world: World): number {
+  let live: number = 0;
+  for (let index: number = 0; index < world.monsters.length; index += 1) if (world.monsters[index]?.alive === true) live += 1;
+  return live;
+}
+
+function startFreezeWatch(deps: PerfDeps): FreezeWatch {
+  let watch: FreezeWatch | null = null;
+  const explains: boolean = watchLongFrames((frame: LongFrame): void => watch?.longFrame(frame));
+  watch = createFreezeWatch({
+    explains,
+    zone: (): string => deps.world.zone.id,
+    monsters: (): number => liveMonsters(deps.world),
+    during: (since: number): string => deps.during(since),
+    clock: (): number => Date.now(),
+    report: (event: PlayerEventBody): void => deps.report([event]),
+  });
+  return watch;
+}
+
+export function startPerfReports(deps: PerfDeps): PerfReports {
+  const client: PerfClient | null = createBrowserPerfClient(deps.serverUrl);
+  if (client === null) return SILENT;
+  const crashes: CrashWatch = startCrashWatch({ serverUrl: deps.serverUrl, build: deps.build, renderer: deps.renderer, world: deps.world, tier: (): string => deps.tier(), report: (events: readonly PlayerEventBody[]): void => deps.report(events) });
+  const freezes: FreezeWatch = startFreezeWatch(deps);
+  const info: WebGLInfo = deps.renderer.info;
+  const canvas: HTMLCanvasElement = deps.renderer.domElement;
+  let box: PerfOutbox = emptyOutbox(performance.now());
+  let facts: PerfFactsBody | null = null;
+  let measuring: boolean = false;
+  let held: boolean = false;
+  const header = (): PerfHeader => ({ play: pagePlay().id, build: buildId(deps.build), device: deps.touch ? 'phone' : 'desktop', tier: deps.tier() });
+  const deliver = async (taken: Taken): Promise<void> => {
+    const outcome: PerfOutcome = await client.send(taken.batch.text, taken.batch.anonymous);
+    box = answered(box, taken.batch, outcome, performance.now());
+  };
+  const pump = (final: boolean): void => {
+    const now: number = performance.now();
+    if (!due(box, now, final)) return;
+    if (facts === null && !deps.renderer.getContext().isContextLost()) facts = readDeviceFacts(deps.renderer, deps.graphics(), deps.touch);
+    const taken: Taken | null = takeBatch(box, header(), facts, now);
+    if (taken === null) return;
+    box = taken.box;
+    void deliver(taken);
+  };
+  const sampler: FrameSampler = createFrameSampler((window: PerfWindowBody): void => {
+    box = queued(box, window);
+  });
+  const finish = (reason: PerfEnd): void => {
+    sampler.end(performance.now(), reason);
+    pump(reason !== 'left');
+  };
+  document.addEventListener('visibilitychange', (): void => {
+    if (!document.hidden) return;
+    sampler.hidden();
+    freezes.hidden();
+    finish('hidden');
+  });
+  window.addEventListener('pagehide', (): void => finish('page'));
+  canvas.addEventListener('webglcontextlost', (): void => sampler.note('lost'));
+  canvas.addEventListener('webglcontextrestored', (): void => sampler.note('restored'));
+  return {
+    frame(now: number): void {
+      const live: boolean = deps.inPlay() && document.visibilityState === 'visible';
+      sampler.frame(now, live, deps.world.zone.id, liveMonsters(deps.world));
+      freezes.frame(now, live);
+      crashes.frame(now);
+      if (box.queue.length > 0) pump(false);
+    },
+    beforeRender(now: number): void {
+      if (held) info.autoReset = true;
+      held = false;
+      measuring = info.autoReset && sampler.wantsMeasure(now);
+      if (!measuring) return;
+      held = true;
+      info.autoReset = false;
+      info.reset();
+    },
+    afterRender(): void {
+      if (!measuring) return;
+      measuring = false;
+      sampler.measured({ draws: info.render.calls, triangles: info.render.triangles, textures: info.memory.textures, geometries: info.memory.geometries, ...deps.drawn() });
+      held = false;
+      info.autoReset = true;
+    },
+    note: (event: PerfEvent): void => sampler.note(event),
+    left: (): void => finish('left'),
+  };
+}

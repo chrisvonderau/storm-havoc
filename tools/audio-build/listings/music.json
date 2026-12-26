@@ -1,0 +1,155 @@
+{
+ "music_title": {
+  "files": [
+   "music/music_title.mp3"
+  ],
+  "loop": 110,
+  "packs": [
+   "laments-of-the-war"
+  ]
+ },
+ "music_hideout": {
+  "files": [
+   "music/music_hideout.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dark-forest-theme"
+  ]
+ },
+ "music_hall": {
+  "files": [
+   "music/music_hall.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dungeon-ambience"
+  ]
+ },
+ "music_caves": {
+  "files": [
+   "music/music_caves.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dark-cavern-ambient"
+  ]
+ },
+ "music_lava": {
+  "files": [
+   "music/music_lava.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ambience-of-a-fallen-age"
+  ]
+ },
+ "music_mended_ways": {
+  "files": [
+   "music/music_mended_ways.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ambience-of-a-fallen-age"
+  ]
+ },
+ "music_storm_rim": {
+  "files": [
+   "music/music_storm_rim.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fantasy-choir-3-orchestral-pieces"
+  ]
+ },
+ "music_still_reach": {
+  "files": [
+   "music/music_still_reach.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "the-world-fell-silent"
+  ]
+ },
+ "music_shore": {
+  "files": [
+   "music/music_shore.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "vampires-piano"
+  ]
+ },
+ "music_combat_a": {
+  "files": [
+   "music/music_combat_a.mp3"
+  ],
+  "loop": 108.0,
+  "packs": [
+   "determined-pursuit-epic-orchestra-loop"
+  ]
+ },
+ "music_combat_b": {
+  "files": [
+   "music/music_combat_b.mp3"
+  ],
+  "loop": 84,
+  "packs": [
+   "battle-theme-0"
+  ]
+ },
+ "music_combat_storm": {
+  "files": [
+   "music/music_combat_storm.mp3"
+  ],
+  "loop": 90,
+  "packs": [
+   "qazijamjam-orchestral-battle-theme"
+  ]
+ },
+ "music_boss_a": {
+  "files": [
+   "music/music_boss_a.mp3"
+  ],
+  "loop": 123.428594,
+  "packs": [
+   "boss-battle-music"
+  ]
+ },
+ "music_boss_b": {
+  "files": [
+   "music/music_boss_b.mp3"
+  ],
+  "loop": 39.72415,
+  "packs": [
+   "boss-battle-2-symphonic-metal"
+  ]
+ },
+ "music_boss_finale": {
+  "files": [
+   "music/music_boss_finale.mp3"
+  ],
+  "loop": 100,
+  "packs": [
+   "corrupted-minds"
+  ]
+ },
+ "music_victory": {
+  "files": [
+   "music/music_victory.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "adventure-intro-title-cinematic-epic"
+  ]
+ },
+ "music_defeat": {
+  "files": [
+   "music/music_defeat.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fantasy-choir-3-orchestral-pieces"
+  ]
+ }
+}

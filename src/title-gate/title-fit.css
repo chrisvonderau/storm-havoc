@@ -1,0 +1,49 @@
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body #title {
+  overflow: clip;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+@media (width < 600px) and (min-height: 641px) {
+  body #title {
+    --news-room: 0px;
+    padding-bottom: calc(var(--title-foot-h) + var(--title-foot-gap) + var(--news-room) + env(safe-area-inset-bottom, 0px));
+    transition:
+      padding-bottom var(--spring-smooth-ms) var(--spring-smooth),
+      opacity var(--spring-smooth-ms) var(--spring-smooth),
+      visibility 0s linear 0s;
+  }
+
+  #title:has(.whats-new.shown) {
+    --news-room: 62px;
+  }
+
+  #title.gone {
+    transition:
+      padding-bottom var(--spring-smooth-ms) var(--spring-smooth),
+      opacity var(--spring-smooth-ms) var(--spring-smooth),
+      visibility 0s linear var(--spring-smooth-ms);
+  }
+}
+
+@media (max-height: 380px) {
+  #title:has(.name-step[data-state='open'], .name-step[data-state='busy']) .title-head {
+    opacity: 0;
+  }
+}
+
+.title-foot .title-fold {
+  max-height: calc(100dvh - 90px);
+}
+
+.title-fold .title-fold-inner {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}

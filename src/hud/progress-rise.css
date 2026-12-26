@@ -1,0 +1,169 @@
+.progress-rise {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 24px);
+  height: 0;
+  pointer-events: none;
+}
+
+.xp-rise,
+.level-rise {
+  position: absolute;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0;
+}
+
+.level-rise {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.xp-rise {
+  right: 0;
+  bottom: -14px;
+  transform-origin: right bottom;
+  transform: translateY(10px) scale(0.86);
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-bouncy-ms) var(--spring-bouncy);
+}
+
+.xp-rise.in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.xp-rise.out {
+  opacity: 0;
+  transform: translateY(-26px) scale(1);
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.xp-rise-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #cfe4f4;
+  text-shadow: var(--legible-shadow), 0 0 12px rgba(63, 149, 204, 0.55);
+}
+
+.level-rise {
+  bottom: 112px;
+  opacity: 1;
+  isolation: isolate;
+}
+
+.level-rise::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 420px;
+  height: 210px;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(6, 8, 14, 0.62), rgba(6, 8, 14, 0.3) 55%, transparent);
+}
+
+.level-rise::before,
+.level-rise-word,
+.level-rise-number,
+.level-rise-sub {
+  opacity: 0;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-bouncy-ms) var(--spring-bouncy);
+}
+
+.level-rise-word {
+  margin-right: -0.42em;
+  transform: translateY(18px);
+  color: #e9d3a4;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  text-shadow: var(--legible-shadow);
+}
+
+.level-rise-number {
+  transform: translateY(16px) scale(0.5);
+  color: #ffdf9e;
+  font-family: var(--serif);
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 0.98;
+  font-variant-numeric: lining-nums;
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.75),
+    0 0 34px rgba(255, 186, 84, 0.55);
+}
+
+.level-rise-sub {
+  margin-top: 4px;
+  transform: translateY(-8px);
+  color: var(--text);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-shadow: var(--legible-shadow);
+}
+
+body.touch:has(.level-rise) .tc-rotate {
+  opacity: 0;
+}
+
+.level-rise.in::before {
+  opacity: 1;
+}
+
+.level-rise.in :is(.level-rise-word, .level-rise-number, .level-rise-sub) {
+  opacity: 1;
+  transform: none;
+}
+
+.level-rise.in .level-rise-number {
+  transition-delay: 70ms;
+}
+
+.level-rise.in .level-rise-sub {
+  transition-delay: 260ms;
+}
+
+.level-rise.out::before {
+  opacity: 0;
+}
+
+.level-rise.out :is(.level-rise-word, .level-rise-number, .level-rise-sub) {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+body.touch .progress-rise {
+  left: var(--ph-hint-left);
+  right: var(--ph-hint-right);
+  bottom: calc(var(--ph-rise-bottom) + 10px);
+}
+
+body.touch .xp-rise {
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  bottom: 0;
+  transform-origin: center bottom;
+}
+
+body.touch .level-rise {
+  bottom: 24px;
+}
+
+body.touch .level-rise-number {
+  font-size: 68px;
+}

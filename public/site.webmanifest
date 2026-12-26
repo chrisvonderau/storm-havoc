@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Storm Havoc",
+  "short_name": "Storm Havoc",
+  "description": "An action RPG for one or two players under a living storm.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#171411",
+  "theme_color": "#171411",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

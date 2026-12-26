@@ -1,0 +1,363 @@
+{
+  "zones": {
+    "bleeding_street": {
+      "x": 0,
+      "z": 0,
+      "width": 108,
+      "depth": 120,
+      "texel": 0.5,
+      "fingerprint": "47bba16aebd42a44",
+      "directions": true
+    },
+    "crossing_works": {
+      "x": 0,
+      "z": 0,
+      "width": 108,
+      "depth": 99,
+      "texel": 0.5,
+      "fingerprint": "72460da627663b28"
+    },
+    "dam_of_hours": {
+      "x": 0,
+      "z": 0,
+      "width": 108,
+      "depth": 126,
+      "texel": 0.5,
+      "fingerprint": "102ccfcf6ef8882d"
+    },
+    "first_margin": {
+      "x": 0,
+      "z": 0,
+      "width": 108,
+      "depth": 120,
+      "texel": 0.5,
+      "fingerprint": "f05336eb9c532679"
+    },
+    "hall_of_time": {
+      "x": 0,
+      "z": 0,
+      "width": 80,
+      "depth": 60,
+      "texel": 0.5,
+      "fingerprint": "41d172ef9d3b93dd",
+      "directions": true
+    },
+    "hideout": {
+      "x": 0,
+      "z": 0,
+      "width": 56,
+      "depth": 44,
+      "texel": 0.5,
+      "fingerprint": "4c0e4aed213c7f9b",
+      "directions": true
+    },
+    "holding_vault": {
+      "x": 0,
+      "z": 0,
+      "width": 93,
+      "depth": 111,
+      "texel": 0.5,
+      "fingerprint": "9c39094f5039824d"
+    },
+    "keepers_gate": {
+      "x": 0,
+      "z": 0,
+      "width": 48,
+      "depth": 44,
+      "texel": 0.5,
+      "fingerprint": "4067245890e5539a",
+      "directions": true
+    },
+    "lampbreak_road": {
+      "x": 0,
+      "z": 0,
+      "width": 96,
+      "depth": 114,
+      "texel": 0.5,
+      "fingerprint": "5163e26ff1f5efb1",
+      "directions": true
+    },
+    "lava_depths": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "914381ca68625f38",
+      "directions": true
+    },
+    "lava_depths_2": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "3744e70907239b6f",
+      "directions": true
+    },
+    "lava_depths_3": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "91475f795b2684b7",
+      "directions": true
+    },
+    "ledger_court": {
+      "x": 0,
+      "z": 0,
+      "width": 38,
+      "depth": 38,
+      "texel": 0.5,
+      "fingerprint": "90aacdb5f13af6bb",
+      "directions": true
+    },
+    "ledger_hall": {
+      "x": 0,
+      "z": 0,
+      "width": 184,
+      "depth": 184,
+      "texel": 0.5,
+      "fingerprint": "e168430cd0f8fd7a"
+    },
+    "ledger_hall_2": {
+      "x": 0,
+      "z": 0,
+      "width": 184,
+      "depth": 184,
+      "texel": 0.5,
+      "fingerprint": "92473a7e4647ee2c"
+    },
+    "ledger_hall_3": {
+      "x": 0,
+      "z": 0,
+      "width": 184,
+      "depth": 184,
+      "texel": 0.5,
+      "fingerprint": "53f38a135d385e29"
+    },
+    "mended_ways": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "547f0a666bf2ddb0",
+      "directions": true
+    },
+    "mended_ways_2": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "1b974078b4d34e3a",
+      "directions": true
+    },
+    "mended_ways_3": {
+      "x": 0,
+      "z": 0,
+      "width": 360,
+      "depth": 360,
+      "texel": 0.5,
+      "fingerprint": "6b356f643bafe04a",
+      "directions": true
+    },
+    "mender_loom": {
+      "x": 0,
+      "z": 0,
+      "width": 48,
+      "depth": 48,
+      "texel": 0.5,
+      "fingerprint": "835482fe595fc080"
+    },
+    "next_moment": {
+      "x": 0,
+      "z": 0,
+      "width": 28,
+      "depth": 44,
+      "texel": 0.5,
+      "fingerprint": "8324977f57d5c045"
+    },
+    "open_crossing": {
+      "x": 0,
+      "z": 0,
+      "width": 96,
+      "depth": 120,
+      "texel": 0.5,
+      "fingerprint": "e7b30e23551d1b41"
+    },
+    "proving_ground": {
+      "x": 0,
+      "z": 0,
+      "width": 36,
+      "depth": 36,
+      "texel": 0.5,
+      "fingerprint": "1d9906ac5d2bbd0e"
+    },
+    "reeves_archive": {
+      "x": 0,
+      "z": 0,
+      "width": 84,
+      "depth": 102,
+      "texel": 0.5,
+      "fingerprint": "4b363d21e7e16ce7"
+    },
+    "sluice_yard": {
+      "x": 0,
+      "z": 0,
+      "width": 108,
+      "depth": 102,
+      "texel": 0.5,
+      "fingerprint": "c8ad7589de6f358b"
+    },
+    "still_heart": {
+      "x": 0,
+      "z": 0,
+      "width": 50,
+      "depth": 50,
+      "texel": 0.5,
+      "fingerprint": "ec190a56f6d90874"
+    },
+    "still_reach": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "bfeb4ea6f1fa8048",
+      "directions": true
+    },
+    "still_reach_2": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "f989a3af5758d85d",
+      "directions": true
+    },
+    "still_reach_3": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "6babb15caa0435fe"
+    },
+    "storm_eye": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "7e77600128a5031b",
+      "directions": true
+    },
+    "storm_rim": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "e1da6075e036db83",
+      "directions": true
+    },
+    "storm_rim_2": {
+      "x": 0,
+      "z": 0,
+      "width": 400,
+      "depth": 400,
+      "texel": 0.5,
+      "fingerprint": "d8aebbed061d161b",
+      "directions": true
+    },
+    "the_first_book": {
+      "x": 0,
+      "z": 0,
+      "width": 84,
+      "depth": 90,
+      "texel": 0.5,
+      "fingerprint": "28216d8930d142bf"
+    },
+    "the_landing": {
+      "x": 0,
+      "z": 0,
+      "width": 69,
+      "depth": 63,
+      "texel": 0.5,
+      "fingerprint": "3c564789cd6147e3",
+      "directions": true
+    },
+    "the_search": {
+      "x": 0,
+      "z": 0,
+      "width": 50,
+      "depth": 50,
+      "texel": 0.5,
+      "fingerprint": "e93daddd63ba7fdb",
+      "directions": true
+    },
+    "the_threshold": {
+      "x": 0,
+      "z": 0,
+      "width": 67.5,
+      "depth": 62.5,
+      "texel": 0.5,
+      "fingerprint": "dc56d38f07d80071"
+    },
+    "threads_seam": {
+      "x": 0,
+      "z": 0,
+      "width": 84,
+      "depth": 102,
+      "texel": 0.5,
+      "fingerprint": "606a30d45cad618e",
+      "directions": true
+    },
+    "torn_hearth": {
+      "x": 0,
+      "z": 0,
+      "width": 108,
+      "depth": 120,
+      "texel": 0.5,
+      "fingerprint": "cb74ae08baee16f2",
+      "directions": true
+    },
+    "under_hall": {
+      "x": 0,
+      "z": 0,
+      "width": 352,
+      "depth": 456,
+      "texel": 0.5,
+      "fingerprint": "08da23988472ea4a"
+    },
+    "under_hall_2": {
+      "x": 0,
+      "z": 0,
+      "width": 340,
+      "depth": 340,
+      "texel": 0.5,
+      "fingerprint": "16af6f95c9c25d13"
+    },
+    "under_hall_3": {
+      "x": 0,
+      "z": 0,
+      "width": 340,
+      "depth": 340,
+      "texel": 0.5,
+      "fingerprint": "9b88c27c85d900fe",
+      "directions": true
+    },
+    "wicks_harbour": {
+      "x": 0,
+      "z": 0,
+      "width": 84,
+      "depth": 102,
+      "texel": 0.5,
+      "fingerprint": "3cb197453ca72d73",
+      "directions": true
+    }
+  }
+}

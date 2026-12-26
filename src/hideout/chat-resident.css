@@ -1,0 +1,33 @@
+.chat-name.resident {
+  color: #f3d9a4;
+}
+
+.chat-name.resident:hover {
+  color: #fff0cf;
+}
+
+.chat-whisper .chat-name.resident {
+  color: #f3d9a4;
+}
+
+.chat-addressed {
+  color: var(--text-dim);
+  padding-right: 4px;
+}
+
+.chat-name.chat-addressee {
+  color: #c9b48a;
+}
+
+.chat-name.chat-addressee:hover {
+  color: #f0e2c2;
+}
+
+.chat-name.chat-mentioned {
+  color: inherit;
+  padding-right: 0;
+}
+
+.chat-name.chat-mentioned:hover {
+  color: #d4e6f6;
+}

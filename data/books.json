@@ -1,0 +1,40 @@
+[
+  {
+    "id": "journal",
+    "title": "A worn journal",
+    "pages": [
+      {
+        "id": "do_not",
+        "lines": [
+          "Do not."
+        ],
+        "address": "For {name}.",
+        "unnamed": "For you.",
+        "voice": "journal_do_not",
+        "when": [],
+        "sets": {
+          "opening": "read"
+        }
+      },
+      {
+        "id": "do_not_answered",
+        "lines": [
+          "Do not fix it.",
+          "Do not pick up the pen.",
+          "Do not build locks."
+        ],
+        "address": "For {name}.",
+        "unnamed": "For you.",
+        "voice": "journal_do_not_rest",
+        "when": [
+          {
+            "type": "flag",
+            "flag": "first_author_defeated",
+            "is": "defeated"
+          }
+        ],
+        "sets": {}
+      }
+    ]
+  }
+]

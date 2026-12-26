@@ -1,0 +1,667 @@
+{
+  "start": "hall_of_time",
+  "opening": "between",
+  "legacyFlags": {
+    "opening": "skipped"
+  },
+  "town": "hideout",
+  "withheld": [],
+  "restraint": [
+    {"when": [{"type": "flag", "flag": "first_choice", "is": "took_journal", "not": true}, {"type": "visited", "zone": "hall_of_time"}]}
+  ],
+  "recovery": {
+    "window": 0.8,
+    "magicWindow": 1.25,
+    "rareWindow": 2.5,
+    "stunCap": 1.2,
+    "magicCap": 1,
+    "rareCap": 0.8,
+    "breakDuration": 3,
+    "breakRest": 12,
+    "resistantGain": 0.25,
+    "lightGain": 0.29,
+    "maxGain": 0.55,
+    "perHeld": 3,
+    "fade": 0.2,
+    "interruptRest": 6,
+    "elite": 0.7,
+    "boss": 0.8,
+    "stunRest": 4,
+    "stunElite": 0.6,
+    "stunBoss": 0.35,
+    "leechElite": 0.5,
+    "leechBoss": 0.25,
+    "leechCap": 0.05,
+    "pullSpares": 0.8
+  },
+  "party": { "range": 24, "xpPerMember": 0.05, "lifePerMember": 0.45 },
+  "storyWard": { "radius": 4.5, "rise": 0.8, "fall": 0.8, "lifetime": null, "admits": ["player"], "stopsStrikes": true, "grace": 4 },
+  "scaling": {
+    "lifePerLevel": 0.3,
+    "damagePerLevel": 0.28,
+    "xpPerLevel": 0.15,
+    "xpBeyond": {"from": 30, "growth": 1.17, "lift": 1.75},
+    "ramp": { "from": 5, "to": 13, "lifePerLevel": 1.2, "damagePerLevel": 1.12 },
+    "lifeTimes": [{ "level": 13, "times": 1 }, { "level": 15, "times": 1.7 }, { "level": 18, "times": 2.8 }, { "level": 20, "times": 3.2 }, { "level": 48, "times": 3.2 }, { "level": 58, "times": 4.48 }]
+  },
+  "acts": [
+    {
+      "id": "act_1",
+      "title": "Act I",
+      "name": "",
+      "end": {"when": [{"type": "flag", "flag": "reeve_freed"}], "line": "That was one count. There will be another."},
+      "atlas": {
+        "width": 1600,
+        "height": 1000,
+        "compass": {
+          "x": 1440,
+          "y": 870
+        },
+        "places": [
+          {
+            "zone": "between",
+            "x": 380,
+            "y": 470,
+            "when": []
+          },
+          {
+            "zone": "hall_of_time",
+            "x": 790,
+            "y": 560,
+            "when": []
+          },
+          {
+            "zone": "hideout",
+            "x": 1200,
+            "y": 470,
+            "when": []
+          },
+          {
+            "zone": "keepers_gate",
+            "x": 800,
+            "y": 390,
+            "when": []
+          },
+          {
+            "zone": "under_hall",
+            "x": 655,
+            "y": 410,
+            "chain": "hourfall",
+            "when": [{"type": "flag", "flag": "keeper_defeated", "is": "defeated", "not": false}]
+          },
+          {
+            "zone": "ledger_hall",
+            "x": 665,
+            "y": 245,
+            "chain": "columned_hall",
+            "when": [{"type": "visited", "zone": "ledger_hall", "not": false}]
+          },
+          {
+            "zone": "under_hall_2",
+            "x": 555,
+            "y": 395,
+            "label": "Level 2",
+            "chain": "hourfall",
+            "when": [{"type": "visited", "zone": "under_hall", "not": false}]
+          },
+          {
+            "zone": "under_hall_3",
+            "x": 455,
+            "y": 365,
+            "label": "Level 3",
+            "chain": "hourfall",
+            "when": [{"type": "visited", "zone": "under_hall_2", "not": false}]
+          },
+          {
+            "zone": "ledger_hall_2",
+            "x": 765,
+            "y": 270,
+            "label": "Level 2",
+            "chain": "columned_hall",
+            "when": [{"type": "visited", "zone": "ledger_hall_2", "not": false}]
+          },
+          {
+            "zone": "ledger_hall_3",
+            "x": 865,
+            "y": 255,
+            "label": "Level 3",
+            "chain": "columned_hall",
+            "when": [{"type": "visited", "zone": "ledger_hall_3", "not": false}]
+          },
+          {
+            "zone": "ledger_court",
+            "x": 955,
+            "y": 300,
+            "chain": "columned_hall",
+            "when": [{"type": "visited", "zone": "ledger_court", "not": false}]
+          },
+          {
+            "zone": "lava_depths",
+            "x": 375,
+            "y": 305,
+            "chain": "lava",
+            "when": [{"type": "visited", "zone": "under_hall_3", "not": false}]
+          },
+          {
+            "zone": "lava_depths_2",
+            "x": 465,
+            "y": 260,
+            "label": "Level 2",
+            "chain": "lava",
+            "when": [{"type": "visited", "zone": "lava_depths", "not": false}]
+          },
+          {
+            "zone": "lava_depths_3",
+            "x": 565,
+            "y": 285,
+            "label": "Level 3",
+            "chain": "lava",
+            "when": [{"type": "visited", "zone": "lava_depths_2", "not": false}]
+          }
+        ],
+        "chains": [
+          {"id": "hourfall", "tint": "#a9c4b0"},
+          {"id": "lava", "tint": "#e0876b"},
+          {"id": "columned_hall", "tint": "#c9b8e6"}
+        ],
+        "roads": [
+          {
+            "from": "between",
+            "to": "hall_of_time",
+            "via": [
+              {
+                "x": 580,
+                "y": 540
+              }
+            ]
+          },
+          {
+            "from": "hall_of_time",
+            "to": "hideout",
+            "via": [
+              {
+                "x": 1000,
+                "y": 545
+              }
+            ]
+          },
+          {
+            "from": "between",
+            "to": "hideout",
+            "via": [
+              {
+                "x": 600,
+                "y": 650
+              },
+              {
+                "x": 1000,
+                "y": 660
+              }
+            ]
+          },
+          {
+            "from": "hall_of_time",
+            "to": "keepers_gate",
+            "via": [
+              {
+                "x": 792,
+                "y": 470
+              }
+            ]
+          },
+          {
+            "from": "keepers_gate",
+            "to": "under_hall",
+            "via": [
+              {
+                "x": 728,
+                "y": 372
+              }
+            ]
+          },
+          {
+            "from": "under_hall",
+            "to": "under_hall_2",
+            "via": [
+              {
+                "x": 605,
+                "y": 409
+              }
+            ]
+          },
+          {
+            "from": "under_hall_2",
+            "to": "under_hall_3",
+            "via": [
+              {
+                "x": 505,
+                "y": 386
+              }
+            ]
+          },
+          {
+            "from": "under_hall_3",
+            "to": "lava_depths",
+            "via": [
+              {
+                "x": 408,
+                "y": 342
+              }
+            ]
+          },
+          {
+            "from": "lava_depths",
+            "to": "lava_depths_2",
+            "via": [
+              {
+                "x": 416,
+                "y": 272
+              }
+            ]
+          },
+          {
+            "from": "lava_depths_2",
+            "to": "lava_depths_3",
+            "via": [
+              {
+                "x": 515,
+                "y": 262
+              }
+            ]
+          },
+          {
+            "from": "lava_depths_3",
+            "to": "ledger_hall",
+            "via": [
+              {
+                "x": 615,
+                "y": 255
+              }
+            ]
+          },
+          {
+            "from": "ledger_hall",
+            "to": "ledger_hall_2",
+            "via": [
+              {
+                "x": 712,
+                "y": 252
+              }
+            ]
+          },
+          {
+            "from": "ledger_hall_2",
+            "to": "ledger_hall_3",
+            "via": [
+              {
+                "x": 815,
+                "y": 257
+              }
+            ]
+          },
+          {
+            "from": "ledger_hall_3",
+            "to": "ledger_court",
+            "via": [
+              {
+                "x": 908,
+                "y": 272
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "kind": "coast",
+            "points": [
+              {
+                "x": 230,
+                "y": 420
+              },
+              {
+                "x": 300,
+                "y": 300
+              },
+              {
+                "x": 450,
+                "y": 230
+              },
+              {
+                "x": 650,
+                "y": 200
+              },
+              {
+                "x": 880,
+                "y": 215
+              },
+              {
+                "x": 1080,
+                "y": 180
+              },
+              {
+                "x": 1300,
+                "y": 210
+              },
+              {
+                "x": 1430,
+                "y": 320
+              },
+              {
+                "x": 1470,
+                "y": 480
+              },
+              {
+                "x": 1420,
+                "y": 650
+              },
+              {
+                "x": 1290,
+                "y": 770
+              },
+              {
+                "x": 1060,
+                "y": 810
+              },
+              {
+                "x": 820,
+                "y": 790
+              },
+              {
+                "x": 600,
+                "y": 760
+              },
+              {
+                "x": 420,
+                "y": 690
+              },
+              {
+                "x": 270,
+                "y": 590
+              }
+            ]
+          },
+          {
+            "kind": "marsh",
+            "points": [
+              {
+                "x": 640,
+                "y": 500
+              },
+              {
+                "x": 780,
+                "y": 480
+              },
+              {
+                "x": 900,
+                "y": 520
+              },
+              {
+                "x": 920,
+                "y": 620
+              },
+              {
+                "x": 800,
+                "y": 680
+              },
+              {
+                "x": 660,
+                "y": 650
+              }
+            ]
+          },
+          {
+            "kind": "ridge",
+            "points": [
+              {
+                "x": 520,
+                "y": 330
+              },
+              {
+                "x": 700,
+                "y": 290
+              },
+              {
+                "x": 900,
+                "y": 300
+              },
+              {
+                "x": 1100,
+                "y": 260
+              },
+              {
+                "x": 1320,
+                "y": 290
+              }
+            ]
+          },
+          {
+            "kind": "river",
+            "points": [
+              {
+                "x": 1000,
+                "y": 260
+              },
+              {
+                "x": 995,
+                "y": 400
+              },
+              {
+                "x": 1050,
+                "y": 580
+              },
+              {
+                "x": 1015,
+                "y": 700
+              },
+              {
+                "x": 1040,
+                "y": 800
+              }
+            ]
+          },
+          {
+            "kind": "forest",
+            "points": [
+              {
+                "x": 1270,
+                "y": 560
+              },
+              {
+                "x": 1380,
+                "y": 540
+              },
+              {
+                "x": 1410,
+                "y": 640
+              },
+              {
+                "x": 1330,
+                "y": 720
+              },
+              {
+                "x": 1250,
+                "y": 680
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "The Hall of Time",
+            "x": 790,
+            "y": 745,
+            "size": 20,
+            "tilt": -4
+          }
+        ]
+      }
+    },
+    {
+      "id": "act_2",
+      "title": "Act II",
+      "name": "",
+      "end": {"when": [{"type": "flag", "flag": "seeker_defeated"}], "line": "Something looked for you across every gap. It has stopped looking, for now."},
+      "atlas": {
+        "width": 1600,
+        "height": 1000,
+        "compass": {"x": 1440, "y": 870},
+        "chains": [
+          {"id": "the_still", "tint": "#b9bfc8"},
+          {"id": "the_mended", "tint": "#d2ad84"},
+          {"id": "the_storm", "tint": "#8fb3e6"}
+        ],
+        "places": [
+          {"zone": "still_reach", "x": 420, "y": 600, "chain": "the_still", "when": [{"type": "flag", "flag": "reeve_freed", "is": "freed", "not": false}]},
+          {"zone": "still_reach_2", "x": 545, "y": 540, "label": "Level 2", "chain": "the_still", "when": [{"type": "visited", "zone": "still_reach", "not": false}]},
+          {"zone": "still_reach_3", "x": 670, "y": 490, "label": "Level 3", "chain": "the_still", "when": [{"type": "visited", "zone": "still_reach_2", "not": false}]},
+          {"zone": "still_heart", "x": 800, "y": 440, "chain": "the_still", "when": [{"type": "visited", "zone": "still_heart", "not": false}]},
+          {"zone": "mended_ways", "x": 930, "y": 500, "chain": "the_mended", "when": [{"type": "visited", "zone": "mended_ways", "not": false}]},
+          {"zone": "mended_ways_2", "x": 1040, "y": 560, "label": "Level 2", "chain": "the_mended", "when": [{"type": "visited", "zone": "mended_ways", "not": false}]},
+          {"zone": "mended_ways_3", "x": 1160, "y": 520, "label": "Level 3", "chain": "the_mended", "when": [{"type": "visited", "zone": "mended_ways_2", "not": false}]},
+          {"zone": "mender_loom", "x": 1270, "y": 460, "chain": "the_mended", "when": [{"type": "visited", "zone": "mender_loom", "not": false}]},
+          {"zone": "storm_rim", "x": 1345, "y": 380, "chain": "the_storm", "when": [{"type": "visited", "zone": "storm_rim", "not": false}]},
+          {"zone": "storm_rim_2", "x": 1430, "y": 300, "label": "Level 2", "chain": "the_storm", "when": [{"type": "visited", "zone": "storm_rim", "not": false}]},
+          {"zone": "storm_eye", "x": 1495, "y": 215, "chain": "the_storm", "when": [{"type": "visited", "zone": "storm_rim_2", "not": false}]},
+          {"zone": "the_search", "x": 1545, "y": 95, "chain": "the_storm", "when": [{"type": "visited", "zone": "the_search", "not": false}]}
+        ],
+        "roads": [
+          {"from": "still_reach", "to": "still_reach_2", "via": [{"x": 482, "y": 578}]},
+          {"from": "still_reach_2", "to": "still_reach_3", "via": [{"x": 607, "y": 506}]},
+          {"from": "still_reach_3", "to": "still_heart", "via": [{"x": 735, "y": 470}]},
+          {"from": "still_heart", "to": "mended_ways", "via": [{"x": 862, "y": 462}]},
+          {"from": "mended_ways", "to": "mended_ways_2", "via": [{"x": 985, "y": 540}]},
+          {"from": "mended_ways_2", "to": "mended_ways_3", "via": [{"x": 1100, "y": 550}]},
+          {"from": "mended_ways_3", "to": "mender_loom", "via": [{"x": 1215, "y": 480}]},
+          {"from": "mender_loom", "to": "storm_rim", "via": [{"x": 1312, "y": 412}]},
+          {"from": "storm_rim", "to": "storm_rim_2", "via": [{"x": 1392, "y": 332}]},
+          {"from": "storm_rim_2", "to": "storm_eye", "via": [{"x": 1468, "y": 262}]},
+          {"from": "storm_eye", "to": "the_search", "via": [{"x": 1525, "y": 152}]}
+        ],
+        "features": [],
+        "labels": [
+          {
+            "text": "The Mended Ways",
+            "x": 1100,
+            "y": 630,
+            "size": 20,
+            "tilt": 3
+          },
+          {
+            "text": "The Storm Rim",
+            "x": 1300,
+            "y": 250,
+            "size": 20,
+            "tilt": -6
+          }
+        ]
+      }
+    },
+    {
+      "id": "act_3",
+      "title": "Act III",
+      "name": "The Shared Threshold",
+      "end": {"when":[{"type":"flag","flag":"threshold_choice"}],"line":"The lamps are lit on the other side."},
+      "atlas": {
+        "width": 1280,
+        "height": 800,
+        "compass": {"x":1110,"y":660},
+        "chains": [
+          {"id":"broken_lights","tint":"#93856c"},
+          {"id":"held_crossing","tint":"#9b7770"},
+          {"id":"far_bank","tint":"#71828a"}
+        ],
+        "places": [
+          {"zone":"lampbreak_road","x":240,"y":605,"chain":"broken_lights","when":[{"type":"flag","flag":"seeker_defeated","is":"defeated"}]},
+          {"zone":"sluice_yard","x":425,"y":530,"chain":"broken_lights","when":[{"type":"visited","zone":"lampbreak_road"}]},
+          {"zone":"holding_vault","x":595,"y":560,"chain":"held_crossing","when":[{"type":"visited","zone":"sluice_yard"}]},
+          {"zone":"crossing_works","x":755,"y":430,"chain":"held_crossing","when":[{"type":"visited","zone":"holding_vault"}]},
+          {"zone":"the_threshold","x":890,"y":305,"chain":"far_bank","when":[{"type":"visited","zone":"crossing_works"}]},
+          {"zone":"the_landing","x":1070,"y":220,"chain":"far_bank","when":[{"type":"flag","flag":"threshold_choice"}]}
+        ],
+        "roads": [
+          {"from":"lampbreak_road","to":"sluice_yard","via":[{"x":310,"y":573},{"x":378,"y":551}]},
+          {"from":"sluice_yard","to":"holding_vault","via":[{"x":493,"y":516},{"x":548,"y":540}]},
+          {"from":"holding_vault","to":"crossing_works","via":[{"x":625,"y":516},{"x":691,"y":498},{"x":726,"y":465}]},
+          {"from":"crossing_works","to":"the_threshold","via":[{"x":828,"y":389},{"x":843,"y":337}]},
+          {"from":"the_threshold","to":"the_landing","via":[{"x":962,"y":270},{"x":1023,"y":248}]}
+        ],
+        "features": [
+          {"kind":"coast","points":[{"x":64,"y":641},{"x":111,"y":565},{"x":199,"y":510},{"x":272,"y":476},{"x":315,"y":374},{"x":492,"y":390},{"x":563,"y":426},{"x":646,"y":353},{"x":808,"y":211},{"x":845,"y":113},{"x":1012,"y":83},{"x":1158,"y":114},{"x":1210,"y":207},{"x":1156,"y":335},{"x":1112,"y":401},{"x":1190,"y":498},{"x":1151,"y":567},{"x":1045,"y":577},{"x":923,"y":520},{"x":806,"y":562},{"x":747,"y":626},{"x":611,"y":676},{"x":509,"y":641},{"x":405,"y":685},{"x":282,"y":696},{"x":167,"y":733}]},
+          {"kind":"river","points":[{"x":533,"y":391},{"x":541,"y":460},{"x":518,"y":521},{"x":545,"y":558},{"x":563,"y":609},{"x":553,"y":650}]},
+          {"kind":"marsh","points":[{"x":336,"y":496},{"x":421,"y":449},{"x":498,"y":471},{"x":473,"y":539},{"x":394,"y":568},{"x":341,"y":552}]},
+          {"kind":"ridge","points":[{"x":616,"y":431},{"x":680,"y":378},{"x":709,"y":306},{"x":782,"y":266},{"x":815,"y":224}]},
+          {"kind":"ridge","points":[{"x":712,"y":583},{"x":805,"y":528},{"x":907,"y":448},{"x":1008,"y":395}]},
+          {"kind":"forest","points":[{"x":1007,"y":124},{"x":1089,"y":130},{"x":1171,"y":164},{"x":1147,"y":201},{"x":1032,"y":194},{"x":981,"y":176}]}
+        ],
+        "labels": [
+          {"text":"The Sluices","x":428,"y":457,"size":18,"tilt":-6},
+          {"text":"The Far Bank","x":1070,"y":339,"size":22,"tilt":-8}
+        ]
+      }
+    },
+    {
+      "id": "act_4",
+      "title": "Act IV",
+      "name": "The Uncounted Shore",
+      "end": {"when":[{"type":"flag","flag":"first_author_defeated","is":"defeated"}],"line":"The dam breaks open, and the Storm goes home."},
+      "atlas": {
+        "width": 1280,
+        "height": 800,
+        "compass": {"x":1110,"y":660},
+        "chains": [
+          {"id":"shore_seam","tint":"#86a8b8"},
+          {"id":"broken_hearth","tint":"#b8886e"},
+          {"id":"first_dam","tint":"#6d7a96"}
+        ],
+        "places": [
+          {"zone":"open_crossing","x":220,"y":560,"chain":"shore_seam","when":[{"type":"flag","flag":"threshold_choice"}]},
+          {"zone":"bleeding_street","x":420,"y":490,"chain":"shore_seam","when":[{"type":"visited","zone":"open_crossing"}]},
+          {"zone":"wicks_harbour","x":340,"y":620,"chain":"shore_seam","when":[{"type":"visited","zone":"bleeding_street"}]},
+          {"zone":"torn_hearth","x":620,"y":430,"chain":"broken_hearth","when":[{"type":"visited","zone":"bleeding_street"}]},
+          {"zone":"threads_seam","x":700,"y":560,"chain":"broken_hearth","when":[{"type":"visited","zone":"torn_hearth"}]},
+          {"zone":"first_margin","x":820,"y":340,"chain":"first_dam","when":[{"type":"visited","zone":"torn_hearth"}]},
+          {"zone":"reeves_archive","x":720,"y":210,"chain":"first_dam","when":[{"type":"visited","zone":"first_margin"}]},
+          {"zone":"dam_of_hours","x":1000,"y":230,"chain":"first_dam","when":[{"type":"visited","zone":"first_margin"}]},
+          {"zone":"the_first_book","x":1140,"y":140,"chain":"first_dam","when":[{"type":"visited","zone":"dam_of_hours"}]}
+        ],
+        "roads": [
+          {"from":"open_crossing","to":"bleeding_street","via":[{"x":315,"y":532}]},
+          {"from":"bleeding_street","to":"wicks_harbour","via":[{"x":375,"y":560}]},
+          {"from":"bleeding_street","to":"torn_hearth","via":[{"x":520,"y":465}]},
+          {"from":"torn_hearth","to":"threads_seam","via":[{"x":665,"y":500}]},
+          {"from":"torn_hearth","to":"first_margin","via":[{"x":725,"y":390}]},
+          {"from":"first_margin","to":"reeves_archive","via":[{"x":770,"y":275}]},
+          {"from":"first_margin","to":"dam_of_hours","via":[{"x":915,"y":285}]},
+          {"from":"dam_of_hours","to":"the_first_book","via":[{"x":1075,"y":182}]}
+        ],
+        "features": [
+          {"kind":"coast","points":[{"x":72,"y":612},{"x":128,"y":508},{"x":214,"y":438},{"x":346,"y":398},{"x":466,"y":336},{"x":608,"y":286},{"x":746,"y":204},{"x":892,"y":124},{"x":1064,"y":108},{"x":1188,"y":182},{"x":1204,"y":312},{"x":1144,"y":454},{"x":1038,"y":564},{"x":884,"y":618},{"x":706,"y":654},{"x":520,"y":676},{"x":318,"y":688},{"x":156,"y":706}]},
+          {"kind":"river","points":[{"x":498,"y":344},{"x":518,"y":428},{"x":504,"y":518},{"x":532,"y":602},{"x":514,"y":668}]},
+          {"kind":"ridge","points":[{"x":734,"y":256},{"x":818,"y":220},{"x":912,"y":176},{"x":1016,"y":154}]},
+          {"kind":"ridge","points":[{"x":836,"y":448},{"x":934,"y":392},{"x":1032,"y":332},{"x":1118,"y":274}]}
+        ],
+        "labels": [
+          {"text":"The Uncounted Shore","x":420,"y":620,"size":20,"tilt":-4},
+          {"text":"The First Dam","x":980,"y":365,"size":22,"tilt":-9}
+        ]
+      }
+    }
+  ],
+  "retired": {
+    "zones": [
+      "stillhold",
+      "duskway",
+      "dusks_end",
+      "the_spill",
+      "the_coursework",
+      "drowned_bastion",
+      "the_still",
+      "shallows",
+      "waystation"
+    ],
+    "to": "hideout",
+    "flags": {
+      "road": "rerouted"
+    }
+  }
+}

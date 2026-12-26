@@ -1,0 +1,91 @@
+.chart-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: min(250px, calc(100% - 20px));
+  padding: 8px 10px 9px;
+  border-radius: 4px;
+  background: rgba(7, 9, 14, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 3px 0 0 color-mix(in srgb, var(--tint, #8fd8ff) 45%, transparent);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  will-change: transform, translate;
+  transition:
+    opacity var(--spring-exit-ms) var(--spring-exit),
+    transform var(--spring-smooth-ms) var(--spring-smooth),
+    box-shadow var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.chart-card-body {
+  position: relative;
+}
+
+.chart-card-body.fits {
+  overflow: hidden;
+  animation: chart-card-fits var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+@keyframes chart-card-fits {
+  from {
+    height: var(--card-from);
+  }
+
+  to {
+    height: var(--card-to);
+  }
+}
+
+.chart-card-past {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  pointer-events: none;
+  animation: card-past var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.chart-card-past > .chart-card-inner {
+  animation: none;
+}
+
+.chart-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--spring-snappy-ms) var(--spring-snappy),
+    transform var(--spring-smooth-ms) var(--spring-smooth),
+    box-shadow var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.chart-card.touch.visible {
+  pointer-events: auto;
+}
+
+.chart-card:not(.visible) .chart-action.shown {
+  pointer-events: none;
+}
+
+.chart-card:not(.touch) .chart-action.shown {
+  padding-left: 0;
+  color: var(--text-dim);
+  background: transparent;
+  cursor: var(--pointer-calm, default);
+  pointer-events: none;
+}
+
+.chart-card.gliding {
+  transition:
+    opacity var(--spring-exit-ms) var(--spring-exit),
+    transform var(--spring-smooth-ms) var(--spring-smooth),
+    box-shadow var(--spring-smooth-ms) var(--spring-smooth),
+    translate var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.chart-card.gliding.visible {
+  transition:
+    opacity var(--spring-snappy-ms) var(--spring-snappy),
+    transform var(--spring-smooth-ms) var(--spring-smooth),
+    box-shadow var(--spring-smooth-ms) var(--spring-smooth),
+    translate var(--spring-smooth-ms) var(--spring-smooth);
+}

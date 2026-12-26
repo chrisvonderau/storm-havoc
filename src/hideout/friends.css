@@ -1,0 +1,101 @@
+.chat-slot {
+  flex: none;
+}
+
+.friends {
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    translate var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.friends.shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.friends-inner {
+  border-radius: 4px;
+}
+
+.friends.shown .friends-inner {
+  pointer-events: auto;
+}
+
+.friends-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-radius: 4px;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  cursor: var(--pointer-act, pointer);
+  transition: background-color var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.friends-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.friends-title {
+  font-weight: 700;
+}
+
+.friends-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ember);
+  color: #10141c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.friends-badge.shown {
+  display: inline-flex;
+}
+
+.friends-header.has-incoming .friends-title {
+  color: var(--ember);
+}
+
+.friends-summary {
+  position: relative;
+  flex: 1;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+.friends-count {
+  display: inline-block;
+  animation: friends-count-in var(--spring-snappy-ms) var(--spring-snappy) backwards;
+  transition:
+    opacity var(--spring-snappy-ms) var(--spring-snappy),
+    translate var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.friends-count.leaving {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  translate: 0 -6px;
+}
+
+@keyframes friends-count-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}

@@ -1,0 +1,191 @@
+.site-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(18, 15, 13, 0.76);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.site-auth-backdrop[hidden] {
+  display: none;
+}
+
+.site-auth-card {
+  width: min(420px, 100%);
+  padding: 24px;
+  border-radius: 2px;
+  border: 0;
+  background: var(--site-surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  color: var(--site-text);
+}
+
+.site-auth-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.site-auth-top h2 {
+  margin: 0;
+  font-family: var(--ui-heading, "Alegreya", Georgia, serif);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.site-auth-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--r-md, 4px);
+  background: transparent;
+  color: rgba(245, 240, 233, 0.7);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease), color var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease);
+}
+
+.site-auth-close:hover,
+.site-auth-close:focus-visible {
+  color: var(--site-text);
+  background: rgba(255, 224, 184, 0.08);
+}
+
+.site-auth-lead {
+  margin: 0 0 18px;
+  color: rgba(245, 240, 233, 0.7);
+  font-family: var(--ui-sans, "Alegreya Sans", sans-serif);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.site-auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--r-md, 4px);
+  background: rgba(255, 224, 184, 0.07);
+  color: var(--site-text);
+  font-family: var(--ui-sans, "Alegreya Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease), border-color var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease);
+}
+
+.site-auth-google:hover,
+.site-auth-google:focus-visible {
+  background: rgba(255, 224, 184, 0.13);
+  border-color: rgba(232, 171, 127, 0.55);
+}
+
+.site-auth-google:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.site-auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: rgba(245, 240, 233, 0.44);
+  font-family: var(--ui-sans, "Alegreya Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.site-auth-or::before,
+.site-auth-or::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(255, 224, 184, 0.1);
+}
+
+.site-auth-form {
+  display: grid;
+  gap: 10px;
+}
+
+.site-auth-label {
+  display: grid;
+  gap: 5px;
+  font-family: var(--ui-sans, "Alegreya Sans", sans-serif);
+  font-size: 13px;
+  color: rgba(245, 240, 233, 0.74);
+}
+
+.site-auth-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-md, 4px);
+  background: #100d0b;
+  color: var(--site-text);
+  font-family: var(--ui-sans, "Alegreya Sans", sans-serif);
+  font-size: 14px;
+  transition: border-color var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease);
+}
+
+.site-auth-input:focus {
+  border-color: var(--site-accent);
+}
+
+.site-auth-submit {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--r-md, 4px);
+  background: var(--site-accent);
+  color: var(--site-accent-fg);
+  font-family: var(--ui-heading, "Alegreya", Georgia, serif);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease), transform var(--spring-ios-interactive-ms, 260ms) var(--spring-ios-interactive, ease);
+}
+
+.site-auth-submit:hover,
+.site-auth-submit:focus-visible {
+  background: var(--site-accent-hi);
+}
+
+.site-auth-submit:active {
+  transform: scale(0.98);
+}
+
+.site-auth-submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.site-auth-note {
+  margin: 12px 0 0;
+  font-family: var(--ui-sans, "Alegreya Sans", sans-serif);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--site-accent-hi);
+}
+
+.site-auth-note.error {
+  color: #f4a4a4;
+}
+
+.site-auth-turnstile {
+  min-height: 0;
+}

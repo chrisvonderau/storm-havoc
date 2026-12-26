@@ -1,0 +1,294 @@
+import { Vector2 } from 'three';
+import { piecesHolding } from '../../sim/world/count.ts';
+import type { MonsterState, World } from '../../sim/world/types.ts';
+import type { IsoCamera } from './iso-camera.ts';
+import type { TagSize, TagSizes } from './tag-sizes.ts';
+import { browserTagMeasure, clientBox, createTagSizes } from './tag-sizes.ts';
+import { floorUp } from './terrain-lift.ts';
+import { NAME_PLATES, clearPlates, namePlateOf, plateWanted } from './name-plates.ts';
+import type { NamePlate, PlateBox } from './name-plates.ts';
+import type { PackRankDef } from '../../sim/content/rank-types.ts';
+
+export const HEALTH_BARS = {
+  width: 38,
+  bossWidth: 60,
+  height: 3,
+  bossHeight: 4,
+  pieceWidth: 64,
+  pieceHeight: 6,
+  lift: 0.45,
+  fillRate: 16,
+  trailRate: 3.2,
+  trailHold: 0.32,
+  fadeRate: 12,
+  gone: 0.02,
+  back: { rgb: '6, 8, 12', alpha: 0.6 },
+  fill: { rgb: '108, 66, 62', alpha: 0.85 },
+  trail: { rgb: '214, 200, 186', alpha: 0.26 },
+  glow: 'rgba(150, 96, 88, 0.35)',
+  pieceBack: { rgb: '6, 8, 12', alpha: 0.82 },
+  pieceFill: { rgb: '226, 178, 88', alpha: 1 },
+  pieceTrail: { rgb: '250, 236, 206', alpha: 0.5 },
+  pieceGlow: 'rgba(232, 196, 106, 0.6)',
+  glowBlur: 5,
+  ends: 0.24,
+  sampleFill: 0.6,
+} as const;
+
+export interface BarTone {
+  readonly rgb: string;
+  readonly alpha: number;
+}
+
+export interface FadeStop {
+  readonly at: number;
+  readonly color: string;
+}
+
+export function endStops(tone: BarTone, ends: number): readonly FadeStop[] {
+  const clear: string = `rgba(${tone.rgb}, 0)`;
+  const full: string = `rgba(${tone.rgb}, ${tone.alpha})`;
+  return [
+    { at: 0, color: clear },
+    { at: ends, color: full },
+    { at: 1 - ends, color: full },
+    { at: 1, color: clear },
+  ];
+}
+
+interface BarStops {
+  readonly back: readonly FadeStop[];
+  readonly trail: readonly FadeStop[];
+  readonly fill: readonly FadeStop[];
+}
+
+export type BarKind = 'plain' | 'boss' | 'piece';
+
+interface BarLook {
+  readonly width: number;
+  readonly height: number;
+  readonly stops: BarStops;
+  readonly glow: string;
+}
+
+const STOPS: BarStops = {
+  back: endStops(HEALTH_BARS.back, HEALTH_BARS.ends),
+  trail: endStops(HEALTH_BARS.trail, HEALTH_BARS.ends),
+  fill: endStops(HEALTH_BARS.fill, HEALTH_BARS.ends),
+};
+
+const PIECE_STOPS: BarStops = {
+  back: endStops(HEALTH_BARS.pieceBack, HEALTH_BARS.ends),
+  trail: endStops(HEALTH_BARS.pieceTrail, HEALTH_BARS.ends),
+  fill: endStops(HEALTH_BARS.pieceFill, HEALTH_BARS.ends),
+};
+
+const LOOKS: Readonly<Record<BarKind, BarLook>> = {
+  plain: { width: HEALTH_BARS.width, height: HEALTH_BARS.height, stops: STOPS, glow: HEALTH_BARS.glow },
+  boss: { width: HEALTH_BARS.bossWidth, height: HEALTH_BARS.bossHeight, stops: STOPS, glow: HEALTH_BARS.glow },
+  piece: { width: HEALTH_BARS.pieceWidth, height: HEALTH_BARS.pieceHeight, stops: PIECE_STOPS, glow: HEALTH_BARS.pieceGlow },
+};
+
+export function lookOf(kind: BarKind): BarLook {
+  return LOOKS[kind];
+}
+
+export function holdingPieces(world: World): Set<number> {
+  const held: Set<number> = new Set<number>();
+  for (const monster of world.monsters) {
+    if (monster.def.boss === null || !monster.alive) continue;
+    for (const piece of piecesHolding(world, monster)) if (piece.alive) held.add(piece.id);
+  }
+  return held;
+}
+
+export function barKindOf(monster: Pick<MonsterState, 'id' | 'def'>, pieces: ReadonlySet<number>): BarKind {
+  if (monster.def.boss !== null) return 'boss';
+  return pieces.has(monster.id) ? 'piece' : 'plain';
+}
+
+interface BarState {
+  fill: number;
+  trail: number;
+  hold: number;
+  alpha: number;
+  wanted: boolean;
+  width: number;
+  height: number;
+  name: number;
+}
+
+type BarSize = Pick<BarState, 'width' | 'height' | 'fill' | 'trail'>;
+
+interface BarDraw {
+  readonly id: number;
+  readonly state: BarState;
+  readonly look: BarLook;
+  readonly left: number;
+  readonly top: number;
+  readonly x: number;
+  readonly plate: NamePlate | null;
+}
+
+export interface HealthBars {
+  update(dt: number, world: World, heightOf: (actorId: number) => number): void;
+}
+
+function approach(current: number, target: number, dt: number, rate: number): number {
+  return current + (target - current) * (1 - Math.exp(-rate * dt));
+}
+
+export function plateOfMonster(monster: MonsterState, ranks: readonly PackRankDef[]): NamePlate | null {
+  return namePlateOf({ name: monster.def.name, boss: monster.def.boss !== null, rank: monster.def.rank }, ranks);
+}
+
+export function plateShown(monster: MonsterState, world: World): boolean {
+  return plateWanted({ alive: monster.alive, yielded: monster.yielded, aggro: monster.aggro, life: monster.life, maxLife: monster.maxLife, pos: monster.pos, hidden: monster.def.dormant !== null || monster.def.behaviour.type === 'ambush' }, world.player.pos);
+}
+
+function plateFont(plate: NamePlate): string {
+  return plate.major ? NAME_PLATES.majorFont : NAME_PLATES.minorFont;
+}
+
+function plateBox(target: CanvasRenderingContext2D, draw: BarDraw, plate: NamePlate): PlateBox {
+  target.font = plateFont(plate);
+  const height: number = plate.major ? NAME_PLATES.majorHeight : NAME_PLATES.minorHeight;
+  return { id: draw.id, major: plate.major, x: draw.x, y: draw.top - NAME_PLATES.gap - height / 2, width: target.measureText(plate.name).width, height };
+}
+
+function drawName(target: CanvasRenderingContext2D, plate: NamePlate, x: number, y: number): void {
+  target.font = plateFont(plate);
+  target.textAlign = 'center';
+  target.textBaseline = 'alphabetic';
+  target.shadowColor = NAME_PLATES.shadow;
+  target.shadowBlur = NAME_PLATES.shadowBlur;
+  target.fillStyle = plate.color;
+  target.fillText(plate.name, x, y);
+  target.shadowBlur = 0;
+}
+
+export function barWanted(monster: Pick<MonsterState, 'alive' | 'life' | 'maxLife'>, kind: BarKind = 'plain'): boolean {
+  return monster.alive && (monster.life < monster.maxLife || kind === 'piece');
+}
+
+function layer(target: CanvasRenderingContext2D, stops: readonly FadeStop[], left: number, top: number, full: number, span: number, barHeight: number): void {
+  const shade: CanvasGradient = target.createLinearGradient(left, 0, left + full, 0);
+  for (const stop of stops) shade.addColorStop(stop.at, stop.color);
+  target.fillStyle = shade;
+  target.fillRect(left, top, span, barHeight);
+}
+
+function drawBar(target: CanvasRenderingContext2D, look: BarLook, left: number, top: number, size: BarSize): void {
+  layer(target, look.stops.back, left, top, size.width, size.width, size.height);
+  layer(target, look.stops.trail, left, top, size.width, size.width * size.trail, size.height);
+  target.shadowColor = look.glow;
+  target.shadowBlur = HEALTH_BARS.glowBlur;
+  layer(target, look.stops.fill, left, top, size.width, size.width * size.fill, size.height);
+  target.shadowBlur = 0;
+}
+
+export function drawSampleBar(target: CanvasRenderingContext2D, name: string, left: number, top: number): void {
+  const look: BarLook = lookOf('boss');
+  drawBar(target, look, left, top, { width: look.width, height: look.height, fill: HEALTH_BARS.sampleFill, trail: 1 });
+  drawName(target, { name, color: NAME_PLATES.bossColor, major: true }, left + look.width / 2, top - NAME_PLATES.gap);
+}
+
+export function canvasVisibility(drawn: boolean): string {
+  return drawn ? '' : 'hidden';
+}
+
+export function createHealthBars(root: HTMLElement, camera: IsoCamera): HealthBars {
+  const canvas: HTMLCanvasElement = document.createElement('canvas');
+  canvas.className = 'health-canvas';
+  root.prepend(canvas);
+  const rootSize: TagSizes<HTMLElement> = createTagSizes(browserTagMeasure(clientBox));
+  const context: CanvasRenderingContext2D | null = canvas.getContext('2d');
+  const states: Map<number, BarState> = new Map<number, BarState>();
+  const seen: Set<number> = new Set<number>();
+  let drawn: boolean = true;
+  let shown: boolean = true;
+  const point: Vector2 = new Vector2();
+  let width: number = 0;
+  let height: number = 0;
+  let scale: number = 0;
+
+  const fit = (): void => {
+    const nextScale: number = window.devicePixelRatio;
+    const box: TagSize = rootSize.size(root);
+    if (box.width === width && box.height === height && nextScale === scale) return;
+    width = box.width;
+    height = box.height;
+    scale = nextScale;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    drawn = false;
+  };
+
+  return {
+    update(dt: number, world: World, heightOf: (actorId: number) => number): void {
+      if (context === null) return;
+      fit();
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      if (drawn) context.clearRect(0, 0, width, height);
+      drawn = false;
+      seen.clear();
+      const pieces: Set<number> = holdingPieces(world);
+      const ranks: readonly PackRankDef[] = world.content.packRanks.ranks;
+      const draws: BarDraw[] = [];
+      for (const monster of world.monsters) {
+        const kind: BarKind = barKindOf(monster, pieces);
+        const plate: NamePlate | null = plateOfMonster(monster, ranks);
+        const wanted: boolean = barWanted(monster, kind) || (plate !== null && plateShown(monster, world));
+        let state: BarState | undefined = states.get(monster.id);
+        if (state === undefined) {
+          if (!wanted) continue;
+          state = { fill: 1, trail: 1, hold: 0, alpha: 0, wanted, width: lookOf(kind).width, height: lookOf(kind).height, name: 0 };
+          states.set(monster.id, state);
+        }
+        seen.add(monster.id);
+        const ratio: number = Math.max(0, monster.life / monster.maxLife);
+        if (wanted) {
+          if (ratio < state.fill - 0.001) state.hold = HEALTH_BARS.trailHold;
+          if (ratio > state.trail) state.trail = ratio;
+          state.wanted = true;
+        } else {
+          state.wanted = false;
+        }
+        state.fill = approach(state.fill, ratio, dt, HEALTH_BARS.fillRate);
+        state.hold = Math.max(0, state.hold - dt);
+        if (state.hold === 0) state.trail = approach(state.trail, ratio, dt, HEALTH_BARS.trailRate);
+        state.alpha = approach(state.alpha, state.wanted ? 1 : 0, dt, plate === null ? HEALTH_BARS.fadeRate : NAME_PLATES.fadeRate);
+        if (state.alpha < HEALTH_BARS.gone && !state.wanted) {
+          states.delete(monster.id);
+          continue;
+        }
+        camera.project(monster.pos.x, floorUp(monster.pos.x, heightOf(monster.id) + HEALTH_BARS.lift, monster.pos.z), monster.pos.z, point);
+        const look: BarLook = lookOf(kind);
+        const plateWidth: number = plate === null ? 0 : plate.major ? NAME_PLATES.majorWidth : NAME_PLATES.minorWidth;
+        state.width = approach(state.width, Math.max(look.width, plateWidth), dt, HEALTH_BARS.fillRate);
+        state.height = approach(state.height, look.height, dt, HEALTH_BARS.fillRate);
+        draws.push({ id: monster.id, state, look, left: point.x - state.width / 2, top: point.y - state.height / 2, x: point.x, plate });
+      }
+      const boxes: PlateBox[] = [];
+      for (const draw of draws) if (draw.plate !== null) boxes.push(plateBox(context, draw, draw.plate));
+      const clear: ReadonlySet<number> = clearPlates(boxes);
+      for (const draw of draws) {
+        const { state, look, left, top } = draw;
+        drawn = true;
+        context.globalAlpha = state.alpha;
+        drawBar(context, look, left, top, state);
+        state.name = approach(state.name, clear.has(draw.id) ? 1 : 0, dt, NAME_PLATES.fadeRate);
+        if (draw.plate === null || state.name < HEALTH_BARS.gone) continue;
+        context.globalAlpha = state.alpha * state.name;
+        drawName(context, draw.plate, draw.x, top - NAME_PLATES.gap);
+      }
+      for (const id of states.keys()) {
+        if (!seen.has(id)) states.delete(id);
+      }
+      context.globalAlpha = 1;
+      if (drawn === shown) return;
+      shown = drawn;
+      canvas.style.visibility = canvasVisibility(drawn);
+    },
+  };
+}

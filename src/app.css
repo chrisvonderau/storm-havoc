@@ -1,0 +1,316 @@
+@import "@fontsource/alegreya-sans/latin-400.css";
+@import "@fontsource/alegreya-sans/latin-500.css";
+@import "@fontsource/alegreya-sans/latin-700.css";
+@import "./tokens.css";
+@import "./pointer.css";
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("@fontsource/cinzel/files/cinzel-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("@fontsource/cinzel/files/cinzel-latin-700-normal.woff2") format("woff2");
+}
+
+html.fonts-wait .title-card,
+html.fonts-wait .title-foot,
+html.fonts-wait .title-lobby,
+html.fonts-wait #title.ready .title-lobby {
+  animation-play-state: paused;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070b;
+  color: var(--text);
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums;
+}
+
+body.still {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+body.still .hud-panel,
+body.still .pause-card {
+  touch-action: pan-y;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: var(--pointer-calm, default);
+}
+
+#overlays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#overlays.hushed {
+  opacity: 0;
+}
+
+#overlays.hushed * {
+  pointer-events: none !important;
+}
+
+#title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  gap: 56px;
+  box-sizing: border-box;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: radial-gradient(ellipse at 50% 58%, rgb(17, 27, 42), rgb(9, 14, 23) 36%, rgb(4, 6, 10) 72%);
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    visibility 0s linear 0s;
+}
+
+#title.gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    visibility 0s linear var(--spring-smooth-ms);
+}
+
+.title-card {
+  position: relative;
+  width: min(440px, 86vw);
+  text-align: center;
+  animation: title-rise var(--spring-smooth-ms) var(--spring-smooth) both;
+}
+
+#title.gone .title-card {
+  transform: translateY(-14px) scale(0.985);
+  transition: transform var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+@keyframes title-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title-card h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 9vw, 40px);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: #f4ecdc;
+  text-shadow:
+    0 0 28px rgba(127, 212, 255, 0.35),
+    0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.title-sub {
+  margin: 12px 0 0;
+  min-height: 20px;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: var(--place-tracking);
+  font-variant-caps: small-caps;
+  color: var(--place-dim);
+}
+
+.title-sub .title-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.title-sub .title-line::before,
+.title-sub .title-line::after {
+  content: '';
+  flex: 0 0 28px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--place-rule));
+}
+
+.title-sub .title-line::after {
+  margin-left: calc(var(--place-tracking) * -1);
+  background: linear-gradient(to left, transparent, var(--place-rule));
+}
+
+.title-status.failed {
+  color: rgba(239, 230, 214, 0.85);
+}
+
+.title-status.quiet {
+  opacity: 0;
+}
+
+.title-card button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  outline: none;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: #f4ecdc;
+  background: rgba(127, 212, 255, 0.14);
+  padding: 10px 40px;
+  cursor: var(--pointer-act, pointer);
+  transition:
+    transform var(--spring-snappy-ms) var(--spring-snappy),
+    background-color var(--spring-snappy-ms) var(--spring-snappy),
+    opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.title-card button:disabled {
+  opacity: 0.3;
+  cursor: var(--pointer-calm, default);
+}
+
+.title-card button:not(:disabled):hover {
+  background: rgba(127, 212, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.title-card button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.title-card button.title-quiet {
+  display: block;
+  margin: 12px auto 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 5px 12px;
+  color: rgba(239, 230, 214, 0.55);
+  background: transparent;
+  border-color: transparent;
+}
+
+.title-card button.title-quiet[hidden] {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.title-card button.title-quiet:hover {
+  color: rgba(239, 230, 214, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.title-sync {
+  position: relative;
+  margin: 14px 0 0;
+  min-height: 16px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: rgba(239, 230, 214, 0.38);
+  opacity: 0;
+  transition: opacity var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.title-sync.shown {
+  opacity: 1;
+}
+
+.title-sync[data-state='cloud'] {
+  color: rgba(127, 212, 255, 0.7);
+}
+
+.title-keys {
+  margin: 0 auto;
+  display: grid;
+  gap: 7px;
+  width: fit-content;
+  font-size: 14px;
+  text-align: left;
+}
+
+.title-keys div {
+  display: grid;
+  grid-template-columns: 150px auto;
+  gap: 14px;
+}
+
+.title-keys dt {
+  color: var(--ember);
+  text-align: right;
+}
+
+.title-keys dd {
+  margin: 0;
+  color: rgba(239, 230, 214, 0.72);
+}
+
+.title-credits {
+  margin: 0 auto;
+  max-width: 400px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(239, 230, 214, 0.38);
+}
+
+.world-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.health-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.7);
+  }
+}

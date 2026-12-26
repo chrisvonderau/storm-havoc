@@ -1,0 +1,167 @@
+.paint-rehearsal {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.paint-rehearsal *,
+.paint-rehearsal *::before,
+.paint-rehearsal *::after {
+  transition: none;
+}
+
+.rehearsal-samples {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.rehearsal-samples :is(.target-fill, .target-chip, .boss-fill, .boss-chip, .descent-fill, .banner) {
+  will-change: transform, opacity;
+}
+
+.paint-rehearsal:is([data-stir='1'], [data-stir='3']) .rehearsal-samples :is(.globe-readout, .slot-key, .hud-gold, .tw-count, .xp-rise-text, .target-hit, .boss-name, .stagger-label, .descent-clock) {
+  color: #cfd8e2;
+}
+
+.paint-rehearsal:is([data-stir='1'], [data-stir='3']) .rehearsal-samples :is(.target-fill, .boss-fill, .descent-fill, .stagger-charge) {
+  transform: scaleX(0.55) !important;
+}
+
+.paint-rehearsal[data-stir='4'] .rehearsal-samples :is(.target-fill, .boss-fill) {
+  transform: scaleX(0.5) !important;
+}
+
+.paint-rehearsal:is([data-stir='2'], [data-stir='3'], [data-stir='4']) .rehearsal-samples > * {
+  translate: 0.4px 0.4px;
+}
+
+.paint-rehearsal .hud-cluster {
+  position: absolute;
+  left: 20%;
+  bottom: 20px;
+}
+
+.paint-rehearsal .banner.out {
+  opacity: 0.5;
+}
+
+.paint-rehearsal .rehearsal-glows {
+  left: 40px;
+  right: 40px;
+  top: 60px;
+  bottom: auto;
+  width: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.paint-rehearsal .rehearsal-glows .slot.ready {
+  animation: none;
+  box-shadow:
+    inset 0 0 var(--rehearsal-glow) var(--rehearsal-spread) rgba(255, 224, 150, 0.42),
+    0 0 var(--rehearsal-glow) var(--rehearsal-spread) rgba(255, 206, 120, 0.34);
+}
+
+.paint-rehearsal .loot-label {
+  left: 30%;
+  top: 60%;
+}
+
+.paint-rehearsal .loot-label.aimed {
+  left: 50%;
+}
+
+.paint-rehearsal .loot-label.find {
+  left: 70%;
+}
+
+.paint-rehearsal-over {
+  position: absolute;
+  z-index: 67;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 48px;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.rehearsal-fading {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 80px;
+  height: 5px;
+  overflow: hidden;
+  opacity: 0.02;
+  will-change: opacity;
+}
+
+.rehearsal-fading > * {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.rehearsal-fading-chip {
+  background: rgba(240, 214, 184, 0.62);
+  transform: scaleX(0.613);
+}
+
+.rehearsal-fading-fill {
+  background: #a8322b;
+  transform: scaleX(0.413);
+}
+
+.rehearsal-wash {
+  position: absolute;
+  left: 160px;
+  bottom: 4px;
+  width: 60px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(90, 40, 30, 0.6), rgba(80, 50, 30, 0.5) 20%, rgba(70, 60, 30, 0.4) 40%, rgba(60, 70, 30, 0.3) 60%, rgba(50, 80, 30, 0.2) 80%, transparent);
+}
+
+.rehearsal-scaled {
+  position: absolute;
+  left: 40px;
+  bottom: 4px;
+}
+
+.rehearsal-sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.rehearsal-sheet *,
+.rehearsal-sheet *::before,
+.rehearsal-sheet *::after {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.rehearsal-sheet.flat :is(svg, canvas, .hud-globe, .hud-target) {
+  display: none;
+}
+
+.rehearsal-sheet.flat *,
+.rehearsal-sheet.flat *::before,
+.rehearsal-sheet.flat *::after {
+  clip-path: none !important;
+}
+
+.rehearsal-sheet.flat > :not(.rehearsal-glows, .rehearsal-swatches, .rehearsal-wash) {
+  translate: 0.4px 0.4px;
+}
+
+.rehearsal-panel {
+  will-change: transform;
+}

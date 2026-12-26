@@ -1,0 +1,333 @@
+[
+  {
+    "id": "unfinished",
+    "name": "The Unfinished",
+    "palette": {
+      "tints": [
+        "#f2e4d6",
+        "#e6d8c8"
+      ],
+      "glow": "#d08a5a"
+    },
+    "wearables": [
+      "salvaged_mail",
+      "patched_tunic",
+      "linen_shirt",
+      "stolen_jerkin",
+      "odd_breeches",
+      "faded_trousers",
+      "cast_off_boots",
+      "torn_hood",
+      "mismatched_gloves"
+    ],
+    "weapons": [
+      "raider_maul",
+      "raider_cleaver",
+      "scrap_board",
+      "scrap_javelin",
+      "echo_bell_staff"
+    ],
+    "regards": {
+      "player": "hostile",
+      "wardens": "hostile",
+      "menders": "wary",
+      "timekeepers": "wary",
+      "stormcallers": "wary"
+    }
+  },
+  {
+    "id": "still",
+    "name": "The Still",
+    "palette": {
+      "tints": [
+        "#c4c8ca",
+        "#b2b6b8",
+        "#8e9aa6",
+        "#6e7b86"
+      ],
+      "glow": "#c8d4dc"
+    },
+    "wearables": [
+      "still_shroud",
+      "still_tunic",
+      "still_trousers",
+      "still_hood",
+      "slit_mask",
+      "great_helm"
+    ],
+    "weapons": [
+      "iron_maul"
+    ],
+    "regards": {
+      "player": "hostile"
+    }
+  },
+  {
+    "id": "menders",
+    "name": "The Menders",
+    "palette": {
+      "tints": [
+        "#fff4e6",
+        "#d8ccc0",
+        "#e6dccb",
+        "#cbbfae",
+        "#b8aa98",
+        "#8a7c6c"
+      ],
+      "glow": "#d9cfb0"
+    },
+    "wearables": [
+      "mender_coat",
+      "mender_trousers",
+      "mender_gloves",
+      "mender_hood",
+      "stitched_tunic",
+      "stitched_trousers",
+      "salvaged_mail",
+      "patched_tunic",
+      "torn_hood",
+      "still_hood",
+      "iron_vambraces",
+      "iron_sabatons",
+      "cast_off_boots",
+      "spiked_war_helm",
+      "slit_mask",
+      "keeper_loupe"
+    ],
+    "weapons": [
+      "mender_knife",
+      "mended_cleaver",
+      "raider_maul"
+    ],
+    "regards": {
+      "player": "hostile",
+      "wardens": "hostile",
+      "unfinished": "wary"
+    }
+  },
+  {
+    "id": "timekeepers",
+    "name": "The Timekeepers",
+    "palette": {
+      "tints": [
+        "#fff4e6"
+      ],
+      "glow": "#d8b46a"
+    },
+    "wearables": [
+      "keeper_robe",
+      "ledger_mantle",
+      "crown_tines",
+      "lens_mask",
+      "keeper_gloves",
+      "tally_robe",
+      "custodian_robe",
+      "blackened_plate",
+      "iron_helm",
+      "iron_vambraces",
+      "iron_greaves",
+      "iron_sabatons"
+    ],
+    "weapons": [
+      "keeper_rod",
+      "keeper_blade",
+      "rank_shield"
+    ],
+    "regards": {
+      "player": "hostile",
+      "unfinished": "wary",
+      "menders": "wary"
+    },
+    "unison": {
+      "sight": 16,
+      "gather": 2,
+      "look": 0.7,
+      "turn": 0.14,
+      "flinch": 0.4,
+      "flinchRange": 14
+    }
+  },
+  {
+    "id": "wardens",
+    "name": "The Wardens",
+    "palette": {
+      "tints": [
+        "#f2e2d0"
+      ],
+      "glow": "#f0c070"
+    },
+    "wearables": [
+      "warden_jerkin",
+      "warden_breeches",
+      "warden_boots",
+      "warden_hood",
+      "warden_gloves",
+      "appraiser_robe",
+      "appraiser_skirt",
+      "plain_shoes",
+      "appraiser_hood",
+      "appraiser_charm"
+    ],
+    "weapons": [
+      "warden_staff",
+      "warden_lantern"
+    ],
+    "regards": {
+      "player": "friendly",
+      "unfinished": "hostile",
+      "menders": "hostile"
+    }
+  },
+  {
+    "id": "stormcallers",
+    "name": "The Stormcallers",
+    "palette": {
+      "tints": [
+        "#f4eedd",
+        "#dce8f4",
+        "#c8d6e6",
+        "#9ab0c8",
+        "#7a90a8"
+      ],
+      "glow": "#8fdcff"
+    },
+    "wearables": [
+      "dirty_shirt",
+      "dirty_trousers",
+      "leather_boots",
+      "traveller_coat",
+      "traveller_trousers",
+      "traveller_boots",
+      "traveller_hood",
+      "leather_vest",
+      "rag_trousers",
+      "worn_boots",
+      "torn_hood",
+      "salvaged_mail",
+      "leather_leggings",
+      "iron_vambraces",
+      "iron_sabatons",
+      "circlet",
+      "slit_mask",
+      "horned_helm"
+    ],
+    "weapons": [
+      "sword_1h",
+      "stormcaller_stave",
+      "raider_maul"
+    ],
+    "regards": {
+      "player": "hostile",
+      "unfinished": "wary",
+      "menders": "wary",
+      "timekeepers": "wary"
+    }
+  },
+  {
+    "id": "echoes",
+    "name": "Echoes",
+    "palette": {
+      "tints": [
+        "#ffffff"
+      ],
+      "glow": "#ffffff"
+    },
+    "wearables": [],
+    "weapons": [],
+    "regards": {
+      "player": "hostile"
+    }
+  },
+  {
+    "id": "beasts",
+    "name": "Beasts",
+    "palette": {
+      "tints": [
+        "#a39a8c",
+        "#b0a59a",
+        "#d4ccb8",
+        "#8a7d6c",
+        "#f3e9d6",
+        "#d6dfb3",
+        "#d1b797",
+        "#c7b48a",
+        "#ffe0a0",
+        "#95bce1",
+        "#76adf5",
+        "#a89466",
+        "#a8a094"
+      ],
+      "glow": "#c9b48a"
+    },
+    "wearables": [],
+    "weapons": [],
+    "regards": {
+      "player": "hostile"
+    }
+  },
+  {
+    "id": "risen",
+    "name": "The Risen",
+    "palette": {
+      "tints": [
+        "#d9d2c0",
+        "#cfc6b0",
+        "#e0d8c4",
+        "#bdb39c",
+        "#c8c0b0"
+      ],
+      "glow": "#9fd8c0"
+    },
+    "wearables": [],
+    "weapons": [
+      "rusted_blade",
+      "sword_1h",
+      "rank_shield",
+      "hex_staff",
+      "raider_maul"
+    ],
+    "regards": {
+      "player": "hostile"
+    }
+  },
+  {
+    "id": "cinders",
+    "name": "Cinders",
+    "palette": {
+      "tints": [
+        "#7a645a",
+        "#5e4a40",
+        "#6a5a52",
+        "#574a44",
+        "#8a5040",
+        "#74443a",
+        "#9a6248",
+        "#b0645a",
+        "#a05a50"
+      ],
+      "glow": "#ff6a1c"
+    },
+    "wearables": [],
+    "weapons": [
+      "rusted_blade"
+    ],
+    "regards": {
+      "player": "hostile"
+    }
+  },
+  {
+    "id": "timekeeper_works",
+    "name": "The Timekeepers",
+    "palette": {
+      "tints": [
+        "#fff4e6"
+      ],
+      "glow": "#d8b46a"
+    },
+    "wearables": [],
+    "weapons": [],
+    "regards": {
+      "player": "hostile"
+    }
+  }
+]

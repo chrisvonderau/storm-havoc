@@ -1,0 +1,535 @@
+{
+  "id": "keepers_gate",
+  "name": "The Last Gate",
+  "kind": "wild",
+  "level": 1,
+  "levelUpTo": 20,
+  "ranks": false,
+  "cellSize": 4,
+  "floorHeight": 0,
+  "tiles": [
+    "            ",
+    "   llllll   ",
+    "  lrrrrrrl  ",
+    " lrrssssrrl ",
+    " lrssssssrl ",
+    " lrssssssrl ",
+    " lrrssssrrl ",
+    "  lrrrrrrl  ",
+    "   lrpprl   ",
+    "    lppl    ",
+    "            "
+  ],
+  "floors": {
+    "s": "storm_slab",
+    "r": "storm_bed",
+    "p": "cobble",
+    "l": "lichen_stone"
+  },
+  "outside": {
+    "surface": "crag_ground",
+    "reach": 6,
+    "barrier": {
+      "nearSides": [
+        "south",
+        "east"
+      ],
+      "exitClear": 3,
+      "rows": [
+        {
+          "far": {
+            "props": [
+              "crag_a_wide",
+              "crag_b_wide",
+              "crag_spire_wide"
+            ],
+            "out": -0.9,
+            "step": 2.6,
+            "turn": 70
+          },
+          "near": {
+            "props": [
+              "edge_low_a_wide",
+              "edge_low_c_wide",
+              "edge_low_b_wide"
+            ],
+            "out": -0.6,
+            "step": 1.1,
+            "turn": 360
+          },
+          "collide": true,
+          "shadow": true
+        },
+        {
+          "far": {
+            "props": [
+              "ridge_a_wide",
+              "ridge_b_wide"
+            ],
+            "out": 4,
+            "step": 5,
+            "turn": 120
+          },
+          "near": {
+            "props": [
+              "crag_low_wide"
+            ],
+            "out": 2.2,
+            "step": 2.6,
+            "turn": 90
+          },
+          "collide": false,
+          "shadow": false
+        },
+        {
+          "far": {
+            "props": [
+              "ridge_far_wide"
+            ],
+            "out": 10,
+            "step": 9,
+            "turn": 180
+          },
+          "near": {
+            "props": [
+              "crag_a_wide",
+              "crag_b_wide"
+            ],
+            "out": 3.6,
+            "step": 4,
+            "turn": 120
+          },
+          "collide": false,
+          "shadow": false
+        }
+      ]
+    }
+  },
+  "walls": null,
+  "scatter": [
+    {
+      "type": "around",
+      "props": [
+        "rubble_chip",
+        "rubble_shard"
+      ],
+      "anchors": [
+        "cut_wall_ruin",
+        "castle_column_broken",
+        "cut_rubble_large",
+        "castle_rubble_small",
+        "castle_loose_blocks_wide",
+        "gate_statue_base",
+        "mossy_wall_low",
+        "cut_pillar",
+        "castle_column"
+      ],
+      "each": 12,
+      "spread": 0.7,
+      "size": {
+        "least": 0.95,
+        "most": 1.2
+      }
+    },
+    {
+      "type": "open",
+      "props": [
+        "rubble_shard",
+        "hideout_moss_b",
+        "hideout_moss_a",
+        "rubble_chip"
+      ],
+      "count": 16,
+      "clump": 2,
+      "spread": 1.4,
+      "size": {
+        "least": 0.55,
+        "most": 0.9
+      },
+      "clear": 2.0
+    },
+    {
+      "type": "around",
+      "props": [
+        "hideout_moss_a",
+        "hideout_moss_b",
+        "hideout_puddle_a"
+      ],
+      "anchors": [
+        "castle_column",
+        "castle_column_broken",
+        "cut_pillar",
+        "cut_wall_ruin",
+        "gate_statue_base"
+      ],
+      "each": 2,
+      "spread": 1.8,
+      "size": {
+        "least": 0.8,
+        "most": 1.2
+      }
+    },
+    {
+      "type": "around",
+      "props": [
+        "hideout_puddle_a",
+        "hideout_puddle_b"
+      ],
+      "anchors": [
+        "brazier"
+      ],
+      "each": 2,
+      "spread": 1.7,
+      "size": {
+        "least": 0.55,
+        "most": 0.85
+      }
+    },
+    {"type": "around", "props": ["rubble_chip", "rubble_shard", "hideout_moss_a", "hideout_moss_b"], "anchors": ["castle_column", "cut_pillar", "castle_column_broken", "castle_rubble_small", "castle_loose_blocks_wide", "brazier"], "each": 13, "spread": 1.55, "size": {"least": 0.24, "most": 0.56}},
+    {"type": "around", "props": ["rubble_chip", "hideout_moss_a", "rubble_shard"], "anchors": ["mended_dead_tree_near", "mended_dead_tree_near_small"], "each": 12, "spread": 2.3, "size": {"least": 0.32, "most": 0.55}}
+  ],
+  "playerStart": {
+    "x": 24,
+    "z": 33
+  },
+  "props": [
+    {
+      "prop": "gate_statue_base",
+      "x": 24,
+      "z": 4.4,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "castle_column",
+      "x": 14.6,
+      "z": 4.6,
+      "y": 0,
+      "rotationDegrees": 40
+    },
+    {
+      "prop": "castle_column",
+      "x": 33.4,
+      "z": 4.6,
+      "y": 0,
+      "rotationDegrees": 200
+    },
+    {
+      "prop": "cut_pillar",
+      "x": 8.5,
+      "z": 16,
+      "y": 0,
+      "rotationDegrees": 90
+    },
+    {
+      "prop": "cut_pillar",
+      "x": 39.5,
+      "z": 16,
+      "y": 0,
+      "rotationDegrees": 270
+    },
+    {
+      "prop": "castle_column_broken",
+      "x": 8.8,
+      "z": 27,
+      "y": 0,
+      "rotationDegrees": 150
+    },
+    {
+      "prop": "castle_column",
+      "x": 39.2,
+      "z": 27,
+      "y": 0,
+      "rotationDegrees": 320
+    },
+    {
+      "prop": "brazier",
+      "x": 13.5,
+      "z": 10.5,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "brazier",
+      "x": 34.5,
+      "z": 10.5,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "castle_rubble_small",
+      "x": 12.8,
+      "z": 31.4,
+      "y": 0,
+      "rotationDegrees": 70
+    },
+    {
+      "prop": "castle_loose_blocks_wide",
+      "x": 35,
+      "z": 30,
+      "y": 0,
+      "rotationDegrees": 200
+    },
+    {
+      "prop": "cut_wall_ruin",
+      "x": 24,
+      "z": 2.6,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "brazier",
+      "x": 12,
+      "z": 24.5,
+      "y": 0,
+      "rotationDegrees": 30
+    },
+    {
+      "prop": "brazier",
+      "x": 36,
+      "z": 24.5,
+      "y": 0,
+      "rotationDegrees": 150
+    },
+    {"prop": "mended_dead_tree_near_small", "x": 15, "z": 34.4, "y": -0.13, "rotationDegrees": 217},
+    {"prop": "mended_dead_tree_near", "x": 34.9, "z": 30.2, "y": -0.13, "rotationDegrees": 159},
+    {"prop": "mended_dead_tree_near_small", "x": 10.3, "z": 16, "y": -0.13, "rotationDegrees": 251},
+    {"prop": "mended_dead_tree_near", "x": 36.4, "z": 13, "y": -0.13, "rotationDegrees": 203},
+    {"prop": "withered_sedge", "x": 14.09, "z": 33.71, "y": -0.13, "rotationDegrees": 109},
+    {"prop": "withered_sedge", "x": 14.82, "z": 33.53, "y": -0.03, "rotationDegrees": 170},
+    {"prop": "withered_sedge", "x": 15.77, "z": 34.73, "y": -0.03, "rotationDegrees": 109},
+    {"prop": "withered_sedge", "x": 33.84, "z": 30.61, "y": -0.13, "rotationDegrees": 344},
+    {"prop": "withered_sedge", "x": 34.24, "z": 29.99, "y": -0.03, "rotationDegrees": 44},
+    {"prop": "withered_sedge", "x": 35.59, "z": 29.72, "y": -0.03, "rotationDegrees": 343},
+    {"prop": "withered_sedge", "x": 9.93, "z": 14.92, "y": -0.13, "rotationDegrees": 183},
+    {"prop": "withered_sedge", "x": 10.6, "z": 15.06, "y": -0.03, "rotationDegrees": 243},
+    {"prop": "withered_sedge", "x": 10.76, "z": 16.71, "y": -0.03, "rotationDegrees": 182},
+    {"prop": "withered_sedge", "x": 35.35, "z": 12.55, "y": -0.13, "rotationDegrees": 79},
+    {"prop": "withered_sedge", "x": 36.04, "z": 12.24, "y": -0.03, "rotationDegrees": 140},
+    {"prop": "withered_sedge", "x": 37.23, "z": 13.13, "y": -0.03, "rotationDegrees": 78},
+    {
+      "prop": "gate_statue",
+      "x": 24,
+      "z": 4.4,
+      "y": 1.82,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "candles",
+      "x": 22.7,
+      "z": 5.9,
+      "y": 0,
+      "rotationDegrees": 40
+    },
+    {
+      "prop": "candles",
+      "x": 23.3,
+      "z": 6.3,
+      "y": 0,
+      "rotationDegrees": 190
+    },
+    {
+      "prop": "candles",
+      "x": 25.2,
+      "z": 6.0,
+      "y": 0,
+      "rotationDegrees": 300
+    },
+    {
+      "prop": "brazier",
+      "x": 20.1,
+      "z": 6.9,
+      "y": 0,
+      "rotationDegrees": 70
+    },
+    {
+      "prop": "brazier",
+      "x": 19.6,
+      "z": 32,
+      "y": 0,
+      "rotationDegrees": 20
+    },
+    {
+      "prop": "brazier",
+      "x": 28.4,
+      "z": 32,
+      "y": 0,
+      "rotationDegrees": 200
+    },
+    {
+      "prop": "cut_pillar",
+      "x": 16.5,
+      "z": 28.6,
+      "y": 0,
+      "rotationDegrees": 0
+    },
+    {
+      "prop": "cut_pillar",
+      "x": 31.5,
+      "z": 28.6,
+      "y": 0,
+      "rotationDegrees": 180
+    },
+    {
+      "prop": "banner_red",
+      "x": 16.5,
+      "z": 28.85,
+      "y": 0,
+      "rotationDegrees": 0,
+      "wind": {
+        "form": "awning",
+        "material": "cloth",
+        "edgeZ": 0.4,
+        "pinY": 3.3,
+        "hemDepth": 2.2
+      }
+    },
+    {
+      "prop": "banner_red",
+      "x": 31.5,
+      "z": 28.85,
+      "y": 0,
+      "rotationDegrees": 0,
+      "wind": {
+        "form": "awning",
+        "material": "cloth",
+        "edgeZ": 0.4,
+        "pinY": 3.3,
+        "hemDepth": 2.2
+      }
+    },
+    {
+      "prop": "castle_column_broken",
+      "x": 30.6,
+      "z": 35.4,
+      "y": 0,
+      "rotationDegrees": 205
+    },
+    {
+      "prop": "withered_sedge",
+      "x": 15.4,
+      "z": 29.7,
+      "y": -0.03,
+      "rotationDegrees": 40
+    },
+    {
+      "prop": "withered_sedge",
+      "x": 17.9,
+      "z": 29.6,
+      "y": -0.03,
+      "rotationDegrees": 210
+    },
+    {
+      "prop": "withered_sedge",
+      "x": 32.9,
+      "z": 29.5,
+      "y": -0.03,
+      "rotationDegrees": 120
+    },
+    {
+      "prop": "withered_sedge",
+      "x": 31.9,
+      "z": 36.3,
+      "y": -0.03,
+      "rotationDegrees": 300
+    },
+    {
+      "prop": "withered_sedge",
+      "x": 18.4,
+      "z": 33.1,
+      "y": -0.13,
+      "rotationDegrees": 75
+    }
+  ],
+  "packs": [
+    {
+      "x": 24,
+      "z": 14,
+      "members": [
+        {
+          "monster": "timekeeper_gatekeeper",
+          "count": 1
+        }
+      ],
+      "when": [
+        {
+          "type": "defeated",
+          "monster": "timekeeper_gatekeeper",
+          "not": true
+        }
+      ]
+    }
+  ],
+  "surge": null,
+  "exits": [
+    {
+      "id": "hall",
+      "x": 24,
+      "z": 38.4,
+      "radius": 2.2,
+      "to": "hall_of_time",
+      "toExit": "gate",
+      "arrival": {
+        "x": 24,
+        "z": 33
+      },
+      "requires": []
+    },
+    {
+      "id": "under",
+      "x": 17,
+      "z": 5.4,
+      "radius": 2.2,
+      "to": "under_hall",
+      "toExit": "lair",
+      "arrival": {
+        "x": 18,
+        "z": 10.5
+      },
+      "requires": [{"type": "flag", "flag": "keeper_defeated", "is": "defeated"}],
+      "lockedHint": "",
+      "hiddenWhenLocked": true
+    }
+  ],
+  "deathReturn": {
+    "zone": "hall_of_time",
+    "exit": "gate"
+  },
+  "checkpoints": [],
+  "waypoint": null,
+  "markerSurfaces": {"stone": "hall_stone"},
+  "npcs": [],
+  "ambience": {
+    "background": "#283048",
+    "abyss": "#05070b",
+    "fogNear": 1,
+    "fogFar": 51,
+    "skyColor": "#6f7fb0",
+    "groundColor": "#363f5e",
+    "skyIntensity": 2.2,
+    "keyColor": "#d6def8",
+    "keyIntensity": 3.4, "haze": {"color": "#4d5a84", "density": 0.36, "lit": 0.05},
+    "grade": {"contrast": 1.26, "saturation": 0.82, "warmSaturation": 1.4, "shadowAmount": 0.5}
+  },
+  "weather": {
+    "lightning": {
+      "first": 1.0,
+      "min": 4,
+      "max": 8
+    },
+    "rain": 0.6,
+    "wet": 0.55,
+    "mistWall": null
+  },
+  "heroLight": {
+    "strength": 17,
+    "radius": 9,
+    "height": 2.8,
+    "falloff": 1.4,
+    "rim": 0.34
+  },
+  "fires": {
+    "gain": 2.3,
+    "reach": 1.5
+  }
+}

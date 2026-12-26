@@ -1,0 +1,29 @@
+.tree-socket.capstone::before {
+  inset: 1px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background: rgba(4, 6, 10, 0.9);
+  box-shadow:
+    0 0 4px 3px rgba(4, 6, 10, 0.8),
+    0 0 14px 7px color-mix(in srgb, var(--tint) 30%, rgba(4, 6, 10, 0.4));
+  opacity: 0.75;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-bouncy-ms) var(--spring-bouncy);
+}
+
+.tree-socket.capstone.available::before,
+.tree-socket.capstone.route::before {
+  opacity: 0.9;
+}
+
+.tree-socket.capstone.allocated::before {
+  opacity: 1;
+  transform: rotate(45deg) scale(1.18);
+}
+
+.tree-tip-capstone {
+  font-size: 12px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--tint) 60%, #e6ebf2);
+}

@@ -1,0 +1,3369 @@
+{
+ "ambience_cave_air": {
+  "files": [
+   "loop/ambience_cave_air.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_cave_drip_bed": {
+  "files": [
+   "loop/ambience_cave_drip_bed.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_cave_drips": {
+  "files": [
+   "loop/ambience_cave_drips.mp3"
+  ],
+  "loop": 20,
+  "packs": []
+ },
+ "ambience_cave_room": {
+  "files": [
+   "loop/ambience_cave_room.mp3"
+  ],
+  "loop": 24,
+  "packs": [
+   "loopable-dungeon-ambience"
+  ]
+ },
+ "ambience_cave_rumble": {
+  "files": [
+   "loop/ambience_cave_rumble.mp3"
+  ],
+  "loop": 20,
+  "packs": []
+ },
+ "ambience_drone_dark": {
+  "files": [
+   "loop/ambience_drone_dark.mp3"
+  ],
+  "loop": 28,
+  "packs": [
+   "4-atmospheric-ghostly-loops"
+  ]
+ },
+ "ambience_drone_low": {
+  "files": [
+   "loop/ambience_drone_low.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_fire": {
+  "files": [
+   "loop/ambience_fire.mp3"
+  ],
+  "loop": 20,
+  "packs": []
+ },
+ "ambience_hall_1": {
+  "files": [
+   "loop/ambience_hall_1.mp3"
+  ],
+  "loop": 24,
+  "packs": [
+   "loopable-dungeon-ambience"
+  ]
+ },
+ "ambience_hall_air": {
+  "files": [
+   "loop/ambience_hall_air.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_hall_storm": {
+  "files": [
+   "loop/ambience_hall_storm.mp3"
+  ],
+  "loop": 32,
+  "packs": []
+ },
+ "ambience_hall_wind": {
+  "files": [
+   "loop/ambience_hall_wind.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_hideout_fire": {
+  "files": [
+   "loop/ambience_hideout_fire.mp3"
+  ],
+  "loop": 28,
+  "packs": [
+   "fireplace-sound-loop"
+  ]
+ },
+ "ambience_hideout_storm": {
+  "files": [
+   "loop/ambience_hideout_storm.mp3"
+  ],
+  "loop": 28,
+  "packs": []
+ },
+ "ambience_lava_bed": {
+  "files": [
+   "loop/ambience_lava_bed.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_lava_flow": {
+  "files": [
+   "loop/ambience_lava_flow.mp3"
+  ],
+  "loop": 20,
+  "packs": []
+ },
+ "ambience_lava_heat": {
+  "files": [
+   "loop/ambience_lava_heat.mp3"
+  ],
+  "loop": 20,
+  "packs": []
+ },
+ "ambience_lobby_drone": {
+  "files": [
+   "loop/ambience_lobby_drone.mp3"
+  ],
+  "loop": 32,
+  "packs": []
+ },
+ "ambience_lobby_wind": {
+  "files": [
+   "loop/ambience_lobby_wind.mp3"
+  ],
+  "loop": 30,
+  "packs": []
+ },
+ "ambience_mended_loom": {
+  "files": [
+   "loop/ambience_mended_loom.mp3"
+  ],
+  "loop": 24,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "tick-and-tock"
+  ]
+ },
+ "ambience_mist_air": {
+  "files": [
+   "loop/ambience_mist_air.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_mist_drone": {
+  "files": [
+   "loop/ambience_mist_drone.mp3"
+  ],
+  "loop": 28,
+  "packs": []
+ },
+ "ambience_mist_gust": {
+  "files": [
+   "sfx/ambience_mist_gust_1.mp3",
+   "sfx/ambience_mist_gust_2.mp3",
+   "sfx/ambience_mist_gust_3.mp3",
+   "sfx/ambience_mist_gust_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "ambience_mist_wind": {
+  "files": [
+   "loop/ambience_mist_wind.mp3"
+  ],
+  "loop": 32,
+  "packs": []
+ },
+ "ambience_reeds": {
+  "files": [
+   "loop/ambience_reeds.mp3"
+  ],
+  "loop": 20,
+  "packs": []
+ },
+ "ambience_shore": {
+  "files": [
+   "loop/ambience_shore.mp3"
+  ],
+  "loop": 32,
+  "packs": [
+   "beach-ocean-waves"
+  ]
+ },
+ "ambience_still_mist": {
+  "files": [
+   "loop/ambience_still_mist.mp3"
+  ],
+  "loop": 28,
+  "packs": []
+ },
+ "ambience_storm_ridge": {
+  "files": [
+   "loop/ambience_storm_ridge.mp3"
+  ],
+  "loop": 32,
+  "packs": [
+   "wind1"
+  ]
+ },
+ "ambience_torch_fire": {
+  "files": [
+   "loop/ambience_torch_fire.mp3"
+  ],
+  "loop": 16,
+  "packs": []
+ },
+ "ambience_wind_cave": {
+  "files": [
+   "loop/ambience_wind_cave.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_wind_fort": {
+  "files": [
+   "loop/ambience_wind_fort.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_wind_hollow": {
+  "files": [
+   "loop/ambience_wind_hollow.mp3"
+  ],
+  "loop": 24,
+  "packs": []
+ },
+ "ambience_wind_low": {
+  "files": [
+   "loop/ambience_wind_low.mp3"
+  ],
+  "loop": 28,
+  "packs": []
+ },
+ "ambience_wind_storm": {
+  "files": [
+   "loop/ambience_wind_storm.mp3"
+  ],
+  "loop": 30,
+  "packs": [
+   "wind1"
+  ]
+ },
+ "banked_fire_rise": {
+  "files": [
+   "sfx/banked_fire_rise_1.mp3",
+   "sfx/banked_fire_rise_2.mp3",
+   "sfx/banked_fire_rise_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "banked_fire_surge": {
+  "files": [
+   "sfx/banked_fire_surge_1.mp3",
+   "sfx/banked_fire_surge_2.mp3",
+   "sfx/banked_fire_surge_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "bat_death": {
+  "files": [
+   "sfx/bat_death_1.mp3",
+   "sfx/bat_death_2.mp3",
+   "sfx/bat_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "bat-screeches"
+  ]
+ },
+ "bat_flutter": {
+  "files": [
+   "sfx/bat_flutter_1.mp3",
+   "sfx/bat_flutter_2.mp3",
+   "sfx/bat_flutter_3.mp3",
+   "sfx/bat_flutter_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "bat-screeches"
+  ]
+ },
+ "bat_squeak": {
+  "files": [
+   "sfx/bat_squeak_1.mp3",
+   "sfx/bat_squeak_2.mp3",
+   "sfx/bat_squeak_3.mp3",
+   "sfx/bat_squeak_4.mp3",
+   "sfx/bat_squeak_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "bat-screeches"
+  ]
+ },
+ "bell_chime": {
+  "files": [
+   "sfx/bell_chime_1.mp3",
+   "sfx/bell_chime_2.mp3",
+   "sfx/bell_chime_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "bellows_blast": {
+  "files": [
+   "sfx/bellows_blast_1.mp3",
+   "sfx/bellows_blast_2.mp3",
+   "sfx/bellows_blast_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "bellows_boom": {
+  "files": [
+   "sfx/bellows_boom_1.mp3",
+   "sfx/bellows_boom_2.mp3",
+   "sfx/bellows_boom_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "bellows_flare": {
+  "files": [
+   "sfx/bellows_flare_1.mp3",
+   "sfx/bellows_flare_2.mp3",
+   "sfx/bellows_flare_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "bellows_gust": {
+  "files": [
+   "sfx/bellows_gust_1.mp3",
+   "sfx/bellows_gust_2.mp3",
+   "sfx/bellows_gust_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "bellows_inhale": {
+  "files": [
+   "sfx/bellows_inhale_1.mp3",
+   "sfx/bellows_inhale_2.mp3",
+   "sfx/bellows_inhale_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "body_fall": {
+  "files": [
+   "sfx/body_fall_1.mp3",
+   "sfx/body_fall_2.mp3",
+   "sfx/body_fall_3.mp3",
+   "sfx/body_fall_4.mp3",
+   "sfx/body_fall_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "50-rpg-sound-effects",
+   "fantasy-weapons-and-apparel-sfx-library"
+  ]
+ },
+ "bolt_flight": {
+  "files": [
+   "sfx/bolt_flight_1.mp3",
+   "sfx/bolt_flight_2.mp3",
+   "sfx/bolt_flight_3.mp3",
+   "sfx/bolt_flight_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "bolt_impact": {
+  "files": [
+   "sfx/bolt_impact_1.mp3",
+   "sfx/bolt_impact_2.mp3",
+   "sfx/bolt_impact_3.mp3",
+   "sfx/bolt_impact_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "bolt_whoosh": {
+  "files": [
+   "sfx/bolt_whoosh_1.mp3",
+   "sfx/bolt_whoosh_2.mp3",
+   "sfx/bolt_whoosh_3.mp3",
+   "sfx/bolt_whoosh_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "bolt_zap": {
+  "files": [
+   "sfx/bolt_zap_1.mp3",
+   "sfx/bolt_zap_2.mp3",
+   "sfx/bolt_zap_3.mp3",
+   "sfx/bolt_zap_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "bone_hit": {
+  "files": [
+   "sfx/bone_hit_1.mp3",
+   "sfx/bone_hit_2.mp3",
+   "sfx/bone_hit_3.mp3",
+   "sfx/bone_hit_4.mp3",
+   "sfx/bone_hit_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "bones_collapse": {
+  "files": [
+   "sfx/bones_collapse_1.mp3",
+   "sfx/bones_collapse_2.mp3",
+   "sfx/bones_collapse_3.mp3",
+   "sfx/bones_collapse_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "bones_rattle": {
+  "files": [
+   "sfx/bones_rattle_1.mp3",
+   "sfx/bones_rattle_2.mp3",
+   "sfx/bones_rattle_3.mp3",
+   "sfx/bones_rattle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "book_open": {
+  "files": [
+   "sfx/book_open_1.mp3",
+   "sfx/book_open_2.mp3",
+   "sfx/book_open_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "brand_burst": {
+  "files": [
+   "sfx/brand_burst_1.mp3",
+   "sfx/brand_burst_2.mp3",
+   "sfx/brand_burst_3.mp3",
+   "sfx/brand_burst_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "brand_mark": {
+  "files": [
+   "sfx/brand_mark_1.mp3",
+   "sfx/brand_mark_2.mp3",
+   "sfx/brand_mark_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "breaker_whirl": {
+  "files": [
+   "sfx/breaker_whirl_1.mp3",
+   "sfx/breaker_whirl_2.mp3",
+   "sfx/breaker_whirl_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "beach-ocean-waves"
+  ]
+ },
+ "breath_whisper": {
+  "files": [
+   "sfx/breath_whisper_1.mp3",
+   "sfx/breath_whisper_2.mp3",
+   "sfx/breath_whisper_3.mp3",
+   "sfx/breath_whisper_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-breath"
+  ]
+ },
+ "brood_death": {
+  "files": [
+   "sfx/brood_death_1.mp3",
+   "sfx/brood_death_2.mp3",
+   "sfx/brood_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx",
+   "80-cc0-creture-sfx-2",
+   "insect-or-alien-scream",
+   "rpg-sound-pack"
+  ]
+ },
+ "brood_screech": {
+  "files": [
+   "sfx/brood_screech_1.mp3",
+   "sfx/brood_screech_2.mp3",
+   "sfx/brood_screech_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creture-sfx-2",
+   "80-cc0-rpg-sfx",
+   "insect-or-alien-scream",
+   "rpg-sound-pack"
+  ]
+ },
+ "bubble_calm": {
+  "files": [
+   "sfx/bubble_calm_1.mp3",
+   "sfx/bubble_calm_2.mp3",
+   "sfx/bubble_calm_3.mp3",
+   "sfx/bubble_calm_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "bubble_hostile": {
+  "files": [
+   "sfx/bubble_hostile_1.mp3",
+   "sfx/bubble_hostile_2.mp3",
+   "sfx/bubble_hostile_3.mp3",
+   "sfx/bubble_hostile_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "burn_sizzle": {
+  "files": [
+   "sfx/burn_sizzle_1.mp3",
+   "sfx/burn_sizzle_2.mp3",
+   "sfx/burn_sizzle_3.mp3",
+   "sfx/burn_sizzle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "cave_drip": {
+  "files": [
+   "sfx/cave_drip_1.mp3",
+   "sfx/cave_drip_2.mp3",
+   "sfx/cave_drip_3.mp3",
+   "sfx/cave_drip_4.mp3",
+   "sfx/cave_drip_5.mp3",
+   "sfx/cave_drip_6.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "cave_moan": {
+  "files": [
+   "sfx/cave_moan_1.mp3",
+   "sfx/cave_moan_2.mp3",
+   "sfx/cave_moan_3.mp3",
+   "sfx/cave_moan_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-monster-voice-moaning-growling"
+  ]
+ },
+ "chain_rattle": {
+  "files": [
+   "sfx/chain_rattle_1.mp3",
+   "sfx/chain_rattle_2.mp3",
+   "sfx/chain_rattle_3.mp3",
+   "sfx/chain_rattle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "chest_close": {
+  "files": [
+   "sfx/chest_close_1.mp3",
+   "sfx/chest_close_2.mp3",
+   "sfx/chest_close_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "chest_open": {
+  "files": [
+   "sfx/chest_open_1.mp3",
+   "sfx/chest_open_2.mp3",
+   "sfx/chest_open_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "50-rpg-sound-effects",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "cinder_hound_snarl": {
+  "files": [
+   "sfx/cinder_hound_snarl_1.mp3",
+   "sfx/cinder_hound_snarl_2.mp3",
+   "sfx/cinder_hound_snarl_3.mp3",
+   "sfx/cinder_hound_snarl_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dog-snarl-grunt-grumble"
+  ]
+ },
+ "cinder_imp_cackle": {
+  "files": [
+   "sfx/cinder_imp_cackle_1.mp3",
+   "sfx/cinder_imp_cackle_2.mp3",
+   "sfx/cinder_imp_cackle_3.mp3",
+   "sfx/cinder_imp_cackle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx"
+  ]
+ },
+ "cinder_imp_death": {
+  "files": [
+   "sfx/cinder_imp_death_1.mp3",
+   "sfx/cinder_imp_death_2.mp3",
+   "sfx/cinder_imp_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "clock_strike": {
+  "files": [
+   "sfx/clock_strike_1.mp3",
+   "sfx/clock_strike_2.mp3",
+   "sfx/clock_strike_3.mp3",
+   "sfx/clock_strike_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx"
+  ]
+ },
+ "clock_tick": {
+  "files": [
+   "sfx/clock_tick_1.mp3",
+   "sfx/clock_tick_2.mp3",
+   "sfx/clock_tick_3.mp3",
+   "sfx/clock_tick_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "clock-tick-0",
+   "tick-and-tock"
+  ]
+ },
+ "clock_tick_great": {
+  "files": [
+   "sfx/clock_tick_great_1.mp3",
+   "sfx/clock_tick_great_2.mp3",
+   "sfx/clock_tick_great_3.mp3",
+   "sfx/clock_tick_great_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "tick-and-tock"
+  ]
+ },
+ "clock_tick_loop": {
+  "files": [
+   "loop/clock_tick_loop.mp3"
+  ],
+  "loop": 12,
+  "packs": [
+   "tick-and-tock"
+  ]
+ },
+ "clockwork_whir": {
+  "files": [
+   "sfx/clockwork_whir_1.mp3",
+   "sfx/clockwork_whir_2.mp3",
+   "sfx/clockwork_whir_3.mp3",
+   "sfx/clockwork_whir_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "clock-tick-0",
+   "clock-wind-sounds",
+   "tick-and-tock"
+  ]
+ },
+ "clockwork_wind_down": {
+  "files": [
+   "sfx/clockwork_wind_down_1.mp3",
+   "sfx/clockwork_wind_down_2.mp3",
+   "sfx/clockwork_wind_down_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "clock-wind-sounds",
+   "tick-and-tock"
+  ]
+ },
+ "cloth_rustle": {
+  "files": [
+   "sfx/cloth_rustle_1.mp3",
+   "sfx/cloth_rustle_2.mp3",
+   "sfx/cloth_rustle_3.mp3",
+   "sfx/cloth_rustle_4.mp3",
+   "sfx/cloth_rustle_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "coin_drop": {
+  "files": [
+   "sfx/coin_drop_1.mp3",
+   "sfx/coin_drop_2.mp3",
+   "sfx/coin_drop_3.mp3",
+   "sfx/coin_drop_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "coin_pickup": {
+  "files": [
+   "sfx/coin_pickup_1.mp3",
+   "sfx/coin_pickup_2.mp3",
+   "sfx/coin_pickup_3.mp3",
+   "sfx/coin_pickup_4.mp3",
+   "sfx/coin_pickup_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "rpg-sound-pack"
+  ]
+ },
+ "cracked_bell": {
+  "files": [
+   "sfx/cracked_bell_1.mp3",
+   "sfx/cracked_bell_2.mp3",
+   "sfx/cracked_bell_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx"
+  ]
+ },
+ "crit_hit": {
+  "files": [
+   "sfx/crit_hit_1.mp3",
+   "sfx/crit_hit_2.mp3",
+   "sfx/crit_hit_3.mp3",
+   "sfx/crit_hit_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "25-cc0-mud-sfx"
+  ]
+ },
+ "crossbow_heavy": {
+  "files": [
+   "sfx/crossbow_heavy_1.mp3",
+   "sfx/crossbow_heavy_2.mp3",
+   "sfx/crossbow_heavy_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx"
+  ]
+ },
+ "crossbow_shot": {
+  "files": [
+   "sfx/crossbow_shot_1.mp3",
+   "sfx/crossbow_shot_2.mp3",
+   "sfx/crossbow_shot_3.mp3",
+   "sfx/crossbow_shot_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "crow_call": {
+  "files": [
+   "sfx/crow_call_1.mp3",
+   "sfx/crow_call_2.mp3",
+   "sfx/crow_call_3.mp3",
+   "sfx/crow_call_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "crow-caw"
+  ]
+ },
+ "custodian_raise": {
+  "files": [
+   "sfx/custodian_raise_1.mp3",
+   "sfx/custodian_raise_2.mp3",
+   "sfx/custodian_raise_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "tick-and-tock"
+  ]
+ },
+ "death_large": {
+  "files": [
+   "sfx/death_large_1.mp3",
+   "sfx/death_large_2.mp3",
+   "sfx/death_large_3.mp3",
+   "sfx/death_large_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "50-rpg-sound-effects",
+   "80-cc0-rpg-sfx",
+   "big-scary-troll-sounds",
+   "fantasy-weapons-and-apparel-sfx-library",
+   "rpg-sound-pack"
+  ]
+ },
+ "death_small": {
+  "files": [
+   "sfx/death_small_1.mp3",
+   "sfx/death_small_2.mp3",
+   "sfx/death_small_3.mp3",
+   "sfx/death_small_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "50-rpg-sound-effects",
+   "80-cc0-creture-sfx-2",
+   "fantasy-weapons-and-apparel-sfx-library"
+  ]
+ },
+ "dodge_land": {
+  "files": [
+   "sfx/dodge_land_1.mp3",
+   "sfx/dodge_land_2.mp3",
+   "sfx/dodge_land_3.mp3",
+   "sfx/dodge_land_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "footsteps-leather-cloth-armor"
+  ]
+ },
+ "dodge_whoosh": {
+  "files": [
+   "sfx/dodge_whoosh_1.mp3",
+   "sfx/dodge_whoosh_2.mp3",
+   "sfx/dodge_whoosh_3.mp3",
+   "sfx/dodge_whoosh_4.mp3",
+   "sfx/dodge_whoosh_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "door_metal": {
+  "files": [
+   "sfx/door_metal_1.mp3",
+   "sfx/door_metal_2.mp3",
+   "sfx/door_metal_3.mp3",
+   "sfx/door_metal_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx"
+  ]
+ },
+ "door_stone": {
+  "files": [
+   "sfx/door_stone_1.mp3",
+   "sfx/door_stone_2.mp3",
+   "sfx/door_stone_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "stone-door"
+  ]
+ },
+ "door_wood": {
+  "files": [
+   "sfx/door_wood_1.mp3",
+   "sfx/door_wood_2.mp3",
+   "sfx/door_wood_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "drake_screech": {
+  "files": [
+   "sfx/drake_screech_1.mp3",
+   "sfx/drake_screech_2.mp3",
+   "sfx/drake_screech_3.mp3",
+   "sfx/drake_screech_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx",
+   "80-cc0-creture-sfx-2",
+   "insect-or-alien-scream"
+  ]
+ },
+ "electric_crackle": {
+  "files": [
+   "sfx/electric_crackle_1.mp3",
+   "sfx/electric_crackle_2.mp3",
+   "sfx/electric_crackle_3.mp3",
+   "sfx/electric_crackle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "ember_bed": {
+  "files": [
+   "sfx/ember_bed_1.mp3",
+   "sfx/ember_bed_2.mp3",
+   "sfx/ember_bed_3.mp3",
+   "sfx/ember_bed_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "ember_swift_burst": {
+  "files": [
+   "sfx/ember_swift_burst_1.mp3",
+   "sfx/ember_swift_burst_2.mp3",
+   "sfx/ember_swift_burst_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "ember_swift_landing": {
+  "files": [
+   "sfx/ember_swift_landing_1.mp3",
+   "sfx/ember_swift_landing_2.mp3",
+   "sfx/ember_swift_landing_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "fire-staff-sound-effects"
+  ]
+ },
+ "ember_swift_launch": {
+  "files": [
+   "sfx/ember_swift_launch_1.mp3",
+   "sfx/ember_swift_launch_2.mp3",
+   "sfx/ember_swift_launch_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "ember_swift_takeoff": {
+  "files": [
+   "sfx/ember_swift_takeoff_1.mp3",
+   "sfx/ember_swift_takeoff_2.mp3",
+   "sfx/ember_swift_takeoff_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "equip_cloth": {
+  "files": [
+   "sfx/equip_cloth_1.mp3",
+   "sfx/equip_cloth_2.mp3",
+   "sfx/equip_cloth_3.mp3",
+   "sfx/equip_cloth_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "fantasy-weapons-and-apparel-sfx-library"
+  ]
+ },
+ "far_horn": {
+  "files": [
+   "sfx/far_horn_1.mp3",
+   "sfx/far_horn_2.mp3",
+   "sfx/far_horn_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "fire_blast": {
+  "files": [
+   "sfx/fire_blast_1.mp3",
+   "sfx/fire_blast_2.mp3",
+   "sfx/fire_blast_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "fire_burst_blast": {
+  "files": [
+   "sfx/fire_burst_blast_1.mp3",
+   "sfx/fire_burst_blast_2.mp3",
+   "sfx/fire_burst_blast_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "fire_burst_bloom": {
+  "files": [
+   "sfx/fire_burst_bloom_1.mp3",
+   "sfx/fire_burst_bloom_2.mp3",
+   "sfx/fire_burst_bloom_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "fire_burst_gather": {
+  "files": [
+   "sfx/fire_burst_gather_1.mp3",
+   "sfx/fire_burst_gather_2.mp3",
+   "sfx/fire_burst_gather_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "fire_burst_ignite": {
+  "files": [
+   "sfx/fire_burst_ignite_1.mp3",
+   "sfx/fire_burst_ignite_2.mp3",
+   "sfx/fire_burst_ignite_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "fire_crack": {
+  "files": [
+   "sfx/fire_crack_1.mp3",
+   "sfx/fire_crack_2.mp3",
+   "sfx/fire_crack_3.mp3",
+   "sfx/fire_crack_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "fire_extinguish": {
+  "files": [
+   "sfx/fire_extinguish_1.mp3",
+   "sfx/fire_extinguish_2.mp3",
+   "sfx/fire_extinguish_3.mp3",
+   "sfx/fire_extinguish_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "fire_hit": {
+  "files": [
+   "sfx/fire_hit_1.mp3",
+   "sfx/fire_hit_2.mp3",
+   "sfx/fire_hit_3.mp3",
+   "sfx/fire_hit_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "fire_ignite": {
+  "files": [
+   "sfx/fire_ignite_1.mp3",
+   "sfx/fire_ignite_2.mp3",
+   "sfx/fire_ignite_3.mp3",
+   "sfx/fire_ignite_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "fire_slam_crash": {
+  "files": [
+   "sfx/fire_slam_crash_1.mp3",
+   "sfx/fire_slam_crash_2.mp3",
+   "sfx/fire_slam_crash_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "fire-staff-sound-effects"
+  ]
+ },
+ "fire_slam_split": {
+  "files": [
+   "sfx/fire_slam_split_1.mp3",
+   "sfx/fire_slam_split_2.mp3",
+   "sfx/fire_slam_split_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "fire-staff-sound-effects"
+  ]
+ },
+ "fire_slam_swing": {
+  "files": [
+   "sfx/fire_slam_swing_1.mp3",
+   "sfx/fire_slam_swing_2.mp3",
+   "sfx/fire_slam_swing_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "fire_strike": {
+  "files": [
+   "sfx/fire_strike_1.mp3",
+   "sfx/fire_strike_2.mp3",
+   "sfx/fire_strike_3.mp3",
+   "sfx/fire_strike_4.mp3",
+   "sfx/fire_strike_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "firebird_cast": {
+  "files": [
+   "sfx/firebird_cast_1.mp3",
+   "sfx/firebird_cast_2.mp3",
+   "sfx/firebird_cast_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx"
+  ]
+ },
+ "firebird_cry": {
+  "files": [
+   "sfx/firebird_cry_1.mp3",
+   "sfx/firebird_cry_2.mp3",
+   "sfx/firebird_cry_3.mp3",
+   "sfx/firebird_cry_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx",
+   "bat-screeches"
+  ]
+ },
+ "firebird_flock": {
+  "files": [
+   "sfx/firebird_flock_1.mp3",
+   "sfx/firebird_flock_2.mp3",
+   "sfx/firebird_flock_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "firebird_wings": {
+  "files": [
+   "sfx/firebird_wings_1.mp3",
+   "sfx/firebird_wings_2.mp3",
+   "sfx/firebird_wings_3.mp3",
+   "sfx/firebird_wings_4.mp3",
+   "sfx/firebird_wings_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "firewall_draw": {
+  "files": [
+   "sfx/firewall_draw_1.mp3",
+   "sfx/firewall_draw_2.mp3",
+   "sfx/firewall_draw_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "firewall_flare": {
+  "files": [
+   "sfx/firewall_flare_1.mp3",
+   "sfx/firewall_flare_2.mp3",
+   "sfx/firewall_flare_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "firewall_rise": {
+  "files": [
+   "sfx/firewall_rise_1.mp3",
+   "sfx/firewall_rise_2.mp3",
+   "sfx/firewall_rise_3.mp3",
+   "sfx/firewall_rise_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "firewall_slam_impact": {
+  "files": [
+   "sfx/firewall_slam_impact_1.mp3",
+   "sfx/firewall_slam_impact_2.mp3",
+   "sfx/firewall_slam_impact_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "fire-staff-sound-effects"
+  ]
+ },
+ "firewheel_turn": {
+  "files": [
+   "sfx/firewheel_turn_1.mp3",
+   "sfx/firewheel_turn_2.mp3",
+   "sfx/firewheel_turn_3.mp3",
+   "sfx/firewheel_turn_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "flare_crackle": {
+  "files": [
+   "sfx/flare_crackle_1.mp3",
+   "sfx/flare_crackle_2.mp3",
+   "sfx/flare_crackle_3.mp3",
+   "sfx/flare_crackle_4.mp3",
+   "sfx/flare_crackle_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "flashover_burst": {
+  "files": [
+   "sfx/flashover_burst_1.mp3",
+   "sfx/flashover_burst_2.mp3",
+   "sfx/flashover_burst_3.mp3",
+   "sfx/flashover_burst_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "flashover_flare": {
+  "files": [
+   "sfx/flashover_flare_1.mp3",
+   "sfx/flashover_flare_2.mp3",
+   "sfx/flashover_flare_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "flask_drink": {
+  "files": [
+   "sfx/flask_drink_1.mp3",
+   "sfx/flask_drink_2.mp3",
+   "sfx/flask_drink_3.mp3",
+   "sfx/flask_drink_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "footstep_dirt": {
+  "files": [
+   "sfx/footstep_dirt_1.mp3",
+   "sfx/footstep_dirt_2.mp3",
+   "sfx/footstep_dirt_3.mp3",
+   "sfx/footstep_dirt_4.mp3",
+   "sfx/footstep_dirt_5.mp3",
+   "sfx/footstep_dirt_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fantozzis-footsteps-grasssand-stone"
+  ]
+ },
+ "footstep_grass": {
+  "files": [
+   "sfx/footstep_grass_1.mp3",
+   "sfx/footstep_grass_2.mp3",
+   "sfx/footstep_grass_3.mp3",
+   "sfx/footstep_grass_4.mp3",
+   "sfx/footstep_grass_5.mp3",
+   "sfx/footstep_grass_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "fantozzis-footsteps-grasssand-stone"
+  ]
+ },
+ "footstep_gravel": {
+  "files": [
+   "sfx/footstep_gravel_1.mp3",
+   "sfx/footstep_gravel_2.mp3",
+   "sfx/footstep_gravel_3.mp3",
+   "sfx/footstep_gravel_4.mp3",
+   "sfx/footstep_gravel_5.mp3",
+   "sfx/footstep_gravel_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "fantozzis-footsteps-grasssand-stone"
+  ]
+ },
+ "footstep_mud": {
+  "files": [
+   "sfx/footstep_mud_1.mp3",
+   "sfx/footstep_mud_2.mp3",
+   "sfx/footstep_mud_3.mp3",
+   "sfx/footstep_mud_4.mp3",
+   "sfx/footstep_mud_5.mp3",
+   "sfx/footstep_mud_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx"
+  ]
+ },
+ "footstep_stone": {
+  "files": [
+   "sfx/footstep_stone_1.mp3",
+   "sfx/footstep_stone_2.mp3",
+   "sfx/footstep_stone_3.mp3",
+   "sfx/footstep_stone_4.mp3",
+   "sfx/footstep_stone_5.mp3",
+   "sfx/footstep_stone_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fantozzis-footsteps-grasssand-stone"
+  ]
+ },
+ "footstep_wade": {
+  "files": [
+   "sfx/footstep_wade_1.mp3",
+   "sfx/footstep_wade_2.mp3",
+   "sfx/footstep_wade_3.mp3",
+   "sfx/footstep_wade_4.mp3",
+   "sfx/footstep_wade_5.mp3",
+   "sfx/footstep_wade_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx-2",
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "footstep_water": {
+  "files": [
+   "sfx/footstep_water_1.mp3",
+   "sfx/footstep_water_2.mp3",
+   "sfx/footstep_water_3.mp3",
+   "sfx/footstep_water_4.mp3",
+   "sfx/footstep_water_5.mp3",
+   "sfx/footstep_water_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx-2",
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "footstep_wood": {
+  "files": [
+   "sfx/footstep_wood_1.mp3",
+   "sfx/footstep_wood_2.mp3",
+   "sfx/footstep_wood_3.mp3",
+   "sfx/footstep_wood_4.mp3",
+   "sfx/footstep_wood_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx-2"
+  ]
+ },
+ "frost_fissure": {
+  "files": [
+   "sfx/frost_fissure_1.mp3",
+   "sfx/frost_fissure_2.mp3",
+   "sfx/frost_fissure_3.mp3",
+   "sfx/frost_fissure_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "ice-spells"
+  ]
+ },
+ "gale_pounce": {
+  "files": [
+   "sfx/gale_pounce_1.mp3",
+   "sfx/gale_pounce_2.mp3",
+   "sfx/gale_pounce_3.mp3",
+   "sfx/gale_pounce_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dog-snarl-grunt-grumble"
+  ]
+ },
+ "ghost_horn": {
+  "files": [
+   "sfx/ghost_horn_1.mp3",
+   "sfx/ghost_horn_2.mp3",
+   "sfx/ghost_horn_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "their-coming-generic-horn-sound"
+  ]
+ },
+ "ghost_wave_horn": {
+  "files": [
+   "sfx/ghost_wave_horn_1.mp3",
+   "sfx/ghost_wave_horn_2.mp3",
+   "sfx/ghost_wave_horn_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "beach-ocean-waves"
+  ]
+ },
+ "glass_clink": {
+  "files": [
+   "sfx/glass_clink_1.mp3",
+   "sfx/glass_clink_2.mp3",
+   "sfx/glass_clink_3.mp3",
+   "sfx/glass_clink_4.mp3",
+   "sfx/glass_clink_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "glitch_return": {
+  "files": [
+   "sfx/glitch_return_1.mp3",
+   "sfx/glitch_return_2.mp3",
+   "sfx/glitch_return_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "interface-sounds"
+  ]
+ },
+ "glitch_sub_drop": {
+  "files": [
+   "sfx/glitch_sub_drop_1.mp3",
+   "sfx/glitch_sub_drop_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "glitch_tear": {
+  "files": [
+   "sfx/glitch_tear_1.mp3",
+   "sfx/glitch_tear_2.mp3",
+   "sfx/glitch_tear_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-cc0-sci-fi-sfx"
+  ]
+ },
+ "ground_boom": {
+  "files": [
+   "sfx/ground_boom_1.mp3",
+   "sfx/ground_boom_2.mp3",
+   "sfx/ground_boom_3.mp3",
+   "sfx/ground_boom_4.mp3",
+   "sfx/ground_boom_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "breaking-rock"
+  ]
+ },
+ "ground_slam": {
+  "files": [
+   "sfx/ground_slam_1.mp3",
+   "sfx/ground_slam_2.mp3",
+   "sfx/ground_slam_3.mp3",
+   "sfx/ground_slam_4.mp3",
+   "sfx/ground_slam_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "growl_airy": {
+  "files": [
+   "sfx/growl_airy_1.mp3",
+   "sfx/growl_airy_2.mp3",
+   "sfx/growl_airy_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "ghost-monster-voice-moaning-growling",
+   "rpg-sound-pack"
+  ]
+ },
+ "growl_brute": {
+  "files": [
+   "sfx/growl_brute_1.mp3",
+   "sfx/growl_brute_2.mp3",
+   "sfx/growl_brute_3.mp3",
+   "sfx/growl_brute_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "big-scary-troll-sounds",
+   "rpg-sound-pack"
+  ]
+ },
+ "growl_hound": {
+  "files": [
+   "sfx/growl_hound_1.mp3",
+   "sfx/growl_hound_2.mp3",
+   "sfx/growl_hound_3.mp3",
+   "sfx/growl_hound_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dog-snarl-grunt-grumble"
+  ]
+ },
+ "hart_bellow": {
+  "files": [
+   "sfx/hart_bellow_1.mp3",
+   "sfx/hart_bellow_2.mp3",
+   "sfx/hart_bellow_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creture-sfx-2"
+  ]
+ },
+ "hart_death": {
+  "files": [
+   "sfx/hart_death_1.mp3",
+   "sfx/hart_death_2.mp3",
+   "sfx/hart_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "50-rpg-sound-effects",
+   "80-cc0-creture-sfx-2",
+   "fantasy-weapons-and-apparel-sfx-library"
+  ]
+ },
+ "heavy_breath": {
+  "files": [
+   "sfx/heavy_breath_1.mp3",
+   "sfx/heavy_breath_2.mp3",
+   "sfx/heavy_breath_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx"
+  ]
+ },
+ "heavy_whoosh": {
+  "files": [
+   "sfx/heavy_whoosh_1.mp3",
+   "sfx/heavy_whoosh_2.mp3",
+   "sfx/heavy_whoosh_3.mp3",
+   "sfx/heavy_whoosh_4.mp3",
+   "sfx/heavy_whoosh_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "hero_death": {
+  "files": [
+   "sfx/hero_death_1.mp3",
+   "sfx/hero_death_2.mp3",
+   "sfx/hero_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "50-rpg-sound-effects",
+   "fantasy-weapons-and-apparel-sfx-library",
+   "grunts-male-death-and-pain"
+  ]
+ },
+ "hero_hurt": {
+  "files": [
+   "sfx/hero_hurt_1.mp3",
+   "sfx/hero_hurt_2.mp3",
+   "sfx/hero_hurt_3.mp3",
+   "sfx/hero_hurt_4.mp3",
+   "sfx/hero_hurt_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "grunts-male-death-and-pain"
+  ]
+ },
+ "hex_charge": {
+  "files": [
+   "sfx/hex_charge_1.mp3",
+   "sfx/hex_charge_2.mp3",
+   "sfx/hex_charge_3.mp3",
+   "sfx/hex_charge_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "hex_impact": {
+  "files": [
+   "sfx/hex_impact_1.mp3",
+   "sfx/hex_impact_2.mp3",
+   "sfx/hex_impact_3.mp3",
+   "sfx/hex_impact_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "magic-spell-sfx"
+  ]
+ },
+ "hex_orb_launch": {
+  "files": [
+   "sfx/hex_orb_launch_1.mp3",
+   "sfx/hex_orb_launch_2.mp3",
+   "sfx/hex_orb_launch_3.mp3",
+   "sfx/hex_orb_launch_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "hit_bone_crit": {
+  "files": [
+   "sfx/hit_bone_crit_1.mp3",
+   "sfx/hit_bone_crit_2.mp3",
+   "sfx/hit_bone_crit_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "hit_chitin": {
+  "files": [
+   "sfx/hit_chitin_1.mp3",
+   "sfx/hit_chitin_2.mp3",
+   "sfx/hit_chitin_3.mp3",
+   "sfx/hit_chitin_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "hit_chitin_crit": {
+  "files": [
+   "sfx/hit_chitin_crit_1.mp3",
+   "sfx/hit_chitin_crit_2.mp3",
+   "sfx/hit_chitin_crit_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "hit_flesh": {
+  "files": [
+   "sfx/hit_flesh_1.mp3",
+   "sfx/hit_flesh_2.mp3",
+   "sfx/hit_flesh_3.mp3",
+   "sfx/hit_flesh_4.mp3",
+   "sfx/hit_flesh_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "25-cc0-mud-sfx"
+  ]
+ },
+ "hit_hide_crit": {
+  "files": [
+   "sfx/hit_hide_crit_1.mp3",
+   "sfx/hit_hide_crit_2.mp3",
+   "sfx/hit_hide_crit_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "25-cc0-mud-sfx"
+  ]
+ },
+ "hit_shell": {
+  "files": [
+   "sfx/hit_shell_1.mp3",
+   "sfx/hit_shell_2.mp3",
+   "sfx/hit_shell_3.mp3",
+   "sfx/hit_shell_4.mp3",
+   "sfx/hit_shell_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "hit_shell_crit": {
+  "files": [
+   "sfx/hit_shell_crit_1.mp3",
+   "sfx/hit_shell_crit_2.mp3",
+   "sfx/hit_shell_crit_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "20-sword-sound-effects-attacks-and-clashes",
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "hit_shield": {
+  "files": [
+   "sfx/hit_shield_1.mp3",
+   "sfx/hit_shield_2.mp3",
+   "sfx/hit_shield_3.mp3",
+   "sfx/hit_shield_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "20-sword-sound-effects-attacks-and-clashes"
+  ]
+ },
+ "hit_stone_crit": {
+  "files": [
+   "sfx/hit_stone_crit_1.mp3",
+   "sfx/hit_stone_crit_2.mp3",
+   "sfx/hit_stone_crit_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "hit_wood": {
+  "files": [
+   "sfx/hit_wood_1.mp3",
+   "sfx/hit_wood_2.mp3",
+   "sfx/hit_wood_3.mp3",
+   "sfx/hit_wood_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "hound_yelp": {
+  "files": [
+   "sfx/hound_yelp_1.mp3",
+   "sfx/hound_yelp_2.mp3",
+   "sfx/hound_yelp_3.mp3",
+   "sfx/hound_yelp_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx",
+   "dog-snarl-grunt-grumble"
+  ]
+ },
+ "item_drop_common": {
+  "files": [
+   "sfx/item_drop_common_1.mp3",
+   "sfx/item_drop_common_2.mp3",
+   "sfx/item_drop_common_3.mp3",
+   "sfx/item_drop_common_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "rpg-sound-pack"
+  ]
+ },
+ "item_drop_magic": {
+  "files": [
+   "sfx/item_drop_magic_1.mp3",
+   "sfx/item_drop_magic_2.mp3",
+   "sfx/item_drop_magic_3.mp3",
+   "sfx/item_drop_magic_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ },
+ "item_drop_rare": {
+  "files": [
+   "sfx/item_drop_rare_1.mp3",
+   "sfx/item_drop_rare_2.mp3",
+   "sfx/item_drop_rare_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ },
+ "item_drop_stormtouched": {
+  "files": [
+   "sfx/item_drop_stormtouched_1.mp3",
+   "sfx/item_drop_stormtouched_2.mp3",
+   "sfx/item_drop_stormtouched_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "item_identified": {
+  "files": [
+   "sfx/item_identified_1.mp3",
+   "sfx/item_identified_2.mp3",
+   "sfx/item_identified_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "item_metal": {
+  "files": [
+   "sfx/item_metal_1.mp3",
+   "sfx/item_metal_2.mp3",
+   "sfx/item_metal_3.mp3",
+   "sfx/item_metal_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fantasy-weapons-and-apparel-sfx-library",
+   "rpg-sound-pack"
+  ]
+ },
+ "lava_boil": {
+  "files": [
+   "sfx/lava_boil_1.mp3",
+   "sfx/lava_boil_2.mp3",
+   "sfx/lava_boil_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "lava_bubble": {
+  "files": [
+   "sfx/lava_bubble_1.mp3",
+   "sfx/lava_bubble_2.mp3",
+   "sfx/lava_bubble_3.mp3",
+   "sfx/lava_bubble_4.mp3",
+   "sfx/lava_bubble_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "lava_erupt": {
+  "files": [
+   "sfx/lava_erupt_1.mp3",
+   "sfx/lava_erupt_2.mp3",
+   "sfx/lava_erupt_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fire-staff-sound-effects"
+  ]
+ },
+ "lava_glop": {
+  "files": [
+   "sfx/lava_glop_1.mp3",
+   "sfx/lava_glop_2.mp3",
+   "sfx/lava_glop_3.mp3",
+   "sfx/lava_glop_4.mp3",
+   "sfx/lava_glop_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx"
+  ]
+ },
+ "leather_move": {
+  "files": [
+   "sfx/leather_move_1.mp3",
+   "sfx/leather_move_2.mp3",
+   "sfx/leather_move_3.mp3",
+   "sfx/leather_move_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "fantasy-weapons-and-apparel-sfx-library"
+  ]
+ },
+ "level_up": {
+  "files": [
+   "sfx/level_up.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "loom_creak": {
+  "files": [
+   "sfx/loom_creak_1.mp3",
+   "sfx/loom_creak_2.mp3",
+   "sfx/loom_creak_3.mp3",
+   "sfx/loom_creak_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "50-rpg-sound-effects"
+  ]
+ },
+ "masked_voice": {
+  "files": [
+   "sfx/masked_voice_1.mp3",
+   "sfx/masked_voice_2.mp3",
+   "sfx/masked_voice_3.mp3",
+   "sfx/masked_voice_4.mp3",
+   "sfx/masked_voice_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx"
+  ]
+ },
+ "mender_thread": {
+  "files": [
+   "sfx/mender_thread_1.mp3",
+   "sfx/mender_thread_2.mp3",
+   "sfx/mender_thread_3.mp3",
+   "sfx/mender_thread_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "metal_jingle": {
+  "files": [
+   "sfx/metal_jingle_1.mp3",
+   "sfx/metal_jingle_2.mp3",
+   "sfx/metal_jingle_3.mp3",
+   "sfx/metal_jingle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "millwheel_gale": {
+  "files": [
+   "sfx/millwheel_gale_1.mp3",
+   "sfx/millwheel_gale_2.mp3",
+   "sfx/millwheel_gale_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "millwheel_whoosh": {
+  "files": [
+   "sfx/millwheel_whoosh_1.mp3",
+   "sfx/millwheel_whoosh_2.mp3",
+   "sfx/millwheel_whoosh_3.mp3",
+   "sfx/millwheel_whoosh_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "mite_pop": {
+  "files": [
+   "sfx/mite_pop_1.mp3",
+   "sfx/mite_pop_2.mp3",
+   "sfx/mite_pop_3.mp3",
+   "sfx/mite_pop_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "25-cc0-mud-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "mite_skitter": {
+  "files": [
+   "sfx/mite_skitter_1.mp3",
+   "sfx/mite_skitter_2.mp3",
+   "sfx/mite_skitter_3.mp3",
+   "sfx/mite_skitter_4.mp3",
+   "sfx/mite_skitter_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creture-sfx-2"
+  ]
+ },
+ "monolith_hum": {
+  "files": [
+   "sfx/monolith_hum_1.mp3",
+   "sfx/monolith_hum_2.mp3",
+   "sfx/monolith_hum_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "monsters_rising": {
+  "files": [
+   "sfx/monsters_rising_1.mp3",
+   "sfx/monsters_rising_2.mp3",
+   "sfx/monsters_rising_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx",
+   "breaking-rock",
+   "rpg-sound-pack"
+  ]
+ },
+ "music_pad_am": {
+  "files": [
+   "sfx/music_pad_am.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "music_pad_c": {
+  "files": [
+   "sfx/music_pad_c.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "music_pad_em": {
+  "files": [
+   "sfx/music_pad_em.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "music_pad_f": {
+  "files": [
+   "sfx/music_pad_f.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "music_pad_fmaj7": {
+  "files": [
+   "sfx/music_pad_fmaj7.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "music_pad_g": {
+  "files": [
+   "sfx/music_pad_g.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "music_pad_high": {
+  "files": [
+   "sfx/music_pad_high.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "ooze_death": {
+  "files": [
+   "sfx/ooze_death_1.mp3",
+   "sfx/ooze_death_2.mp3",
+   "sfx/ooze_death_3.mp3",
+   "sfx/ooze_death_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "opening_alien": {
+  "files": [
+   "sfx/opening_alien_1.mp3",
+   "sfx/opening_alien_2.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "4-atmospheric-ghostly-loops"
+  ]
+ },
+ "opening_glitch": {
+  "files": [
+   "sfx/opening_glitch_1.mp3",
+   "sfx/opening_glitch_2.mp3",
+   "sfx/opening_glitch_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "interface-sounds"
+  ]
+ },
+ "page_turn": {
+  "files": [
+   "sfx/page_turn_1.mp3",
+   "sfx/page_turn_2.mp3",
+   "sfx/page_turn_3.mp3",
+   "sfx/page_turn_4.mp3",
+   "sfx/page_turn_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "portal_charge": {
+  "files": [
+   "sfx/portal_charge_1.mp3",
+   "sfx/portal_charge_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "portal_open": {
+  "files": [
+   "sfx/portal_open_1.mp3",
+   "sfx/portal_open_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "portal_shut": {
+  "files": [
+   "sfx/portal_shut_1.mp3",
+   "sfx/portal_shut_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "portal_tear": {
+  "files": [
+   "sfx/portal_tear_1.mp3",
+   "sfx/portal_tear_2.mp3",
+   "sfx/portal_tear_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "portal_travel": {
+  "files": [
+   "sfx/portal_travel_1.mp3",
+   "sfx/portal_travel_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "potion_drink": {
+  "files": [
+   "sfx/potion_drink_1.mp3",
+   "sfx/potion_drink_2.mp3",
+   "sfx/potion_drink_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "potion_uncork": {
+  "files": [
+   "sfx/potion_uncork_1.mp3",
+   "sfx/potion_uncork_2.mp3",
+   "sfx/potion_uncork_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "rpg-sound-pack"
+  ]
+ },
+ "quartz_shatter": {
+  "files": [
+   "sfx/quartz_shatter_1.mp3",
+   "sfx/quartz_shatter_2.mp3",
+   "sfx/quartz_shatter_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "quest_update": {
+  "files": [
+   "sfx/quest_update_1.mp3",
+   "sfx/quest_update_2.mp3",
+   "sfx/quest_update_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects"
+  ]
+ },
+ "rank_step": {
+  "files": [
+   "sfx/rank_step_1.mp3",
+   "sfx/rank_step_2.mp3",
+   "sfx/rank_step_3.mp3",
+   "sfx/rank_step_4.mp3",
+   "sfx/rank_step_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "footsteps-leather-cloth-armor"
+  ]
+ },
+ "rat_squeal": {
+  "files": [
+   "sfx/rat_squeal_1.mp3",
+   "sfx/rat_squeal_2.mp3",
+   "sfx/rat_squeal_3.mp3",
+   "sfx/rat_squeal_4.mp3",
+   "sfx/rat_squeal_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx",
+   "squeaky-rat"
+  ]
+ },
+ "razor_shear": {
+  "files": [
+   "sfx/razor_shear_1.mp3",
+   "sfx/razor_shear_2.mp3",
+   "sfx/razor_shear_3.mp3",
+   "sfx/razor_shear_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "rock_settle": {
+  "files": [
+   "sfx/rock_settle_1.mp3",
+   "sfx/rock_settle_2.mp3",
+   "sfx/rock_settle_3.mp3",
+   "sfx/rock_settle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx",
+   "breaking-rock"
+  ]
+ },
+ "rock_slam": {
+  "files": [
+   "sfx/rock_slam_1.mp3",
+   "sfx/rock_slam_2.mp3",
+   "sfx/rock_slam_3.mp3",
+   "sfx/rock_slam_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx"
+  ]
+ },
+ "serpent_hiss": {
+  "files": [
+   "sfx/serpent_hiss_1.mp3",
+   "sfx/serpent_hiss_2.mp3",
+   "sfx/serpent_hiss_3.mp3",
+   "sfx/serpent_hiss_4.mp3",
+   "sfx/serpent_hiss_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "shade_breath": {
+  "files": [
+   "sfx/shade_breath_1.mp3",
+   "sfx/shade_breath_2.mp3",
+   "sfx/shade_breath_3.mp3",
+   "sfx/shade_breath_4.mp3",
+   "sfx/shade_breath_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-monster-voice-moaning-growling"
+  ]
+ },
+ "shade_death": {
+  "files": [
+   "sfx/shade_death_1.mp3",
+   "sfx/shade_death_2.mp3",
+   "sfx/shade_death_3.mp3",
+   "sfx/shade_death_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ },
+ "shade_hush": {
+  "files": [
+   "sfx/shade_hush_1.mp3",
+   "sfx/shade_hush_2.mp3",
+   "sfx/shade_hush_3.mp3",
+   "sfx/shade_hush_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-monster-voice-moaning-growling"
+  ]
+ },
+ "shadow_cast": {
+  "files": [
+   "sfx/shadow_cast_1.mp3",
+   "sfx/shadow_cast_2.mp3",
+   "sfx/shadow_cast_3.mp3",
+   "sfx/shadow_cast_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-monster-voice-moaning-growling"
+  ]
+ },
+ "shimmer_faint": {
+  "files": [
+   "sfx/shimmer_faint_1.mp3",
+   "sfx/shimmer_faint_2.mp3",
+   "sfx/shimmer_faint_3.mp3",
+   "sfx/shimmer_faint_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "slagback_bellow": {
+  "files": [
+   "sfx/slagback_bellow_1.mp3",
+   "sfx/slagback_bellow_2.mp3",
+   "sfx/slagback_bellow_3.mp3",
+   "sfx/slagback_bellow_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "big-scary-troll-sounds"
+  ]
+ },
+ "slam_heavy": {
+  "files": [
+   "sfx/slam_heavy_1.mp3",
+   "sfx/slam_heavy_2.mp3",
+   "sfx/slam_heavy_3.mp3",
+   "sfx/slam_heavy_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "75-cc0-breaking-falling-hit-sfx"
+  ]
+ },
+ "spark_snap": {
+  "files": [
+   "sfx/spark_snap_1.mp3",
+   "sfx/spark_snap_2.mp3",
+   "sfx/spark_snap_3.mp3",
+   "sfx/spark_snap_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "spark_tick": {
+  "files": [
+   "sfx/spark_tick_1.mp3",
+   "sfx/spark_tick_2.mp3",
+   "sfx/spark_tick_3.mp3",
+   "sfx/spark_tick_4.mp3",
+   "sfx/spark_tick_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "spell_flick": {
+  "files": [
+   "sfx/spell_flick_1.mp3",
+   "sfx/spell_flick_2.mp3",
+   "sfx/spell_flick_3.mp3",
+   "sfx/spell_flick_4.mp3",
+   "sfx/spell_flick_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "spider_death": {
+  "files": [
+   "sfx/spider_death_1.mp3",
+   "sfx/spider_death_2.mp3",
+   "sfx/spider_death_3.mp3",
+   "sfx/spider_death_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx",
+   "80-cc0-creture-sfx-2",
+   "insect-or-alien-scream",
+   "rpg-sound-pack"
+  ]
+ },
+ "spider_hiss": {
+  "files": [
+   "sfx/spider_hiss_1.mp3",
+   "sfx/spider_hiss_2.mp3",
+   "sfx/spider_hiss_3.mp3",
+   "sfx/spider_hiss_4.mp3",
+   "sfx/spider_hiss_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "insect-sounds"
+  ]
+ },
+ "spit_land": {
+  "files": [
+   "sfx/spit_land_1.mp3",
+   "sfx/spit_land_2.mp3",
+   "sfx/spit_land_3.mp3",
+   "sfx/spit_land_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "25-cc0-mud-sfx",
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "spit_launch": {
+  "files": [
+   "sfx/spit_launch_1.mp3",
+   "sfx/spit_launch_2.mp3",
+   "sfx/spit_launch_3.mp3",
+   "sfx/spit_launch_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx"
+  ]
+ },
+ "spitter_hiss": {
+  "files": [
+   "sfx/spitter_hiss_1.mp3",
+   "sfx/spitter_hiss_2.mp3",
+   "sfx/spitter_hiss_3.mp3",
+   "sfx/spitter_hiss_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creature-sfx"
+  ]
+ },
+ "sporecap_death": {
+  "files": [
+   "sfx/sporecap_death_1.mp3",
+   "sfx/sporecap_death_2.mp3",
+   "sfx/sporecap_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "25-cc0-mud-sfx"
+  ]
+ },
+ "squall_bolt_crackle": {
+  "files": [
+   "sfx/squall_bolt_crackle_1.mp3",
+   "sfx/squall_bolt_crackle_2.mp3",
+   "sfx/squall_bolt_crackle_3.mp3",
+   "sfx/squall_bolt_crackle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "squall_gust": {
+  "files": [
+   "sfx/squall_gust_1.mp3",
+   "sfx/squall_gust_2.mp3",
+   "sfx/squall_gust_3.mp3",
+   "sfx/squall_gust_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "squall_rise": {
+  "files": [
+   "sfx/squall_rise_1.mp3",
+   "sfx/squall_rise_2.mp3",
+   "sfx/squall_rise_3.mp3",
+   "sfx/squall_rise_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "step_ash": {
+  "files": [
+   "sfx/step_ash_1.mp3",
+   "sfx/step_ash_2.mp3",
+   "sfx/step_ash_3.mp3",
+   "sfx/step_ash_4.mp3",
+   "sfx/step_ash_5.mp3",
+   "sfx/step_ash_6.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "fantozzis-footsteps-grasssand-stone"
+  ]
+ },
+ "still_chime_far": {
+  "files": [
+   "sfx/still_chime_far_1.mp3",
+   "sfx/still_chime_far_2.mp3",
+   "sfx/still_chime_far_3.mp3",
+   "sfx/still_chime_far_4.mp3",
+   "sfx/still_chime_far_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "still_creak": {
+  "files": [
+   "sfx/still_creak_1.mp3",
+   "sfx/still_creak_2.mp3",
+   "sfx/still_creak_3.mp3",
+   "sfx/still_creak_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-metal-and-wood-sfx",
+   "50-rpg-sound-effects"
+  ]
+ },
+ "still_exhale": {
+  "files": [
+   "sfx/still_exhale_1.mp3",
+   "sfx/still_exhale_2.mp3",
+   "sfx/still_exhale_3.mp3",
+   "sfx/still_exhale_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-breath"
+  ]
+ },
+ "stitch_hum": {
+  "files": [
+   "sfx/stitch_hum_1.mp3",
+   "sfx/stitch_hum_2.mp3",
+   "sfx/stitch_hum_3.mp3",
+   "sfx/stitch_hum_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "stoneling_grind": {
+  "files": [
+   "sfx/stoneling_grind_1.mp3",
+   "sfx/stoneling_grind_2.mp3",
+   "sfx/stoneling_grind_3.mp3",
+   "sfx/stoneling_grind_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "moving-boulder"
+  ]
+ },
+ "stoneling_shatter": {
+  "files": [
+   "sfx/stoneling_shatter_1.mp3",
+   "sfx/stoneling_shatter_2.mp3",
+   "sfx/stoneling_shatter_3.mp3",
+   "sfx/stoneling_shatter_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "75-cc0-breaking-falling-hit-sfx",
+   "80-cc0-rpg-sfx",
+   "breaking-rock"
+  ]
+ },
+ "storm_bolt_cast": {
+  "files": [
+   "sfx/storm_bolt_cast_1.mp3",
+   "sfx/storm_bolt_cast_2.mp3",
+   "sfx/storm_bolt_cast_3.mp3",
+   "sfx/storm_bolt_cast_4.mp3",
+   "sfx/storm_bolt_cast_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "storm_bolt_hit": {
+  "files": [
+   "sfx/storm_bolt_hit_1.mp3",
+   "sfx/storm_bolt_hit_2.mp3",
+   "sfx/storm_bolt_hit_3.mp3",
+   "sfx/storm_bolt_hit_4.mp3",
+   "sfx/storm_bolt_hit_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "storm_crackle": {
+  "files": [
+   "sfx/storm_crackle_1.mp3",
+   "sfx/storm_crackle_2.mp3",
+   "sfx/storm_crackle_3.mp3",
+   "sfx/storm_crackle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "storm_fade": {
+  "files": [
+   "sfx/storm_fade_1.mp3",
+   "sfx/storm_fade_2.mp3",
+   "sfx/storm_fade_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "storm_hum": {
+  "files": [
+   "sfx/storm_hum_1.mp3",
+   "sfx/storm_hum_2.mp3",
+   "sfx/storm_hum_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "storm_rumble": {
+  "files": [
+   "sfx/storm_rumble_1.mp3",
+   "sfx/storm_rumble_2.mp3",
+   "sfx/storm_rumble_3.mp3",
+   "sfx/storm_rumble_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "storm_snap": {
+  "files": [
+   "sfx/storm_snap_1.mp3",
+   "sfx/storm_snap_2.mp3",
+   "sfx/storm_snap_3.mp3",
+   "sfx/storm_snap_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "swell_slow": {
+  "files": [
+   "sfx/swell_slow_1.mp3",
+   "sfx/swell_slow_2.mp3",
+   "sfx/swell_slow_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "swing_blunt": {
+  "files": [
+   "sfx/swing_blunt_1.mp3",
+   "sfx/swing_blunt_2.mp3",
+   "sfx/swing_blunt_3.mp3",
+   "sfx/swing_blunt_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "sword_slash": {
+  "files": [
+   "sfx/sword_slash_1.mp3",
+   "sfx/sword_slash_2.mp3",
+   "sfx/sword_slash_3.mp3",
+   "sfx/sword_slash_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "20-sword-sound-effects-attacks-and-clashes",
+   "80-cc0-rpg-sfx",
+   "swishes-sound-pack"
+  ]
+ },
+ "sword_swing_heavy": {
+  "files": [
+   "sfx/sword_swing_heavy_1.mp3",
+   "sfx/sword_swing_heavy_2.mp3",
+   "sfx/sword_swing_heavy_3.mp3",
+   "sfx/sword_swing_heavy_4.mp3",
+   "sfx/sword_swing_heavy_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "swishes-sound-pack"
+  ]
+ },
+ "sword_swing_light": {
+  "files": [
+   "sfx/sword_swing_light_1.mp3",
+   "sfx/sword_swing_light_2.mp3",
+   "sfx/sword_swing_light_3.mp3",
+   "sfx/sword_swing_light_4.mp3",
+   "sfx/sword_swing_light_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "swishes-sound-pack"
+  ]
+ },
+ "tailwind_gust": {
+  "files": [
+   "sfx/tailwind_gust_1.mp3",
+   "sfx/tailwind_gust_2.mp3",
+   "sfx/tailwind_gust_3.mp3",
+   "sfx/tailwind_gust_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "tailwind_whisk": {
+  "files": [
+   "sfx/tailwind_whisk_1.mp3",
+   "sfx/tailwind_whisk_2.mp3",
+   "sfx/tailwind_whisk_3.mp3",
+   "sfx/tailwind_whisk_4.mp3",
+   "sfx/tailwind_whisk_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "tally_due": {
+  "files": [
+   "sfx/tally_due_1.mp3",
+   "sfx/tally_due_2.mp3",
+   "sfx/tally_due_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "20-sword-sound-effects-attacks-and-clashes"
+  ]
+ },
+ "tally_scratch": {
+  "files": [
+   "sfx/tally_scratch_1.mp3",
+   "sfx/tally_scratch_2.mp3",
+   "sfx/tally_scratch_3.mp3",
+   "sfx/tally_scratch_4.mp3",
+   "sfx/tally_scratch_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "interface-sounds"
+  ]
+ },
+ "thunder_close": {
+  "files": [
+   "sfx/thunder_close_1.mp3",
+   "sfx/thunder_close_2.mp3",
+   "sfx/thunder_close_3.mp3",
+   "sfx/thunder_close_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "thunder_close_sharp": {
+  "files": [
+   "sfx/thunder_close_sharp_1.mp3",
+   "sfx/thunder_close_sharp_2.mp3",
+   "sfx/thunder_close_sharp_3.mp3",
+   "sfx/thunder_close_sharp_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "thunder_crack": {
+  "files": [
+   "sfx/thunder_crack_1.mp3",
+   "sfx/thunder_crack_2.mp3",
+   "sfx/thunder_crack_3.mp3",
+   "sfx/thunder_crack_4.mp3",
+   "sfx/thunder_crack_5.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "thunder_distant": {
+  "files": [
+   "sfx/thunder_distant_1.mp3",
+   "sfx/thunder_distant_2.mp3",
+   "sfx/thunder_distant_3.mp3",
+   "sfx/thunder_distant_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "thunder_far": {
+  "files": [
+   "sfx/thunder_far_1.mp3",
+   "sfx/thunder_far_2.mp3",
+   "sfx/thunder_far_3.mp3",
+   "sfx/thunder_far_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "thunder_rumble": {
+  "files": [
+   "sfx/thunder_rumble_1.mp3",
+   "sfx/thunder_rumble_2.mp3",
+   "sfx/thunder_rumble_3.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "thunderhorn_snort": {
+  "files": [
+   "sfx/thunderhorn_snort_1.mp3",
+   "sfx/thunderhorn_snort_2.mp3",
+   "sfx/thunderhorn_snort_3.mp3",
+   "sfx/thunderhorn_snort_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ },
+ "time_slow": {
+  "files": [
+   "sfx/time_slow_1.mp3",
+   "sfx/time_slow_2.mp3",
+   "sfx/time_slow_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "clock-tick-0"
+  ]
+ },
+ "ui_click": {
+  "files": [
+   "sfx/ui_click_1.mp3",
+   "sfx/ui_click_2.mp3",
+   "sfx/ui_click_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "interface-sounds"
+  ]
+ },
+ "ui_error": {
+  "files": [
+   "sfx/ui_error_1.mp3",
+   "sfx/ui_error_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "ui_panel": {
+  "files": [
+   "sfx/ui_panel_1.mp3",
+   "sfx/ui_panel_2.mp3",
+   "sfx/ui_panel_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "50-rpg-sound-effects",
+   "interface-sounds"
+  ]
+ },
+ "ui_skill_point": {
+  "files": [
+   "sfx/ui_skill_point_1.mp3",
+   "sfx/ui_skill_point_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "ui_tap": {
+  "files": [
+   "sfx/ui_tap_1.mp3",
+   "sfx/ui_tap_2.mp3",
+   "sfx/ui_tap_3.mp3",
+   "sfx/ui_tap_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "interface-sounds"
+  ]
+ },
+ "undead_rasp": {
+  "files": [
+   "sfx/undead_rasp_1.mp3",
+   "sfx/undead_rasp_2.mp3",
+   "sfx/undead_rasp_3.mp3",
+   "sfx/undead_rasp_4.mp3",
+   "sfx/undead_rasp_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ },
+ "unfinished_breath": {
+  "files": [
+   "sfx/unfinished_breath_1.mp3",
+   "sfx/unfinished_breath_2.mp3",
+   "sfx/unfinished_breath_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-breath",
+   "rpg-sound-pack"
+  ]
+ },
+ "unfinished_death": {
+  "files": [
+   "sfx/unfinished_death_1.mp3",
+   "sfx/unfinished_death_2.mp3",
+   "sfx/unfinished_death_3.mp3",
+   "sfx/unfinished_death_4.mp3",
+   "sfx/unfinished_death_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "ghost-monster-voice-moaning-growling",
+   "rpg-sound-pack"
+  ]
+ },
+ "unfinished_growl": {
+  "files": [
+   "sfx/unfinished_growl_1.mp3",
+   "sfx/unfinished_growl_2.mp3",
+   "sfx/unfinished_growl_3.mp3",
+   "sfx/unfinished_growl_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "big-scary-troll-sounds",
+   "rpg-sound-pack"
+  ]
+ },
+ "unfinished_snarl": {
+  "files": [
+   "sfx/unfinished_snarl_1.mp3",
+   "sfx/unfinished_snarl_2.mp3",
+   "sfx/unfinished_snarl_3.mp3",
+   "sfx/unfinished_snarl_4.mp3",
+   "sfx/unfinished_snarl_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-rpg-sfx",
+   "monster-sound-pack-volume-1",
+   "rpg-sound-pack"
+  ]
+ },
+ "unfinished_tell": {
+  "files": [
+   "sfx/unfinished_tell_1.mp3",
+   "sfx/unfinished_tell_2.mp3",
+   "sfx/unfinished_tell_3.mp3",
+   "sfx/unfinished_tell_4.mp3",
+   "sfx/unfinished_tell_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "monster-sound-pack-volume-1",
+   "rpg-sound-pack"
+  ]
+ },
+ "venom_sizzle": {
+  "files": [
+   "sfx/venom_sizzle_1.mp3",
+   "sfx/venom_sizzle_2.mp3",
+   "sfx/venom_sizzle_3.mp3",
+   "sfx/venom_sizzle_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "vent_hiss": {
+  "files": [
+   "sfx/vent_hiss_1.mp3",
+   "sfx/vent_hiss_2.mp3",
+   "sfx/vent_hiss_3.mp3",
+   "sfx/vent_hiss_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "vent_hiss_loop": {
+  "files": [
+   "loop/vent_hiss_loop.mp3"
+  ],
+  "loop": 16,
+  "packs": []
+ },
+ "wasp_buzz": {
+  "files": [
+   "sfx/wasp_buzz_1.mp3",
+   "sfx/wasp_buzz_2.mp3",
+   "sfx/wasp_buzz_3.mp3",
+   "sfx/wasp_buzz_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "wasp_chitter": {
+  "files": [
+   "sfx/wasp_chitter_1.mp3",
+   "sfx/wasp_chitter_2.mp3",
+   "sfx/wasp_chitter_3.mp3",
+   "sfx/wasp_chitter_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "insect-sounds"
+  ]
+ },
+ "wasp_death": {
+  "files": [
+   "sfx/wasp_death_1.mp3",
+   "sfx/wasp_death_2.mp3",
+   "sfx/wasp_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "80-cc0-creture-sfx-2",
+   "insect-or-alien-scream",
+   "rpg-sound-pack"
+  ]
+ },
+ "wasp_sting": {
+  "files": [
+   "sfx/wasp_sting_1.mp3",
+   "sfx/wasp_sting_2.mp3",
+   "sfx/wasp_sting_3.mp3",
+   "sfx/wasp_sting_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ },
+ "water_cast": {
+  "files": [
+   "sfx/water_cast_1.mp3",
+   "sfx/water_cast_2.mp3",
+   "sfx/water_cast_3.mp3",
+   "sfx/water_cast_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "water_crash": {
+  "files": [
+   "sfx/water_crash_1.mp3",
+   "sfx/water_crash_2.mp3",
+   "sfx/water_crash_3.mp3",
+   "sfx/water_crash_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "water_crash_heavy": {
+  "files": [
+   "sfx/water_crash_heavy_1.mp3",
+   "sfx/water_crash_heavy_2.mp3",
+   "sfx/water_crash_heavy_3.mp3",
+   "sfx/water_crash_heavy_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx",
+   "beach-ocean-waves"
+  ]
+ },
+ "water_douse": {
+  "files": [
+   "sfx/water_douse_1.mp3",
+   "sfx/water_douse_2.mp3",
+   "sfx/water_douse_3.mp3",
+   "sfx/water_douse_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "water_lap": {
+  "files": [
+   "sfx/water_lap_1.mp3",
+   "sfx/water_lap_2.mp3",
+   "sfx/water_lap_3.mp3",
+   "sfx/water_lap_4.mp3",
+   "sfx/water_lap_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx",
+   "beach-ocean-waves"
+  ]
+ },
+ "water_settle": {
+  "files": [
+   "sfx/water_settle_1.mp3",
+   "sfx/water_settle_2.mp3",
+   "sfx/water_settle_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "beach-ocean-waves"
+  ]
+ },
+ "water_splash": {
+  "files": [
+   "sfx/water_splash_1.mp3",
+   "sfx/water_splash_2.mp3",
+   "sfx/water_splash_3.mp3",
+   "sfx/water_splash_4.mp3",
+   "sfx/water_splash_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "water_surge": {
+  "files": [
+   "sfx/water_surge_1.mp3",
+   "sfx/water_surge_2.mp3",
+   "sfx/water_surge_3.mp3",
+   "sfx/water_surge_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "beach-ocean-waves"
+  ]
+ },
+ "water_sweep": {
+  "files": [
+   "sfx/water_sweep_1.mp3",
+   "sfx/water_sweep_2.mp3",
+   "sfx/water_sweep_3.mp3",
+   "sfx/water_sweep_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx"
+  ]
+ },
+ "water_swell": {
+  "files": [
+   "sfx/water_swell_1.mp3",
+   "sfx/water_swell_2.mp3",
+   "sfx/water_swell_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "beach-ocean-waves"
+  ]
+ },
+ "wave_arrival": {
+  "files": [
+   "sfx/wave_arrival_1.mp3",
+   "sfx/wave_arrival_2.mp3",
+   "sfx/wave_arrival_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "40-cc0-water-splash-slime-sfx",
+   "beach-ocean-waves"
+  ]
+ },
+ "waypoint_attune": {
+  "files": [
+   "sfx/waypoint_attune_1.mp3",
+   "sfx/waypoint_attune_2.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "wisp_whoosh": {
+  "files": [
+   "sfx/wisp_whoosh_1.mp3",
+   "sfx/wisp_whoosh_2.mp3",
+   "sfx/wisp_whoosh_3.mp3",
+   "sfx/wisp_whoosh_4.mp3"
+  ],
+  "loop": 0,
+  "packs": []
+ },
+ "wolf_death": {
+  "files": [
+   "sfx/wolf_death_1.mp3",
+   "sfx/wolf_death_2.mp3",
+   "sfx/wolf_death_3.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "100-cc0-sfx",
+   "50-rpg-sound-effects",
+   "80-cc0-creature-sfx",
+   "dog-snarl-grunt-grumble",
+   "fantasy-weapons-and-apparel-sfx-library"
+  ]
+ },
+ "wolf_snarl": {
+  "files": [
+   "sfx/wolf_snarl_1.mp3",
+   "sfx/wolf_snarl_2.mp3",
+   "sfx/wolf_snarl_3.mp3",
+   "sfx/wolf_snarl_4.mp3",
+   "sfx/wolf_snarl_5.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "dog-snarl-grunt-grumble",
+   "wolf-monster-sound"
+  ]
+ },
+ "wraith_dissipate": {
+  "files": [
+   "sfx/wraith_dissipate_1.mp3",
+   "sfx/wraith_dissipate_2.mp3",
+   "sfx/wraith_dissipate_3.mp3",
+   "sfx/wraith_dissipate_4.mp3"
+  ],
+  "loop": 0,
+  "packs": [
+   "rpg-sound-pack"
+  ]
+ }
+}

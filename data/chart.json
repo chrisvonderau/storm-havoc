@@ -1,0 +1,232 @@
+{
+  "title": "The Skill Tree",
+  "pointsPerLevel": 2,
+  "revision": 12,
+  "specialtyLimit": 12,
+  "lowLife": 0.35,
+  "twist": 0.08,
+  "respec": {
+    "goldPerPoint": 10,
+    "goldPerLevel": 3
+  },
+  "paths": [
+    {
+      "id": "storm",
+      "name": "The Gathering Storm",
+      "tint": "#86c8f0",
+      "description": "Lightning that reaches further, forks wider and lands harder."
+    },
+    {
+      "id": "blade",
+      "name": "The Turning Tide",
+      "tint": "#7ab6d4",
+      "description": "The blade that never stops turning: spin through them, drag them under, and drink from the fight."
+    },
+    {
+      "id": "wind",
+      "name": "The Long Shadow",
+      "tint": "#8a6fd1",
+      "description": "Step through the dark and shoot out of it: the Veil, the Umbra and the long shot."
+    },
+    {
+      "id": "stone",
+      "name": "The Banked Fire",
+      "tint": "#e0773a",
+      "description": "Hold your ground and keep them in the fire: heavy blows that burn, a fire banked around you, and the life to stand in it."
+    },
+    {
+      "id": "echo",
+      "name": "The Echo",
+      "tint": "#bdb2f2",
+      "description": "What happened once happens again: echoes, held moments and long storms."
+    }
+  ],
+  "common": {
+    "name": "Common",
+    "tint": "#c9ccd1",
+    "places": [
+      {"id": "hardy", "name": "Hardy", "description": "+10 Maximum Life.", "icon": "common_life", "statMods": [{"stat": "maxLife", "op": "add", "value": 10}]},
+      {"id": "clear_head", "name": "Clear Head", "description": "+8 Maximum Mana.", "icon": "common_mana", "statMods": [{"stat": "maxMana", "op": "add", "value": 8}]},
+      {"id": "even_keel", "name": "Even Keel", "description": "+6 Maximum Life, +5 Maximum Mana.", "icon": "common_both", "statMods": [{"stat": "maxLife", "op": "add", "value": 6}, {"stat": "maxMana", "op": "add", "value": 5}]},
+      {"id": "weathered", "name": "Weathered", "description": "+12 Armour.", "icon": "common_armour", "statMods": [{"stat": "armour", "op": "add", "value": 12}]},
+      {"id": "sheltered", "name": "Sheltered", "description": "+6% Storm Resistance, +6% Frost Resistance.", "icon": "common_shelter", "statMods": [{"stat": "stormResist", "op": "add", "value": 0.06}, {"stat": "frostResist", "op": "add", "value": 0.06}]},
+      {"id": "fire_ward", "name": "Emberguard", "description": "+10% Fire Resistance.", "icon": "common_fire", "statMods": [{"stat": "fireResist", "op": "add", "value": 0.1}]},
+      {"id": "shadow_ward", "name": "Daybreak", "description": "+10% Shadow Resistance.", "icon": "common_shadow", "statMods": [{"stat": "shadowResist", "op": "add", "value": 0.1}]},
+      {"id": "light_step", "name": "Light Step", "description": "+3% Movement Speed.", "icon": "common_step", "statMods": [{"stat": "moveSpeed", "op": "percent", "value": 0.03}]}
+    ]
+  },
+  "specialties": [
+    {"id": "hearth", "name": "The Hearth", "path": "stone", "description": "Stand in the fire and outlast it: life, armour, and a hearth that flares back at every blow."},
+    {"id": "kiln", "name": "The Kiln", "path": "stone", "description": "Everything you strike keeps burning: fire that lands harder and leaves the ground alight under them."},
+    {"id": "rockfall", "name": "The Rockfall", "path": "stone", "description": "Heavy blows that bring the hillside down: slower swings that land harder and throw them far."},
+    {"id": "maelstrom", "name": "The Maelstrom", "path": "blade", "description": "The spin that drags the room into it: the Millwheel pulls them in, widens and holds them close."},
+    {"id": "spring_tide", "name": "The Spring Tide", "path": "blade", "description": "Drink from the fight: every blow gives back, and the flasks never run dry."},
+    {"id": "tidal_bore", "name": "The Tidal Bore", "path": "blade", "description": "Ride the wave in: every roll throws water ahead of you, and the Millrace runs far and fast."},
+    {"id": "squall_line", "name": "The Squall Line", "path": "storm", "description": "A storm that walks with you: storms that stay close, follow you and heal you."},
+    {"id": "forked_sky", "name": "The Forked Sky", "path": "storm", "description": "Lightning that never stops at one: more jumps, more bolts, and every kill forks again."},
+    {"id": "static_front", "name": "The Static Front", "path": "storm", "description": "The charge in the air before it breaks: deep mana, heavy brands, and lightning that answers when you are struck."},
+    {"id": "hailfall", "name": "The Hailfall", "path": "wind", "description": "Volleys that break across a crowd: more bolts, wider fans, and shots that leap on."},
+    {"id": "penumbra", "name": "The Penumbra", "path": "wind", "description": "Carry the dark with you: an Umbra that grows, lasts, and rises again on every kill."},
+    {"id": "far_dark", "name": "The Far Dark", "path": "wind", "description": "The long shot from deep cover: bolts that drive through everything, and a veil after every roll."}
+  ],
+  "groups": [
+    {
+      "id": "lightning",
+      "name": "lightning skills",
+      "skills": [
+        "storm_bolt",
+        "forkline",
+        "squall",
+        "static_brand",
+        "thunderhead",
+        "standing_storm",
+        "storm_fence"
+      ]
+    },
+    {
+      "id": "weapon",
+      "name": "weapon skills",
+      "skills": [
+        "cleave",
+        "thunderhead",
+        "thunderclap"
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "movement skills",
+      "skills": [
+        "ember_swift",
+        "dodge_roll",
+        "mist_step",
+        "downdraught"
+      ]
+    },
+    {
+      "id": "spread",
+      "name": "area skills",
+      "skills": [
+        "thunderclap",
+        "squall",
+        "downdraught",
+        "forkline",
+        "umbra",
+        "millrace",
+        "banked_fire"
+      ]
+    },
+    {
+      "id": "missile",
+      "name": "bolt skills",
+      "skills": [
+        "storm_bolt",
+        "static_brand",
+        "forkline",
+        "quarrel"
+      ]
+    },
+    {
+      "id": "roll",
+      "name": "rolls",
+      "skills": [
+        "dodge_roll",
+        "dodge_roll_slip",
+        "dodge_roll_riptide",
+        "dodge_roll_shoulder"
+      ]
+    },
+    {
+      "id": "spin",
+      "name": "spin skills",
+      "skills": [
+        "cleave_whirl",
+        "cleave_millwheel"
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "fire skills",
+      "skills": [
+        "thunderclap",
+        "fire_burst",
+        "thunderclap_gathered",
+        "inferno",
+        "inferno_flare",
+        "firewall_segment",
+        "firewall_slam",
+        "bellows",
+        "flashover",
+        "flashover_burst",
+        "banked_fire",
+        "ember_swift",
+        "ember_swift_landing"
+      ]
+    },
+    {
+      "id": "wall",
+      "name": "wall skills",
+      "skills": [
+        "firewall_segment",
+        "firewall_slam",
+        "storm_fence",
+        "storm_fence_segment",
+        "storm_fence_slam"
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "shadow skills",
+      "skills": [
+        "ghost_wave",
+        "umbra",
+        "mist_step",
+        "dodge_roll_slip",
+        "echo_company",
+        "risen_shade",
+        "shade_strike"
+      ]
+    },
+    {
+      "id": "shot",
+      "name": "crossbow shots",
+      "skills": [
+        "quarrel",
+        "quarrel_fan",
+        "quarrel_heave",
+        "ghost_wave"
+      ]
+    },
+    {
+      "id": "main",
+      "name": "main attacks",
+      "skills": [
+        "cleave",
+        "cleave_whirl",
+        "cleave_millwheel",
+        "cleave_heave",
+        "quarrel",
+        "quarrel_fan",
+        "quarrel_heave",
+        "storm_bolt",
+        "storm_bolt_echo",
+        "storm_bolt_lance",
+        "spell_strike"
+      ]
+    }
+  ],
+  "weaponGroups": [
+    { "id": "blade", "name": "Blade", "kinds": ["blade", "axe"], "starter": "warden_shortsword", "needs": "a blade", "icon": "sword", "holds": "swords, sabres, knives, dirks and axes", "path": "blade" },
+    { "id": "heavy", "name": "Heavy weapon", "kinds": ["greatsword", "blunt"], "starter": "tempest_greatsword", "needs": "a heavy weapon", "icon": "greatsword", "holds": "greatswords, maces and mauls", "path": "stone" },
+    { "id": "crossbow", "name": "Crossbow", "kinds": ["crossbow"], "starter": "hand_crossbow", "needs": "a crossbow", "icon": "crossbow", "holds": "crossbows, arbalests and repeaters", "path": "wind" },
+    { "id": "staff", "name": "Staff", "kinds": ["staff"], "starter": "driftwood_staff", "needs": "a staff", "icon": "staff", "holds": "staves and rods", "path": "storm" }
+  ],
+  "grants": [
+    {"id": "first_moment", "when": [{"type": "flag", "flag": "first_moment", "is": "cleared"}], "points": 1},
+    {"id": "fire_lesson", "when": [{"type": "flag", "flag": "fire_lesson", "is": "given"}], "points": 1},
+    {"id": "act4_thread_seam", "when": [{"type": "flag", "flag": "act4_thread_seam", "is": "done"}, {"type": "level", "atLeast": 61}], "points": 2}
+  ],
+  "retired": {
+    "places": {"blade_still_water": "blade_millrace", "skirmisher_5": "wind_restless_mist"},
+    "skills": {"call_shades": "echo_company", "still_water": "millrace", "forkline": "static_field", "fire_slam": "inferno", "firewall": "inferno"}
+  }
+}

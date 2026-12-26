@@ -1,0 +1,75 @@
+.chart-share-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-share-btn {
+  min-width: 8.2em;
+  padding: 4px 9px;
+  border-radius: 3px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: 600 12px/1.2 var(--sans, system-ui, sans-serif);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background var(--spring-smooth-ms) var(--spring-smooth),
+    color var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.chart-share-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chart-share-btn.done {
+  color: #bce9ff;
+}
+
+.tree-guide-pill {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 5px;
+  background: rgba(9, 13, 21, 0.88);
+  color: #f3e5c4;
+  font: 600 12px/1.3 var(--sans, system-ui, sans-serif);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  max-width: calc(100% - 24px);
+}
+
+.tree-guide-pill[hidden] {
+  display: none;
+}
+
+.tree-guide-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-guide-clear {
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dce4f0;
+  font: 600 12px/1.2 var(--sans, system-ui, sans-serif);
+  cursor: pointer;
+  transition: background var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.tree-guide-clear:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tree-socket.shared-target {
+  box-shadow: 0 0 20px 7px rgba(242, 208, 128, 0.42);
+}

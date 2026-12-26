@@ -1,0 +1,319 @@
+#fade,
+.lobby-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lobby-veil {
+  z-index: 66;
+}
+
+:where(.lobby-screen) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+html.lobby-resume .lobby-veil {
+  background: #05070b;
+  visibility: visible;
+}
+
+.storm-cover {
+  --storm-reach: max(76vw, 80vh);
+  --storm-roll: max(42vw, 30vh);
+  contain: strict;
+  visibility: hidden;
+  transition: visibility 0s linear var(--spring-bouncy-ms);
+}
+
+.storm-cover.on {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.storm-base,
+.storm-sky,
+.storm-grain {
+  position: absolute;
+  inset: 0;
+}
+
+.storm-base {
+  background-color: #05070b;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.storm-cover.on .storm-base {
+  opacity: 1;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.storm-sky {
+  --storm-share: 0;
+}
+
+.storm-light {
+  position: absolute;
+  left: calc(50% - max(37vw, 39vh));
+  top: -29%;
+  width: max(74vw, 78vh);
+  height: 150%;
+  opacity: 0;
+  transform: scale(1.5);
+  will-change: opacity, transform;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-bouncy-ms) var(--spring-smooth);
+}
+
+.storm-cover.on .storm-light {
+  opacity: calc(0.26 + 0.74 * var(--storm-share));
+  transform: scale(calc(0.8 + 0.2 * var(--storm-share)));
+  transition:
+    opacity calc(var(--spring-smooth-ms) * 2.5) var(--spring-smooth),
+    transform calc(var(--spring-smooth-ms) * 2.5) var(--spring-smooth);
+}
+
+.storm-light canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.84;
+}
+
+.storm-flash {
+  --storm-flash: max(31vw, 33vh);
+  position: absolute;
+  left: calc(42% - var(--storm-flash));
+  top: calc(30% - var(--storm-flash));
+  width: calc(2 * var(--storm-flash));
+  height: calc(2 * var(--storm-flash));
+  opacity: 0;
+  transition: opacity var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.storm-cover.on .storm-flash {
+  opacity: 1;
+}
+
+.storm-cover.on.pale .storm-flash {
+  opacity: 0;
+}
+
+.storm-flash canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: storm-flash calc(var(--drift-ms) * 1.4) var(--drift-ease) infinite;
+}
+
+.storm-bank {
+  position: absolute;
+  top: -16%;
+  width: var(--storm-reach);
+  height: 133%;
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth) calc(var(--spring-bouncy-ms) - var(--spring-smooth-ms)),
+    transform var(--spring-bouncy-ms) var(--spring-smooth);
+}
+
+.storm-bank.left {
+  right: calc(50% - 0.24 * var(--storm-reach));
+  transform-origin: 0% 50%;
+  transform: translate3d(calc(-1 * var(--storm-roll)), 0, 0) scale(1.28);
+}
+
+.storm-bank.right {
+  left: calc(50% - 0.24 * var(--storm-reach));
+  transform-origin: 100% 50%;
+  transform: translate3d(var(--storm-roll), 0, 0) scale(1.28);
+}
+
+.storm-cover.on.clouded .storm-bank {
+  opacity: 1;
+  transition:
+    opacity var(--spring-snappy-ms) var(--spring-snappy),
+    transform var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.storm-cover.on.pale .storm-bank {
+  opacity: 0.2;
+}
+
+.storm-cover.on .storm-bank.left {
+  transform: translate3d(calc(var(--storm-share) * -7vw), 0, 0);
+}
+
+.storm-cover.on .storm-bank.right {
+  transform: translate3d(calc(var(--storm-share) * 7vw), 0, 0);
+}
+
+.storm-bank img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: storm-roll calc(var(--drift-ms) * 2.4) var(--drift-ease) infinite;
+}
+
+.storm-bank.left img {
+  transform-origin: 0% 60%;
+}
+
+.storm-bank.right img {
+  transform-origin: 100% 40%;
+  animation-direction: reverse;
+  animation-delay: calc(var(--drift-ms) * -0.9);
+}
+
+.storm-cover:not(.on) .storm-bank img,
+.storm-cover:not(.on) .storm-flash canvas {
+  animation-play-state: paused;
+}
+
+.storm-grain {
+  background: var(--dither);
+  background-size: var(--dither-size);
+  opacity: 0;
+  transition: opacity var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.storm-cover.on .storm-grain {
+  opacity: 1;
+}
+
+.storm-rule {
+  position: absolute;
+  left: 50%;
+  bottom: max(17%, 72px);
+  width: min(300px, 58vw);
+  height: 2px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, rgb(4 8 14 / 0), rgb(4 8 14 / 0.62) 12% 88%, rgb(4 8 14 / 0));
+  opacity: 0;
+  transition: opacity var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.storm-cover.on .storm-rule {
+  opacity: 1;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth) calc(var(--spring-bouncy-ms) + var(--spring-smooth-ms) * 2);
+}
+
+.storm-thread {
+  height: 100%;
+  background: linear-gradient(90deg, rgb(232 184 102 / 0), #e8b866 12%, #f8e6bd 50%, #e8b866 88%, rgb(232 184 102 / 0));
+  transform: scaleX(var(--storm-share));
+  will-change: transform;
+  transition: transform calc(var(--spring-smooth-ms) * 2.5) var(--spring-smooth);
+}
+
+.storm-cover.pale .storm-rule {
+  background: linear-gradient(90deg, rgb(38 46 58 / 0), rgb(38 46 58 / 0.22) 24% 76%, rgb(38 46 58 / 0));
+}
+
+.storm-cover.pale .storm-thread {
+  background: linear-gradient(90deg, rgb(122 92 44 / 0), #7a5c2c 22% 78%, rgb(122 92 44 / 0));
+}
+
+@keyframes storm-roll {
+  0% {
+    transform: translate3d(2%, 0%, 0) rotate(1.02deg) scale(1.0408);
+  }
+  8.33% {
+    transform: translate3d(1.73%, 1.2%, 0) rotate(1.29deg) scale(1.0321);
+  }
+  16.67% {
+    transform: translate3d(1%, 2.08%, 0) rotate(1.21deg) scale(1.0281);
+  }
+  25% {
+    transform: translate3d(0%, 2.4%, 0) rotate(0.81deg) scale(1.03);
+  }
+  33.33% {
+    transform: translate3d(-1%, 2.08%, 0) rotate(0.19deg) scale(1.0373);
+  }
+  41.67% {
+    transform: translate3d(-1.73%, 1.2%, 0) rotate(-0.48deg) scale(1.0479);
+  }
+  50% {
+    transform: translate3d(-2%, 0%, 0) rotate(-1.02deg) scale(1.0592);
+  }
+  58.33% {
+    transform: translate3d(-1.73%, -1.2%, 0) rotate(-1.29deg) scale(1.0679);
+  }
+  66.67% {
+    transform: translate3d(-1%, -2.08%, 0) rotate(-1.21deg) scale(1.0719);
+  }
+  75% {
+    transform: translate3d(0%, -2.4%, 0) rotate(-0.81deg) scale(1.07);
+  }
+  83.33% {
+    transform: translate3d(1%, -2.08%, 0) rotate(-0.19deg) scale(1.0627);
+  }
+  91.67% {
+    transform: translate3d(1.73%, -1.2%, 0) rotate(0.48deg) scale(1.0521);
+  }
+  100% {
+    transform: translate3d(2%, 0%, 0) rotate(1.02deg) scale(1.0408);
+  }
+}
+
+@keyframes storm-flash {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  23.4% {
+    opacity: 0.82;
+  }
+  25.2% {
+    opacity: 0.3;
+  }
+  26.6% {
+    opacity: 0.6;
+  }
+  36% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  37%,
+  69% {
+    opacity: 0;
+    transform: translate3d(18vw, 30vh, 0) scale(0.86);
+  }
+  70.4% {
+    opacity: 0.7;
+  }
+  72% {
+    opacity: 0.44;
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translate3d(18vw, 30vh, 0) scale(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storm-cover .storm-bank img,
+  .storm-cover .storm-flash canvas {
+    animation: none;
+  }
+
+  .storm-cover:not(.on) .storm-bank,
+  .storm-cover.on .storm-bank.left,
+  .storm-cover.on .storm-bank.right,
+  .storm-cover:not(.on) .storm-light,
+  .storm-cover.on .storm-light {
+    transform: none;
+  }
+}

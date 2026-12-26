@@ -1,0 +1,168 @@
+body #title {
+  --head-top: clamp(4px, 2.4dvh, 26px);
+  --name-size: clamp(40px, 7.4dvh, 76px);
+  isolation: isolate;
+  align-items: stretch;
+  align-content: stretch;
+  justify-content: center;
+}
+
+@media (width >= 1200px) {
+  body #title {
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    align-items: stretch;
+  }
+}
+
+@media (width < 1200px) and (min-height: 521px) {
+  body #title {
+    align-items: center;
+    justify-content: stretch;
+  }
+}
+
+body #title > .title-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: min(680px, 92vw);
+  min-height: 0;
+}
+
+.title-card > :not(.title-head) {
+  flex: none;
+}
+
+.title-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: auto;
+  padding-top: var(--head-top);
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.title-card .title-head h1 {
+  font-size: var(--name-size);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-indent: 0.055em;
+  color: #f6efe0;
+  text-shadow:
+    0 0 42px rgba(127, 190, 255, 0.34),
+    0 2px 3px rgba(2, 5, 10, 0.72),
+    0 10px 34px rgba(2, 5, 10, 0.6);
+}
+
+@media (width < 600px) and (min-height: 521px) {
+  body #title {
+    --head-top: 52px;
+    --name-size: min(9.8vw, 46px);
+  }
+}
+
+@media (max-height: 520px) {
+  body #title {
+    --head-top: 0px;
+    --name-size: clamp(24px, 9dvh, 40px);
+  }
+}
+
+.title-card .title-account .title-account-line {
+  justify-content: center;
+  padding: 0 0 0 8px;
+  background: transparent;
+}
+
+.title-card .title-account #title-account-name {
+  flex: 0 1 auto;
+}
+
+#title > .title-backdrop {
+  z-index: -2;
+}
+
+.title-gate.away {
+  display: none;
+}
+
+.gate-poster img {
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.title-gate.raised .gate-poster img {
+  opacity: 1;
+}
+
+.title-gate.raised .gate-poster::before,
+.title-gate.raised .gate-poster::after {
+  visibility: hidden;
+  transition: visibility 0s linear var(--spring-smooth-ms);
+}
+
+.gate-live {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.title-gate.live .gate-live {
+  opacity: 1;
+}
+
+.gate-shade {
+  z-index: 2;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+#title.opening .gate-shade {
+  opacity: 0;
+}
+
+#title.opening {
+  pointer-events: none;
+}
+
+#title.opening .title-card,
+#title.opening .title-language,
+#title.opening .title-lobby,
+#title.opening .title-foot {
+  animation: title-leave var(--spring-smooth-ms) var(--spring-smooth) both;
+  pointer-events: none;
+}
+
+#title.clear {
+  background: none;
+}
+
+#title.clear > .title-backdrop,
+#title.clear .gate-poster {
+  visibility: hidden;
+}
+
+#title.clear .gate-live {
+  transition: none;
+}
+
+#title.clear.gone,
+#title.misty.gone {
+  mask-image: none;
+  animation: none;
+}
+
+#title.misty.gone {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #title.gone {
+    mask-image: none;
+    animation: none;
+  }
+}

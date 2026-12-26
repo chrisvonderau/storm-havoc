@@ -1,0 +1,455 @@
+.tree-workbench {
+  display: grid;
+  gap: 14px;
+}
+
+.tree-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  border: 0;
+  background: var(--panel);
+}
+
+.tree-controls-left,
+.tree-controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tree-count-badge {
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: rgba(232, 171, 127, 0.14);
+  border: 0;
+  color: var(--site-accent-hi);
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+}
+
+.tree-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 14px;
+  align-items: start;
+}
+
+.tree-stage-wrap {
+  position: relative;
+  border-radius: 2px;
+  border: 0;
+  background: var(--site-bg-deep);
+  overflow: hidden;
+  min-height: 580px;
+  height: min(76vh, 780px);
+}
+
+.tree-canvas-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.tree-svg.dragging {
+  cursor: grabbing;
+}
+
+.tree-edge {
+  stroke: rgba(245, 240, 233, 0.16);
+  stroke-width: 1.1;
+}
+
+.tree-edge.near {
+  stroke: rgba(255, 193, 146, 0.52);
+  stroke-width: 1.5;
+}
+
+.tree-edge.lit {
+  stroke: var(--site-accent);
+  stroke-width: 2.3;
+}
+
+.tree-node {
+  fill: #171311;
+  stroke: color-mix(in srgb, var(--node-tint, #e8ab7f) 62%, #ffffff 10%);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: opacity var(--spring-ios-interactive-ms) var(--ease-ios);
+}
+
+.tree-node.dim {
+  opacity: 0.18;
+}
+
+.tree-node.reach {
+  fill: color-mix(in srgb, var(--node-tint, #e8ab7f) 30%, #171311);
+  stroke: var(--site-accent-hi);
+  stroke-width: 1.6;
+}
+
+.tree-node.held {
+  fill: var(--site-accent);
+  stroke: #fff4da;
+  stroke-width: 1.8;
+}
+
+.tree-node.match {
+  stroke: #7ddc8a;
+  stroke-width: 2.4;
+}
+
+.tree-node.selected {
+  stroke: #ffffff;
+  stroke-width: 2.4;
+}
+
+.tree-path-label {
+  font-family: var(--ui-heading);
+  font-size: 8.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.tree-hover-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  width: min(300px, calc(100% - 24px));
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 0;
+  background: rgba(22, 18, 16, 0.96);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 4px, 0) scale(0.97);
+  transition:
+    opacity 150ms var(--ease-ios),
+    transform var(--spring-ios-interactive-ms) var(--spring-ios-interactive);
+}
+
+.tree-hover-tip.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.tree-hover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.tree-hover-kind {
+  color: var(--faint);
+}
+
+.tree-hover-held {
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  background: rgba(232, 171, 127, 0.18);
+  color: var(--site-accent-hi);
+}
+
+.tree-hover-name {
+  margin: 0 0 4px;
+  font-family: var(--ui-heading);
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--site-text);
+}
+
+.tree-hover-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(245, 240, 233, 0.88);
+}
+
+.tree-hover-bonuses {
+  margin: 8px 0 0;
+  padding: 8px 0 0 16px;
+  border-top: 1px solid rgba(255, 224, 184, 0.1);
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 193, 146, 0.9);
+}
+
+.tree-hover-req {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--site-accent-hi);
+}
+
+.tree-zoom-bar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+}
+
+.tree-zoom-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: rgba(18, 15, 13, 0.9);
+  color: var(--site-text);
+  font-family: var(--ui-heading);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color var(--spring-ios-interactive-ms) var(--spring-ios-interactive), color var(--spring-ios-interactive-ms) var(--spring-ios-interactive);
+}
+
+.tree-zoom-btn:hover,
+.tree-zoom-btn:focus-visible {
+  border-color: var(--site-accent);
+  color: var(--site-accent-hi);
+}
+
+.tree-sidebar {
+  display: grid;
+  gap: 14px;
+}
+
+.tree-panel {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  border: 0;
+  background: var(--panel);
+}
+
+.tree-inspector-kicker {
+  margin: 0;
+  color: var(--site-accent-hi);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.tree-panel h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.tree-inspector-desc {
+  margin: 0;
+  color: rgba(245, 240, 233, 0.9);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tree-inspector-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tree-badge {
+  padding: 2px 7px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  background: color-mix(in srgb, var(--badge-tint, #e8ab7f) 18%, transparent);
+  color: var(--badge-tint, #e8ab7f);
+}
+
+.tree-badge.muted {
+  background: rgba(255, 224, 184, 0.08);
+  color: var(--muted);
+}
+
+.tree-badge.spec {
+  background: rgba(196, 181, 253, 0.16);
+  color: #c4b5fd;
+}
+
+.tree-badge.held {
+  background: rgba(232, 171, 127, 0.22);
+  color: var(--site-accent-hi);
+}
+
+.tree-inspector-bonuses {
+  margin: 0;
+  padding: 8px 0 0 18px;
+  border-top: 1px solid rgba(255, 224, 184, 0.08);
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tree-inspector-note {
+  margin: 0;
+  color: #f4a4a4;
+  font-size: 13px;
+}
+
+.tree-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tree-summary-count {
+  color: var(--site-accent-hi);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.tree-summary-block {
+  display: grid;
+  gap: 6px;
+}
+
+.tree-summary-block h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--faint);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.tree-summary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tree-tag {
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tree-tag.keystone {
+  background: rgba(232, 171, 127, 0.16);
+  color: var(--site-accent-hi);
+}
+
+.tree-tag.skill {
+  background: rgba(232, 171, 127, 0.14);
+  color: var(--site-accent-hi);
+}
+
+.tree-tag.transform {
+  background: rgba(232, 171, 127, 0.16);
+  color: #ffc192;
+}
+
+.tree-summary-stats {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.tree-summary-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-top: 1px solid rgba(255, 224, 184, 0.07);
+  font-size: 13px;
+}
+
+.tree-summary-stat dt {
+  color: var(--muted);
+}
+
+.tree-summary-stat dd {
+  margin: 0;
+  color: var(--site-text);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1040px) {
+  .tree-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tree-stage-wrap {
+    height: 480px;
+    min-height: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-hover-tip,
+  .tree-node {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .tree-stage-wrap {
+    min-height: 0;
+    height: clamp(240px, 56svh, 470px);
+  }
+
+  .tree-zoom-bar button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tree-controls-left,
+  .tree-controls-right {
+    width: 100%;
+  }
+
+  .tree-controls-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tree-controls-right .heroes-btn {
+    padding-inline: 6px;
+  }
+
+  .tree-controls-right [hidden] ~ .heroes-btn:last-child {
+    grid-column: 1 / -1;
+  }
+}

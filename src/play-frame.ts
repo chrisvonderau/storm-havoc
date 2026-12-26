@@ -1,0 +1,352 @@
+import type { Color } from 'three';
+import { insideAwakeMoment } from '../sim/world/moments.ts';
+import { stepWorld } from '../sim/world/step.ts';
+import type { Command, World, WorldEvent } from '../sim/world/types.ts';
+import type { BreakState, FrameGate, FrameState, SceneDraw } from './frame-gate.ts';
+import { createSceneDraw, frameGate, sparesFrame, stoppedAtBreak } from './frame-gate.ts';
+import { element } from './dom-element.ts';
+import type { FramePace } from './frame-pace.ts';
+import { createFramePace } from './frame-pace.ts';
+import type { GameAudio } from './game-audio.ts';
+import type { GameServices } from './game-services.ts';
+import { HOST } from './host.ts';
+import type { HurtEdge } from './hurt-edge.ts';
+import { ENTRANCES } from './hud/entrances.ts';
+import { createHurtEdge } from './hurt-edge.ts';
+import type { CoopPlay } from './coop/coop-play.ts';
+import type { Input } from './input.ts';
+import type { Mobile } from './mobile/mobile.ts';
+import type { QualityTier } from './mobile/quality.ts';
+import type { PartingView } from './parting-view.ts';
+import { createPartingView, partingGate, worldMoves } from './parting-view.ts';
+import type { PlayEvents } from './play-events.ts';
+import type { PlayExtras } from './play-extras.ts';
+import type { PlayHud } from './play-hud.ts';
+import type { PlayScene } from './play-scene.ts';
+import type { PlaySession } from './play-session.ts';
+import type { PortalSdk } from './portal-sdk.ts';
+import type { FigureGauge } from './render/figure-gauge.ts';
+import { catchFires } from './render/fires-catch.ts';
+import { horizons } from './render/horizons.ts';
+import { watchSize } from './render/element-size.ts';
+import type { IsoCamera } from './render/iso-camera.ts';
+import { WORN_LIGHT } from './render/worn-light.ts';
+import type { LootView } from './render/loot-view.ts';
+import { cutawayCompany, setCutawayCompany } from './render/prop-cutaway.ts';
+import type { Stage } from './render/stage.ts';
+import { standLift } from './render/terrain-lift.ts';
+import type { FlameSite } from './render/torch-flames.ts';
+import type { RoadLead } from './road-lead.ts';
+import { createRoadLead } from './road-lead.ts';
+import { createRoadSight } from './road-sight.ts';
+import type { SaveKeeper } from './save-keeper.ts';
+import type { TitleBoot } from './title-boot.ts';
+import type { Tracker } from './track/track-start.ts';
+import type { BuiltZone } from './transition.ts';
+import { veilColour } from './transition.ts';
+import type { HurtVignette } from './vignette-hurt.ts';
+import type { GroundSpot } from './watch/duel-frame.ts';
+import type { Watching } from './watch/replay-watch.ts';
+import { watchCaption, watchTicks } from './watch/replay-watch.ts';
+import type { WatchCaption } from './watch/watch-caption.ts';
+import { changedZone, worldTicks } from './world-ticks.ts';
+import type { ZoneStage } from './zone-stage.ts';
+import type { ZoneTravel } from './zone-travel.ts';
+
+const PLAY_FRAME = {
+  maxSeconds: 0.1,
+} as const;
+
+export interface PlayFrameParts {
+  readonly boot: TitleBoot;
+  readonly services: GameServices;
+  readonly sound: GameAudio;
+  readonly session: PlaySession;
+  readonly scene: PlayScene;
+  readonly play: PlayHud;
+  readonly extras: PlayExtras;
+  readonly events: PlayEvents;
+  readonly travel: ZoneTravel;
+  readonly saves: SaveKeeper;
+  readonly world: World;
+  readonly stage: Stage;
+  readonly camera: IsoCamera;
+  readonly zones: ZoneStage;
+  readonly loot: LootView;
+  readonly queue: Command[];
+  readonly input: Input;
+  readonly coop: CoopPlay;
+  readonly touch: Mobile;
+  readonly portal: PortalSdk;
+  readonly tracker: Tracker;
+  readonly hurtVignette: HurtVignette;
+  readonly watching: Watching | null;
+  readonly caption: () => WatchCaption | null;
+  readonly figure: () => FigureGauge;
+  readonly replaced: () => boolean;
+  readonly stepped: () => void;
+}
+
+export interface PlayFrame {
+  readonly frame: (now: number, firstFallback: boolean) => void;
+  readonly resume: () => void;
+}
+
+interface FrameTime {
+  readonly now: number;
+  readonly seconds: number;
+  readonly interval: number;
+  readonly dt: number;
+  readonly worldDt: number;
+  readonly gpuQueued: number;
+}
+
+function stopState({ session, travel, touch, play, replaced }: PlayFrameParts): BreakState {
+  return {
+    playing: session.playing,
+    blocking: travel.transition.blocking,
+    lost: touch.lost || replaced(),
+    menuOpen: play.pauseMenu.isOpen,
+    covered: session.lobbyOpen,
+  };
+}
+
+function gateFor(parts: PlayFrameParts, gpuQueued: number, parting: boolean): FrameGate {
+  const state: FrameState = {
+    ...stopState(parts),
+    hidden: (HOST.pauseWhenHidden && document.hidden) || parts.portal.paused(),
+    presenting: parts.travel.transition.presenting,
+    gpuQueued,
+  };
+  return partingGate(frameGate(state), parting && !state.hidden && !state.lost);
+}
+
+function collectCommands({ input, coop, touch, queue, tracker, watching }: PlayFrameParts, gate: FrameGate, dt: number): void {
+  if (!gate.collect) return;
+  const touchCommands: Command[] = touch.collect(dt);
+  const collected: Command[] = [...input.collect(dt), ...touchCommands, ...coop.collect(dt)];
+  if (!gate.queue || watching !== null) return;
+  queue.push(...collected);
+  for (const command of collected) tracker.command(command);
+}
+
+function stepFrame(parts: PlayFrameParts, worldDt: number): readonly WorldEvent[] {
+  const { services, play, extras, world, queue, watching } = parts;
+  const { gameSettings, steerPorter } = services;
+  const { hideout } = play;
+  const { rivalPlay } = extras;
+  parts.stepped();
+  if (watching !== null) {
+    const watched: readonly WorldEvent[] = watchTicks(watching, worldDt);
+    parts.caption()?.show(watchCaption(watching));
+    return watched;
+  }
+  if (hideout?.copy.drives() === true) return hideout.copy.step(world, queue);
+  return worldTicks(worldDt, (step: number): readonly WorldEvent[] => {
+    const commands: Command[] = [...queue.splice(0, queue.length), ...(rivalPlay?.commands(step) ?? []), ...parts.coop.commands(step)];
+    const stepped: WorldEvent[] = stepWorld(world, commands, step, { now: Date.now(), loot: gameSettings.get().loot, steerPorter });
+    rivalPlay?.heard(stepped);
+    parts.coop.stepped(stepped);
+    return stepped;
+  });
+}
+
+function routeEvents(parts: PlayFrameParts, happened: readonly WorldEvent[], gate: FrameGate, dt: number): void {
+  const { services, play, extras, events, travel, saves, session, world, portal, watching } = parts;
+  const { hideout, hud } = play;
+  extras.debug.record(happened);
+  hideout?.frame(dt, session.playing, world, gate.present, happened);
+  if (watching === null && hideout?.copy.remote() !== true && services.minter?.pump(world) === true) saves.hurry();
+  if (!changedZone(happened)) {
+    events.present(happened);
+    return;
+  }
+  if (watching === null) void portal.adBreak?.('travel');
+  saves.hold(true);
+  travel.transition.begin(
+    (): Promise<BuiltZone> => travel.showZone(happened),
+    veilColour(services.content.zones, happened),
+    (): void => {
+      parts.camera.arrive();
+      catchFires();
+      hud.handleEvents(happened);
+    },
+  );
+}
+
+function cutsCamera(world: World, events: readonly WorldEvent[]): boolean {
+  return events.some((event: WorldEvent): boolean => {
+    if (event.type === 'blink') return event.actorId === world.player.id;
+    if (event.type === 'player_respawn') return event.hero === world.player.id;
+    return event.type === 'portal' && event.stage === 'arrived';
+  });
+}
+
+function cameBack(world: World, events: readonly WorldEvent[]): boolean {
+  return world.zone.duel === null && !changedZone(events) && events.some((event: WorldEvent): boolean => event.type === 'player_respawn' && event.hero === world.player.id);
+}
+
+function aimCamera(parts: PlayFrameParts, time: FrameTime, happened: readonly WorldEvent[], fxWorld: World): void {
+  const { extras, scene, travel, world, stage, camera } = parts;
+  const { duelWatch, rivalPlay } = extras;
+  const { dt, worldDt } = time;
+  const { zone, player } = world;
+  const lift = (x: number, z: number): number => standLift(zone, world.content.props, x, z);
+  const aim: GroundSpot = duelWatch?.aim(dt) ?? rivalPlay?.aim(dt) ?? parts.coop.aim(dt) ?? player.pos;
+  const follow = cutsCamera(world, happened) ? 'step' : 'motion';
+  camera.fall(!player.alive && zone.duel === null);
+  if (cameBack(world, happened)) {
+    camera.snap(aim.x, aim.z, lift(aim.x, aim.z));
+    camera.arrive();
+  }
+  camera.update(dt, aim.x, aim.z, lift(aim.x, aim.z), aim === player.pos ? follow : 'framing', horizons(zone).length > 0);
+  duelWatch?.show();
+  rivalPlay?.show(!travel.transition.blocking);
+  scene.effects.update(worldDt, fxWorld);
+  scene.ward.update(dt, world);
+  stage.follow(aim.x, aim.z, zone.floorHeight + lift(aim.x, aim.z), dt);
+  const hero = { x: player.pos.x, z: player.pos.z, floor: 0 };
+  setCutawayCompany(cutawayCompany(hero, world.monsters, (x: number, z: number): number => zone.floorHeight + lift(x, z)));
+}
+
+function drawSurroundings(parts: PlayFrameParts, time: FrameTime): void {
+  const { scene, play, extras, sound, world, stage, camera, zones, input } = parts;
+  const { weather, rain, effects, actors } = scene;
+  const { dt, seconds } = time;
+  const { x, z } = world.player.pos;
+  weather.update(dt, x, z, play.glitchSettings.get().reduceFlashes);
+  rain.update(dt, x, z, weather.flash, zones.view);
+  zones.view.update(seconds, dt, world, {
+    look: input.look,
+    figure: parts.figure().measure(actors.hero(), seconds),
+    flash: weather.flash,
+    storm: extras.opening.storm,
+    wakeAir: extras.opening.wakeAir,
+    wind: rain.wind,
+  });
+  sound.lifePlayback.play(zones.view.takeLifeEvents());
+  if (document.hidden || dt <= 0) sound.lifePlayback.stopGate();
+  const relit: readonly FlameSite[] | null = zones.relit();
+  if (relit !== null) effects.setTorches(relit);
+  const kick: number = zones.markers.update(dt, seconds, world);
+  if (kick > 0) camera.addTrauma(kick);
+  if (!play.hud.coversScene()) play.objectiveMarker.update(dt, seconds, world);
+  stage.setFlash(weather.light);
+  play.minimap.update(dt);
+}
+
+function drawWorld(parts: PlayFrameParts, time: FrameTime, happened: readonly WorldEvent[], stepping: boolean, road: RoadLead): void {
+  const { scene, play, extras, world, stage, loot, input } = parts;
+  const { hideout, hud, overlays } = play;
+  const { opening } = extras;
+  const fxWorld: World = hideout?.fxWorld(world) ?? world;
+  scene.actors.sync(stepping ? time.worldDt : 0, world, input.hoveredId, fxWorld);
+  scene.effects.lootTouched(loot.sync(world, happened, hideout?.drops()));
+  road.update(stepping && parts.watching === null && !hud.coversScene() ? time.worldDt : 0, world);
+  opening.update(parts.travel.transition.blocking);
+  stage.setOpeningEdgeAntialias(opening.wakeAir);
+  extras.journalCount?.update();
+  const tint: Color | null = hud.hidesHero() ? null : scene.effects.showWorn(scene.actors.takeWorn(world), world);
+  if (tint !== null) scene.actors.lightBody(tint, WORN_LIGHT.bodyFlash);
+  aimCamera(parts, time, happened, fxWorld);
+  if (!hud.coversScene()) overlays.update(time.dt, world, input.hoveredId, hideout?.tags(), hideout?.drops(), loot.tossAge);
+  drawSurroundings(parts, time);
+}
+
+function updateAround(parts: PlayFrameParts, time: FrameTime, gate: FrameGate, presenting: boolean): void {
+  const { boot, sound, session, scene, play, extras, travel, world, portal, tracker } = parts;
+  const { dt, worldDt, now, seconds } = time;
+  const { transition } = travel;
+  sound.audio.setMuffled(insideAwakeMoment(world));
+  sound.audio.setHeld(portal.paused());
+  sound.updateAudio(dt);
+  scene.particles.update(worldDt);
+  play.hud.update(dt, transition.blocking ? 'veiled' : 'shown');
+  if (sparesFrame(gate, transition, time.gpuQueued) && !portal.paused()) play.pictures.primeShaders();
+  parts.touch.update();
+  play.ladder?.noteLevel(world.player.level);
+  if (parts.watching === null) boot.launch.update(world, dt, gate.queue);
+  parts.hurtVignette.show(scene.effects.hurt);
+  if (presenting) extras.glitches.update(seconds, dt, gate.queue && !transition.blocking ? worldDt : 0);
+  extras.perf.frame(now);
+  portal.gameplay(gate.queue && !session.lobbyOpen, stoppedAtBreak(stopState(parts)));
+  tracker.frame(now, session.inWorld && !parts.replaced() && !transition.blocking && document.visibilityState === 'visible');
+  if (transition.blocking && transition.presenting) play.hud.rehearse();
+}
+
+function renderFrame(parts: PlayFrameParts, time: FrameTime, gate: FrameGate, draw: SceneDraw, firstFallback: boolean): void {
+  const { services, session, scene, play, extras, travel, stage, portal } = parts;
+  const { renderScale } = scene;
+  if (portal.paused() || session.lobby?.render(time.dt) === true || !gate.draw || play.hud.coversScene()) return;
+  if (travel.transition.blocking || draw(time.now, time.gpuQueued, firstFallback)) {
+    extras.perf.beforeRender(time.now);
+    stage.render();
+    extras.perf.afterRender();
+  }
+  const adaptive: boolean = (services.gameSettings.get().graphics.display?.resolution ?? 'auto') === 'auto';
+  const moved: boolean = renderScale.fit(adaptive ? stage.renderer.getPixelRatio() : 1);
+  if (!adaptive) return;
+  const work = { intervalMs: time.interval, workMs: performance.now() - time.now, gpuQueued: time.gpuQueued };
+  if ((!travel.transition.blocking && !firstFallback && renderScale.observe(work)) || moved) stage.setRenderScale(renderScale.scale);
+}
+
+export function createPlayFrame(parts: PlayFrameParts): PlayFrame {
+  const { boot, sound, scene, play, travel, stage, events } = parts;
+  const { quality } = boot.mobile;
+  let last: number = performance.now();
+  const draw: SceneDraw = createSceneDraw();
+  const overlays: HTMLDivElement = element('overlays', HTMLDivElement);
+  const standing = (x: number, z: number): number => standLift(parts.world.zone, parts.world.content.props, x, z);
+  const road: RoadLead = createRoadLead({
+    sees: createRoadSight({ camera: parts.camera, screen: watchSize(overlays), floor: standing }),
+    strike: (x: number, z: number): void => scene.effects.strikeRoad(x, z),
+    flash: (power: number): void => scene.weather.strike(power),
+    trauma: (amount: number): void => parts.camera.addTrauma(amount),
+    sound: sound.playRoadBolt,
+  });
+  const leaving: PartingView = createPartingView();
+  const hurtEdge: HurtEdge = createHurtEdge(overlays, parts.camera);
+  const pace: FramePace = createFramePace(quality.tier.frameRate);
+  quality.subscribe((tier: QualityTier): void => {
+    pace.setRate(tier.frameRate);
+    scene.renderScale.pace(tier.frameRate);
+  });
+  const timeAt = (now: number): FrameTime => {
+    const interval: number = last > 0 ? now - last : 0;
+    const seconds: number = now / 1000;
+    const dt: number = Math.min(PLAY_FRAME.maxSeconds, Math.max(0, (now - last) / 1000));
+    if (last > 0) travel.transition.frame(now - last);
+    last = now;
+    return { now, seconds, interval, dt, worldDt: dt * events.scale(seconds), gpuQueued: stage.gpuQueued() };
+  };
+  return {
+    frame(now: number, firstFallback: boolean): void {
+      if (!pace.due(now)) return;
+      const time: FrameTime = timeAt(now);
+      const parting: boolean = leaving.step(parts.session.playing, parts.session.covering);
+      const gate: FrameGate = gateFor(parts, time.gpuQueued, parting);
+      if (gate.present && !play.hud.coversScene()) {
+        play.overlays.readHud(time.dt);
+        play.objectiveMarker.readHud(time.dt);
+      }
+      ENTRANCES.settle();
+      parts.coop.menus(time.dt);
+      collectCommands(parts, gate, time.dt);
+      const happened: readonly WorldEvent[] = gate.step ? stepFrame(parts, time.worldDt) : [];
+      parts.coop.heard(happened);
+      routeEvents(parts, happened, gate, time.dt);
+      const presenting: boolean = gate.present && travel.transition.presenting;
+      if (presenting) {
+        drawWorld(parts, time, happened, worldMoves(gate, parting), road);
+        hurtEdge.show(happened, parts.world, play.glitchSettings.get().reduceFlashes);
+      } else sound.lifePlayback.stopGate();
+      parts.coop.show(time.dt, presenting && parts.session.inWorld && !play.hud.coversScene());
+      updateAround(parts, time, gate, presenting);
+      renderFrame(parts, time, gate, draw, firstFallback);
+      parts.saves.frame(time.dt);
+    },
+    resume(): void {
+      last = performance.now();
+    },
+  };
+}

@@ -1,0 +1,221 @@
+.loot-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.loot-label.wanted {
+  z-index: 1;
+}
+
+.loot-label:hover,
+.loot-label.aimed,
+.loot-label.picking {
+  z-index: 2;
+}
+
+.loot-label span {
+  --tint: var(--rarity, #c9ccd1);
+  display: block;
+  pointer-events: auto;
+  cursor: var(--pointer-act, pointer);
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background-color: rgba(8, 10, 16, 0.82);
+  color: var(--tint);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  animation: loot-in var(--spring-bouncy-ms) var(--spring-bouncy) both;
+  transition:
+    background-color var(--spring-snappy-ms) var(--spring-snappy),
+    box-shadow var(--spring-snappy-ms) var(--spring-snappy),
+    scale var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.loot-label.plain span {
+  padding: 2px 8px;
+  background-color: rgba(8, 10, 16, 0.62);
+  color: color-mix(in srgb, var(--tint) 82%, transparent);
+  font-size: 12.5px;
+}
+
+.loot-label.great {
+  z-index: 1;
+}
+
+.loot-label.great span {
+  padding: 4px 13px 5px;
+  background-color: color-mix(in srgb, var(--tint) 17%, rgba(12, 11, 12, 0.94));
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 16%, transparent), transparent 70%);
+  box-shadow:
+    0 3px 9px rgba(0, 0, 0, 0.55),
+    0 0 18px color-mix(in srgb, var(--tint) 20%, transparent);
+  font-weight: 650;
+  font-size: 15.5px;
+}
+
+.loot-label.mighty {
+  z-index: 2;
+}
+
+.loot-label.mighty span {
+  padding: 5px 16px 6px;
+  background-color: color-mix(in srgb, var(--tint) 34%, rgba(16, 10, 8, 0.96));
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--tint) 30%, transparent), transparent 75%);
+  color: color-mix(in srgb, var(--tint) 52%, #fff6e6);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    0 0 28px color-mix(in srgb, var(--tint) 38%, transparent);
+  font-weight: 700;
+  font-size: 17.5px;
+  letter-spacing: 0.015em;
+}
+
+.loot-label.dim {
+  opacity: 0;
+}
+
+.loot-label.dim span {
+  scale: 0.9;
+}
+
+.loot-label.dim span,
+.loot-label.folded span,
+.loot-label.taken span {
+  pointer-events: none;
+}
+
+.loot-label.wanted span::before {
+  content: '◆';
+  margin-right: 5px;
+}
+
+.loot-label.wanted span {
+  font-weight: 650;
+}
+
+.loot-label.wanted:is(.plain, .fine) span {
+  background-color: rgba(26, 22, 14, 0.94);
+}
+
+.loot-label:is(:hover, .aimed, .picking) span {
+  background-color: color-mix(in srgb, var(--tint) 24%, rgba(18, 24, 34, 0.96));
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.7),
+    0 0 16px color-mix(in srgb, var(--tint) 34%, transparent);
+  scale: 1.05;
+}
+
+.loot-label.mighty:is(:hover, .aimed, .picking) span {
+  background-color: color-mix(in srgb, var(--tint) 46%, rgba(22, 14, 10, 0.98));
+}
+
+.loot-label.find span {
+  position: relative;
+  isolation: isolate;
+  padding: 4px 12px 5px;
+  background-color: transparent;
+  box-shadow: none;
+  color: #efe6d6;
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-shadow: var(--legible-shadow);
+  transition:
+    color var(--spring-snappy-ms) var(--spring-snappy),
+    scale var(--spring-snappy-ms) var(--spring-snappy);
+}
+
+.loot-label.find span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -10px -16px;
+  background: radial-gradient(closest-side, rgba(4, 7, 12, 0.6), rgba(4, 7, 12, 0.44) 44%, rgba(4, 7, 12, 0.14) 78%, rgba(4, 7, 12, 0));
+  pointer-events: none;
+}
+
+.loot-label.find:is(:hover, .aimed, .picking) span {
+  background-color: transparent;
+  box-shadow: none;
+  color: #fffaf0;
+}
+
+.loot-arrow {
+  position: absolute;
+  left: 0;
+  top: var(--tag-mid, -10px);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  rotate: var(--tag-turn, 0rad);
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.loot-arrow::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--tag-reach, 40px));
+  top: -4px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid rgba(8, 10, 16, 0.8);
+}
+
+.loot-label.find .loot-arrow::before {
+  border-left-color: rgba(239, 230, 214, 0.78);
+}
+
+.loot-label.away .loot-arrow {
+  opacity: 1;
+}
+
+.loot-label.taken span {
+  animation: loot-out var(--spring-smooth-ms) var(--spring-smooth) both;
+}
+
+.loot-label.folded {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.loot-label span[data-more]::after {
+  content: '+' attr(data-more);
+  margin-left: 6px;
+  color: rgba(214, 220, 230, 0.62);
+  font-weight: 400;
+}
+
+@keyframes loot-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 70%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+@keyframes loot-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -170%) scale(0.85);
+  }
+}

@@ -1,0 +1,50 @@
+.chart-overview {
+  position: absolute;
+  transform-origin: 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.tree-viewport.far .chart-overview {
+  opacity: 1;
+}
+
+.tree-board {
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    visibility 0s linear 0s;
+}
+
+.tree-viewport.far .tree-board {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    visibility 0s linear var(--spring-smooth-ms);
+}
+
+.tree-detail {
+  position: absolute;
+  transform-origin: 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.tree-viewport.far .tree-detail {
+  opacity: 0;
+}
+
+.tree-socket.painted::before {
+  content: none;
+}
+
+.tree-socket.painted:is(:hover, :focus-visible, .selected) {
+  background: rgba(255, 255, 255, 0.16);
+}

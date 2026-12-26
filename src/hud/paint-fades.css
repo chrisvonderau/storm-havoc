@@ -1,0 +1,147 @@
+.rehearsal-fades {
+  position: absolute;
+  left: 8px;
+  top: 18px;
+  display: flex;
+  gap: 4px;
+}
+
+.rehearsal-fades:is(.grouped, .turning) {
+  opacity: 0.02;
+  will-change: opacity;
+}
+
+.rehearsal-fades.turning {
+  left: 96px;
+  top: 8px;
+}
+
+.rehearsal-fades.alone {
+  left: 160px;
+}
+
+.rehearsal-fades.rising {
+  top: 40px;
+  animation: fade-rise var(--spring-smooth-ms) var(--drift-ease) infinite alternate;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0.9;
+    translate: 0 1.6px;
+  }
+  20%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-turn {
+  from {
+    transform: scaleX(0.3);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-flare {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+.fade {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 16px;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.fade.round {
+  border-radius: 4px;
+}
+
+.fade-paint {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 14px;
+  height: 8px;
+  background: linear-gradient(90deg, #234, #432);
+  will-change: transform, opacity;
+}
+
+.fade.large .fade-paint {
+  width: 300px;
+  height: 300px;
+}
+
+.fade.dim .fade-paint {
+  opacity: 0.3;
+}
+
+.fade.dull .fade-paint {
+  background: linear-gradient(90deg, rgba(10, 13, 20, 0.02), rgba(10, 13, 20, 0.04));
+  filter: brightness(0.8);
+}
+
+.fade.grown .fade-paint {
+  transform: scale(1.013);
+}
+
+.fade.shifted .fade-paint {
+  transform: translate(0.3px, 0.3px);
+}
+
+.fade.cut .fade-paint {
+  left: -4px;
+  top: -3px;
+}
+
+.fade.bar {
+  width: 200px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(10, 13, 20, 0.02);
+  will-change: auto;
+}
+
+.fade.bar .fade-paint {
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: rgba(10, 13, 20, 0.04);
+  transform-origin: left center;
+  transform: scaleX(0.5);
+}
+
+.rehearsal-fades.turning .fade.bar {
+  width: 130px;
+}
+
+.rehearsal-fades.turning .fade.bar .fade-paint {
+  border-radius: 3px;
+  animation: fade-turn var(--spring-smooth-ms) var(--drift-ease) infinite alternate;
+}
+
+.rehearsal-fades.turning .fade.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #bfe4ff00, #eaf6ff 40%, #fff3d6);
+  animation: fade-flare var(--spring-smooth-ms) var(--drift-ease) infinite alternate;
+}
+
+.fade.scroll {
+  overflow: auto;
+}
+
+.fade.scroll .fade-paint {
+  height: 120px;
+}

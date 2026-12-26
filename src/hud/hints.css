@@ -1,0 +1,89 @@
+.hud-hint,
+.key-move-line {
+  --hint-widest: 720px;
+  --hint-margin: 24px;
+  position: absolute;
+  left: -50vw;
+  right: -50vw;
+  bottom: calc(100% + 16px);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(var(--hint-widest), calc((100vw - 2 * var(--hint-margin)) / var(--hud-s, 1)));
+  margin: 0 auto;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+  text-shadow: var(--legible-shadow);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--spring-smooth-ms) var(--spring-smooth),
+    transform var(--spring-bouncy-ms) var(--spring-bouncy);
+}
+
+.hud-hint::before,
+.key-move-line::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -44px -130px;
+  background: radial-gradient(closest-side, rgba(5, 8, 13, 0.36), rgba(5, 8, 13, 0.27) 34%, rgba(5, 8, 13, 0.1) 66%, rgba(5, 8, 13, 0.02) 88%, rgba(5, 8, 13, 0));
+}
+
+.hud-hint.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hud-hint.visible:where(.calm) {
+  opacity: 0.62;
+}
+
+.hint-words {
+  min-width: 0;
+}
+
+.hud.barking .hud-hint.visible {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+body.touch:has(> :where(#app) > .hud.barking) .tc-stick.intro .tc-stick-hint {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.hud-menu-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: inset 0 0 14px rgba(232, 196, 130, 0.5);
+  background: rgba(232, 196, 130, 0.16);
+  transition: opacity var(--spring-smooth-ms) var(--spring-smooth);
+}
+
+.hud-menu-btn.calling::after {
+  opacity: 1;
+  animation: menu-calling calc(var(--drift-ms) / 2) var(--drift-ease) infinite alternate;
+}
+
+@keyframes menu-calling {
+  from {
+    filter: opacity(0.55);
+  }
+  to {
+    filter: opacity(1);
+  }
+}

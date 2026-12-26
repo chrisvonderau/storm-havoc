@@ -1,0 +1,47 @@
+{
+  "name": "storm-havoc",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Storm Havoc: an action RPG for one or two players, based on The Lost Storm (MIT).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "build:portal": "tsc -p tsconfig.json && vite build --mode portal && node tools/pack-portal.ts",
+    "build:gamepix": "tsc -p tsconfig.json && vite build --mode gamepix && node tools/pack-portal.ts gamepix",
+    "build:yandex": "tsc -p tsconfig.json && vite build --mode yandex && node tools/pack-portal.ts yandex",
+    "build:y8": "tsc -p tsconfig.json && vite build --mode y8 && node tools/pack-portal.ts y8",
+    "build:gamedistribution": "tsc -p tsconfig.json && vite build --mode gamedistribution && node tools/pack-portal.ts gamedistribution",
+    "build:crazygames": "tsc -p tsconfig.json && vite build --mode crazygames && node tools/pack-portal.ts crazygames",
+    "build:playgama": "tsc -p tsconfig.json && vite build --mode playgama && node tools/pack-portal.ts playgama",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "test": "node tools/affected.ts --all --run",
+    "test:isolated": "node tools/affected.ts --all --isolated --jobs 4 --run",
+    "test:affected": "node tools/affected.ts --run",
+    "assets:inspect": "node tools/inspect-glb.ts",
+    "simulate": "node tools/simulate.ts",
+    "guide:refresh": "sh tools/guide/refresh.sh",
+    "build:stormhavoc": "vite build --mode stormhavoc"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.0",
+    "@fontsource/cinzel": "^5.3.0",
+    "meshoptimizer": "^1.3.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/node": "22.20.5",
+    "@types/three": "0.186.0",
+    "oxlint": "^1.93.0",
+    "oxlint-tsgolint": "^7.0.2006",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}
